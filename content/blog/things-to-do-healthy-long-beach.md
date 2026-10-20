@@ -1,8 +1,8 @@
 ---
 title: "Healthy Things to Do in Long Beach: The Living Guide"
 description: "A regularly updated guide to healthy things to do in Long Beach — free pickleball and ranchos, tai chi and gentle yoga, fall activities, alcohol-free hangouts, markets, parks, gyms, studios and trails."
-date: "2026-10-11"
-lastUpdated: "2026-10-11"
+date: "2026-10-20"
+lastUpdated: "2026-10-20"
 tag: "Long Beach Directory"
 author: "Long Beach School of Yoga"
 keywords:
@@ -37,46 +37,56 @@ coverImage: "/uploads/blog-images/things-to-do-healthy-long-beach-hero.png"
 This is our living guide to healthy, active things to do in Long Beach — updated every few days. The top of the page covers what's happening this week; below it, an expanding directory of the best places and habits for a healthier life across Long Beach's neighborhoods. Bookmark it and check back.
 
 ## This Week in Long Beach
-This week: the 2XU Long Beach Marathon wraps up this morning (Oct. 11), the El Dorado pumpkin patch is open weekends, Rancho Los Cerritos opens its free Community Ofrenda on Oct. 14, and a free sober social is Oct. 17. Looking for budget ideas? See [Free Wellness in Long Beach, Part 2](/blog/2026-10-11-long-beach-free-pickleball-ranchos-library-parks-pass-guide). Prefer to move slowly? See [Mindful Movement in Long Beach](/blog/2026-10-08-long-beach-tai-chi-qigong-gentle-yoga-mindful-movement). Looking for a night out without a bar? See [Alcohol-Free Hangouts in Long Beach](/blog/2026-10-05-long-beach-alcohol-free-hangouts-tea-rooms-coffee-matcha).
+This week (Oct. 20-31): a free midweek yoga class on Atlantic Ave., Fright Fest on Pine Avenue downtown, the Long Beach Halloween Run on Granada Beach on Oct. 31, and the free Community Ofrenda at Rancho Los Cerritos through Nov. 8. See the full roundup: [Long Beach Wellness This Week: Halloween Run, Fright Fest and Free Yoga](/blog/2026-10-20-long-beach-wellness-this-week-halloween-run-fright-fest-yoga).
 
-### El Dorado Frontier Pumpkin Patch — Weekends
+### Free Vinyasa Yoga on Atlantic Avenue - Wednesday, Oct 21
+**When:** Wednesday, October 21, 1:30-2:30 p.m.
+**Where:** 5599 Atlantic Ave., Long Beach
+**Cost:** Free
 
-**When:** Weekends, 11 a.m.–5 p.m.; Saturday and Sunday hours extend to 7 p.m. starting October 11
-**Where:** El Dorado Frontier inside El Dorado East Regional Park, 7550 E Spring St (**East Long Beach**; enter off Spring Street)
+A free one-hour vinyasa class from the Signal Tribune's weekly events roundup. The listing does not name the host, so check ahead for details. Full guide: [Long Beach Wellness This Week](/blog/2026-10-20-long-beach-wellness-this-week-halloween-run-fright-fest-yoga).
+
+### Fright Fest on Pine and Night Walks - Saturday, Oct 24
+**When:** Fright Fest 4-10 p.m.; Long Beach Night Walks 6-8 p.m.
+**Where:** Pine Avenue, **Downtown Long Beach**
+**Cost:** Free to enter (Night Walks cost not listed)
+
+An outdoor block party with live music and a pop-up market, plus a guided evening walk. A Long Beach Heritage architectural walking tour of Ocean Blvd. at the Pike runs the same morning, 9:30-10:30 a.m. (cost not listed).
+
+### The Long Beach Halloween Run - Saturday, Oct 31
+**When:** Saturday, October 31 (listings differ: half marathon 7:00 or 7:30 a.m.; 5K and 10K 8:30 a.m.; confirm on RunSignup)
+**Where:** Granada Beach, 5000 E. Ocean Blvd. (**Belmont Shore**)
+**Cost:** 5K $53.99, 10K $57.17, half marathon $69.89, Kids Dash $20.08
+
+A beach-side Halloween race from CaliFlow Runs with a kids' dash. [Race page](https://runsignup.com/Race/CA/LongBeach/TheLongBeachHalloweenRun5K10KHalfMarathonByCaliflowRuns).
+
+### El Dorado Frontier Pumpkin Patch - Weekends
+**When:** Weekends, 11 a.m.-5 p.m.; Saturday and Sunday hours extend to 7 p.m. (confirm the final weekend before you go)
+**Where:** El Dorado Frontier inside El Dorado East Regional Park, 7550 E Spring St (**East Long Beach**)
 **Cost:** $5 general admission; kids 13 and under free with a pumpkin fun pass; regional park parking $8 on weekends
 
-The 7th annual patch has a train ride, carousel, gold panning, and a scavenger hunt. Pair it with a lap of the park's lakes and a morning at the El Dorado Nature Center trails in the same regional park complex, and the family gets a full, active fall day.
+Pair it with a lap of the park's lakes and the El Dorado Nature Center trails for a full active fall day.
 
-### Community Ofrenda at Rancho Los Cerritos - Oct 14 to Nov 8
-
-**When:** Oct. 14 through Nov. 8 (the site calendar lists daytime hours; public hours are Wed-Fri and Sun 1-5 p.m., Sat 10 a.m.-5 p.m.)
+### Community Ofrenda at Rancho Los Cerritos - Through Nov 8
+**When:** Through Nov. 8 (public hours: Wed-Fri and Sun 1-5 p.m., Sat 10 a.m.-5 p.m.). A free Ritual and Resilience panel runs Tuesday, Oct. 20, 5:30-7 p.m. (RSVP).
 **Where:** Rancho Los Cerritos, 4600 Virginia Rd. (**Bixby Knolls**)
 **Cost:** Free
-\nA community altar in front of the Visitor Center. Admission and parking at the rancho are free during public hours. Full guide: [Free Wellness in Long Beach, Part 2](/blog/2026-10-11-long-beach-free-pickleball-ranchos-library-parks-pass-guide).
 
-### Dry Spell Social Club: Pumpkins and Karaoke - Saturday, Oct 17
+A community altar in front of the Visitor Center. Full guide: [Free Wellness in Long Beach, Part 2](/blog/2026-10-11-long-beach-free-pickleball-ranchos-library-parks-pass-guide).
 
-**When:** Saturday, October 17, 2026, 7 p.m.
-**Where:** Venue not stated in the listing (RSVP page: Meetup, Dry Spell Social Club)
-**Cost:** Not stated in the listing
-
-An alcohol-free social evening listed under Meetup's Long Beach sober events. Check the [RSVP page](https://www.meetup.com/dryspellsocialclub/events/316822393/) for the venue and price before you go. Full guide: [Alcohol-Free Hangouts in Long Beach](/blog/2026-10-05-long-beach-alcohol-free-hangouts-tea-rooms-coffee-matcha).
 ### Mindful Movement Classes: Tai Chi, Qigong & Gentle Yoga - Weekly Through October
-
-**When:** Tai Chi & Qigong, Saturdays Oct 3-24 (next block Nov 7-28); Mindfulness Tai Chi & Qigong, Wednesdays Oct 7-28; Gentle Yoga, Mondays Oct 5-26. Times are not stated in the listings.
+**When:** Tai Chi & Qigong, Saturdays through Oct 24 (next block Nov 7-28); Mindfulness Tai Chi & Qigong, Wednesdays through Oct 28; Gentle Yoga, Mondays through Oct 26. Times are not stated in the listings.
 **Where:** Bixby Park Social Hall #1, 130 Cherry Ave (**Alamitos Beach**); El Dorado Park West, 2800 N. Studebaker Rd (**East Long Beach**); Recreation Park Social Hall, 4900 E. 7th St
 **Cost:** Not stated in the listings; the October blocks show registration closed, so check the next block
 
-City Parks, Recreation and Marine classes for slow, low-impact movement. Full guide: [Mindful Movement in Long Beach](/blog/2026-10-08-long-beach-tai-chi-qigong-gentle-yoga-mindful-movement).
+City Parks, Recreation and Marine classes. Full guide: [Mindful Movement in Long Beach](/blog/2026-10-08-long-beach-tai-chi-qigong-gentle-yoga-mindful-movement).
 
-### InsightLA Long Beach Sunday Practice Group - Sundays, Starting Oct 11
-
-**When:** Sundays, 10-11:30 a.m. (Oct 11, 18, 25 and onward)
+### InsightLA Long Beach Sunday Practice Group - Sundays
+**When:** Sundays, 10-11:30 a.m.
 **Where:** Sacred Roots Healing Center, 2841 E Broadway (**Belmont Heights**); hybrid, so also online
 **Cost:** Not stated in the listing; registration required
 
-A weekly meditation sit with a hybrid option. Check the [InsightLA page](https://insightla.org/location/long-beach-sacred-roots-healing-center/) for current details.
-
+Check the [InsightLA page](https://insightla.org/location/long-beach-sacred-roots-healing-center/) for current details.
 ### Restoration Fridays at Willow Springs Park — Weekly
 
 **When:** Fridays (check the city's Restoration Friday page for the current schedule)

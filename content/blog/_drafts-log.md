@@ -1377,3 +1377,19 @@ Considered/excluded: Japanese Classic Car Show (Oct 3, Marina Green) — not a h
 **Links:** /yoga-therapy (1), https://myyoganetwork.com/corporate-wellness-programs (1), back-links to 08-04, 08-24, 08-27 posts, /free-consultation CTA.
 **Vocabulary check:** PASS - only "yoga therapy" in clinical context.
 **Sources:** longbeach.gov (pickleball, library parks pass) - rancholoscerritos.org - lbcvibe.com - meetup.com.
+## Run: 2026-10-14
+**Result:** SKIPPED - no publish. Intended category #2 juice bars/acai Part 3 (oldest, last 08-31). Verified only Sunrise Shack (4501 E Carson St, hoodline 2026-07-24; hours conflict) and Juice It Up (6508 E Spring St, opened ~May 2024). Nekter source is 2015, Playa Bowls LB unconfirmed, Yelp/Google open-status unavailable. No confirmed Oct 15-24 events found (sigtrib/sweatpals/patch stale or wrong city). Below the 6-10 entry / 4-6 event bar, so nothing committed; hub unchanged. Retry next run (consider #5 or #6 Part 3).
+
+
+## Run: 2026-10-17
+**Result:** SKIPPED - no publish. Search tooling thin again. Run/walk clubs (#5) already covered 06-18 and 09-01, water (#6) 06-21 and 09-02; the only fresh finds were 3-4 community groups (Long Beach Run Club, Downtown Runners LB, Shoreline Frontrunners, Sports Basement monthly run), well under the 6-10 entry bar. No new confirmed Oct 18-27 events beyond ones already in the hub (Visit Long Beach page stale; Downtown LB list had only multi-day haunts/NF Walk Oct 17). Hub unchanged. Second consecutive skip (10-14, 10-17): suggest widening sources or lowering the bar for a roundup post.
+
+## Run: 2026-10-20
+**Hub updated:** yes - date/lastUpdated 2026-10-20; "This Week" replaced (removed passed marathon, Dry Spell Oct 17, Oct 11 references; added free Vinyasa Oct 21, Fright Fest/Night Walks Oct 24, Halloween Run Oct 31, Ofrenda panel; carried pumpkin patch, mindful-movement classes, InsightLA, standing groups, markets). No new evergreen H2 this run (events roundup chosen). Archive snapshot: `content/blog/_archive/2026-10-20-things-to-do-healthy-long-beach.md`.
+**Deep-dive:** `2026-10-20-long-beach-wellness-this-week-halloween-run-fright-fest-yoga` (events roundup), ~950 body words.
+**Rotated category:** none - events roundup instead. Why: two consecutive skips (10-14, 10-17) on thin directory data; a strong dated slate (Signal Tribune Oct 15, Downtown LB calendar, RunSignup) was available, which the prompt permits.
+**Events verified (7):** Vinyasa Yoga 10/21, Aquarium Night 10/21, Spooky Skate Rollout 10/20, Ritual and Resilience panel 10/20, Architectural Walking Tour + Fright Fest + Night Walks 10/24, Halloween Run 10/31 (start times conflict in listing - flagged). Directory entries: 4 farmers markets from LB FRESH (page undated; hours flagged to confirm). Below the 6-10 directory bar, accepted as a roundup.
+**Keywords:** things to do in long beach this week, long beach wellness events, long beach halloween run, free yoga long beach, downtown long beach fright fest, belmont shore running, bixby knolls farmers market, healthy halloween long beach.
+**Links:** /corporate-wellness (1), https://myyoganetwork.com/corporate-wellness-programs (1), /free-consultation CTA, back-links to hub and 10-11 post.
+**Vocabulary check:** PASS - "yoga therapists" only; no "yoga teacher".
+**Sources:** sigtrib.com - downtownlongbeach.org - runsignup.com - lbfresh.org.
