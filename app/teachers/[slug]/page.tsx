@@ -97,9 +97,15 @@ export default async function TeacherProfilePage({ params }: Props) {
             className="about-grid"
             style={{ alignItems: "start", gap: 48 }}
           >
-            <div className="about-image-placeholder">
-              {teacher.image ? null : `Photo: ${teacher.name}`}
-            </div>
+            <aside className="local-guide">
+              <small>Teaching specialties</small>
+              <h2>{teacher.name}</h2>
+              <p>{teacher.specialties.join(" · ")}</p>
+              {teacher.specialties.some(s => s.toLowerCase() === "yoga therapy") && (
+                <Link href="/yoga-therapy">Learn about yoga therapy →</Link>
+              )}
+              <Link href="/contact">Ask about sessions with {teacher.name} →</Link>
+            </aside>
             <div className="about-content">
               <span className="section-label">
                 {teacher.lbsoyGraduate

@@ -15,8 +15,7 @@ export default function Footer() {
               Long Beach <span>School of Yoga</span>
             </div>
             <p className="footer-desc">
-              Long Beach's trusted source for yoga therapy, corporate wellness programs, and
-              holistic healing. Serving {siteConfig.locality.city} and the greater South Bay.
+              {siteConfig.description}
             </p>
             <p className="footer-address">
               {siteConfig.contact.address.addressLocality}, {siteConfig.contact.address.addressRegion}

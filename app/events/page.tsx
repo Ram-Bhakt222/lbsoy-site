@@ -12,10 +12,12 @@ import {
   formatEventDate,
 } from "@/lib/events";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = buildMetadata({
-  title: "Yoga Events & Workshops in Long Beach | LBSOY Calendar",
+  title: "Yoga Classes & Workshops in Long Beach",
   description:
-    "Upcoming yoga events, community classes, workshops, and retreats in Long Beach — hosted or partnered by Long Beach School of Yoga. Filter by category and teacher.",
+    "Upcoming yoga events, community classes, workshops, and retreats in Long Beach — hosted or partnered by Long Beach School of Yoga. Check dates and locations.",
   path: "/events",
   keywords: [
     "yoga events long beach",
@@ -72,18 +74,13 @@ export default function EventsDirectoryPage() {
               </Link>
             </div>
           </div>
-          <div className="hero-image">
-            <div className="hero-image-placeholder">
-              Photo: LBSOY community gathering
-            </div>
-            <div className="hero-float-card">
-              <div className="hero-float-number">{upcoming.length}</div>
-              <div className="hero-float-label">
-                <strong>Upcoming</strong>
-                Events in Long Beach
-              </div>
-            </div>
-          </div>
+          <aside className="local-guide">
+            <small>Plan your visit</small>
+            <h2>{upcoming.length ? "Find your next class" : "Looking for a class?"}</h2>
+            <p>{upcoming.length ? "Check each listing for the meeting point, time and registration details." : "No public dates are listed yet. Tell us your neighborhood and preferred time so we can help you find a teacher."}</p>
+            {upcoming.slice(0, 3).map(e => <Link key={e.slug} href={`/events/${e.slug}`}>{e.title} · {formatEventDate(e.startDate)}</Link>)}
+            <Link href="/contact">Ask about upcoming dates →</Link>
+          </aside>
         </div>
       </section>
 
@@ -94,10 +91,7 @@ export default function EventsDirectoryPage() {
             <h2>What&apos;s coming up</h2>
             {upcoming.length === 0 ? (
               <p>
-                No public events on the calendar right now. The next batch is
-                usually posted at the start of each month — or{" "}
-                <Link href="/contact">drop us a note</Link> and we&apos;ll let
-                you know when something matches what you&apos;re looking for.
+                You can also <Link href="/teachers">reach out to a local teacher</Link> about a private session or a beginner group.
               </p>
             ) : (
               <p>

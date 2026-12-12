@@ -6,9 +6,9 @@ import { teacherList } from "@/lib/teachers";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Yoga Teachers in Long Beach | LBSOY Graduates & Local Teachers",
+  title: "Find a Yoga Teacher in Long Beach",
   description:
-    "Meet the yoga teachers in Long Beach connected to Long Beach School of Yoga — LBSOY RYT-200 graduates and partnered local teachers offering yoga therapy, community classes, senior yoga, and more.",
+    "Compare Long Beach yoga teachers by specialty and experience. Meet local instructors and graduates, and ask about classes or individual sessions.",
   path: "/teachers",
   keywords: [
     "yoga teachers long beach",
@@ -49,10 +49,7 @@ export default function TeachersDirectoryPage() {
               Yoga <em>Teachers</em> in Long Beach
             </h1>
             <p className="hero-sub">
-              The teachers in our Long Beach community — LBSOY RYT-200 graduates and
-              partnered local instructors. Filter by what you need: yoga therapy,
-              senior yoga, beginner-friendly community classes, hospitality
-              programming, or one-on-one work.
+              Compare local instructors and school graduates by specialty. Open a profile to learn how they teach, then check availability and fees directly.
             </p>
             <div className="hero-actions">
               <Link href="/free-consultation" className="btn-primary">
@@ -63,18 +60,15 @@ export default function TeachersDirectoryPage() {
               </Link>
             </div>
           </div>
-          <div className="hero-image">
-            <div className="hero-image-placeholder">
-              Photo: A few of our LBSOY teachers
-            </div>
-            <div className="hero-float-card">
-              <div className="hero-float-number">{teacherList.length}+</div>
-              <div className="hero-float-label">
-                <strong>Teachers</strong>
-                Connected to LBSOY
-              </div>
-            </div>
-          </div>
+          <aside className="local-guide">
+            <small>Teacher directory</small>
+            <h2>What would you like to try?</h2>
+            {teacherList.map(t => (
+              <Link href={`/teachers/${t.slug}`} key={t.slug}>
+                {t.name} · {t.specialties.slice(0, 2).join(" · ")}
+              </Link>
+            ))}
+          </aside>
         </div>
       </section>
 
@@ -148,23 +142,19 @@ export default function TeachersDirectoryPage() {
         </div>
       </section>
 
-      <section className="section section-alt">
+      <section className="section section-alt" id="graduates">
         <div className="section-inner">
           <div className="section-header">
             <span className="section-label">For teachers</span>
-            <h2>Teach with us in Long Beach</h2>
+            <h2>Reconnect with the school</h2>
             <p>
-              Are you a Long Beach-area yoga teacher — LBSOY graduate or otherwise — who
-              wants to be part of our directory? We&apos;re curating teachers who serve the
-              Long Beach community: clinical yoga therapists, senior yoga specialists,
-              community-class leaders, and Hospitality Certified teachers for hotel
-              programming.
+              Graduates, would you enjoy a casual meetup, a retreat or a teaching opportunity? Tell us what interests you. Local teachers can also request a directory profile. Include your preferred public name, specialties and how students can contact you.
             </p>
           </div>
           <div style={{ textAlign: "center", marginTop: 24 }}>
-            <Link href="/contact" className="btn-primary">
-              Apply to join the directory
-            </Link>
+            <a href={`mailto:${siteConfig.contact.email}?subject=Long%20Beach%20graduate%20and%20teacher%20community`} className="btn-primary">
+              Email the school
+            </a>
           </div>
         </div>
       </section>

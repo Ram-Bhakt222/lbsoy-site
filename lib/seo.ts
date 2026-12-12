@@ -31,7 +31,7 @@ export function buildMetadata({
     : undefined;
 
   return {
-    title: fullTitle,
+    title: { absolute: fullTitle },
     description,
     keywords,
     alternates: { canonical: url },

@@ -18,7 +18,7 @@ export const siteConfig = {
   ghlCalendarUrl: process.env.NEXT_PUBLIC_GHL_CALENDAR_URL ?? "",
 
   description:
-    "Long Beach School of Yoga is a yoga school for the city of Long Beach. Founded in 2012, we've trained over 100 yoga teachers, run senior wellness programs, offer yoga therapy, and stay in touch with our graduates wherever they end up teaching.",
+    "Founded in 2012 by Ram Bhakt, Long Beach School of Yoga connects people in Long Beach, California with local yoga teachers, community classes, workshops and senior yoga programs.",
 
   // Primary local-SEO signals — service-area, not address-anchored.
   locality: {
@@ -69,19 +69,18 @@ export const siteConfig = {
 
   // Primary navigation items
   nav: [
-    { label: "About", href: "/about" },
-    { label: "Yoga Therapy", href: "/yoga-therapy" },
-    { label: "Teacher Training", href: "/school-yoga" },
-    { label: "Teachers", href: "/teachers" },
-    { label: "Events", href: "/events" },
+    { label: "Classes & Events", href: "/events" },
+    { label: "Find a Teacher", href: "/teachers" },
     { label: "Senior Yoga", href: "/senior-wellness" },
+    { label: "Graduates", href: "/teachers#graduates" },
     { label: "Blog", href: "/blog" },
+    { label: "About", href: "/about" },
   ],
 
   // Footer link groups — keys map to the three Footer columns (Services / Company / Resources).
   footerLinks: {
     services: [
-      { label: "Yoga Therapy", href: "/yoga-therapy" },
+      { label: "School Programs", href: "/school-yoga" },
       { label: "Senior Yoga", href: "/senior-wellness" },
       { label: "Corporate Wellness", href: "/corporate-wellness" },
       { label: "Hotel & Hospitality Yoga", href: "/hotel-wellness" },
@@ -94,7 +93,7 @@ export const siteConfig = {
     ],
     resources: [
       { label: "About the School", href: "/about" },
-      { label: "Teacher Training (RYT-200)", href: "/school-yoga" },
+      { label: "Graduates", href: "/teachers#graduates" },
       { label: "Online Courses", href: "/online-courses" },
       { label: "Teachers", href: "/teachers" },
       { label: "Events", href: "/events" },

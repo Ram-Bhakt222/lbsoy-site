@@ -10,20 +10,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `Yoga Therapy & Corporate Wellness | ${siteConfig.name}`,
+    default: `Yoga Classes & Local Teachers | ${siteConfig.name}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [
-    "yoga long beach",
-    "yoga therapy long beach",
-    "corporate wellness long beach",
-    "yoga classes long beach",
-    "yoga near me",
-    "long beach wellness",
-    "belmont shore yoga",
-    "signal hill yoga",
-  ],
+  keywords: ["yoga classes Long Beach CA", "Long Beach yoga teachers", "senior yoga Long Beach"],
   verification: process.env.GOOGLE_SITE_VERIFICATION
     ? { google: process.env.GOOGLE_SITE_VERIFICATION }
     : undefined,
