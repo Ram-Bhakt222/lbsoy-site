@@ -41,6 +41,23 @@ const nextConfig = {
       // LA28 / Olympics
       { source: "/la28", destination: "/yoga-near-long-beach-convention-center", permanent: false },
       { source: "/olympics", destination: "/yoga-near-long-beach-convention-center", permanent: false },
+
+      // ---- Live PHP site (pre-cutover) URL map — added 2026-07-04 ----
+      // Blog hub: the PHP site calls it "Insights".
+      { source: "/insights", destination: "/blog", permanent: true },
+      { source: "/insights/:path*", destination: "/blog", permanent: true },
+
+      // Legacy posts were ported to /blog/<same-slug> on 2026-12-12 (content/blog, tag "From the Archive").
+      { source: "/post/:slug", destination: "/blog/:slug", permanent: true },
+
+      // Anything deeper under /post/ → blog index.
+      { source: "/post/:path*", destination: "/blog", permanent: true },
+
+      // Live PHP site uploads (post covers were copied to /legacy/posts).
+      { source: "/uploads/posts/:file", destination: "/legacy/posts/:file", permanent: true },
+
+      // PHP framework ghost URLs from the old build.
+      { source: "/public/:path*", destination: "/", permanent: true },
     ];
   },
 

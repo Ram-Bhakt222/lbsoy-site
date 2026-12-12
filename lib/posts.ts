@@ -11,12 +11,15 @@ export interface PostFrontmatter {
   title: string;
   description: string;
   date: string; // ISO
+  lastUpdated?: string; // ISO — set on living-guide refreshes; feeds dateModified in JSON-LD
   tag?: string;
   author?: string;
   coverImage?: string;
   keywords?: string[];
   city?: string; // e.g. "Long Beach"
   draft?: boolean;
+  // Optional FAQ block — rendered as FAQPage JSON-LD on the post page.
+  faq?: { question: string; answer: string }[];
 }
 
 export interface Post {
@@ -34,6 +37,8 @@ export function getAllPostSlugs(): string[] {
   ensureDir();
   return fs
     .readdirSync(POSTS_DIR)
+    // Skip internal files (_drafts-log.md, _archive/) — never publish them.
+    .filter((f) => !f.startsWith("_"))
     .filter((f) => f.endsWith(".md") || f.endsWith(".mdx"))
     .map((f) => f.replace(/\.(md|mdx)$/, ""));
 }
@@ -74,4 +79,40 @@ export async function getAllPostsMeta(): Promise<(PostFrontmatter & { slug: stri
   return posts
     .filter((p): p is PostFrontmatter & { slug: string; readingMinutes: number } => Boolean(p) && !p!.draft)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+/**
+ * Related posts for internal linking — scores by shared tag (strong signal)
+ * then keyword overlap (weak signal). Keeps every post 2 clicks from the
+ * rest of its topical cluster, which is the core of the local-SEO
+ * internal-linking strategy.
+ */
+export async function getRelatedPosts(
+  slug: string,
+  limit = 3
+): Promise<(PostFrontmatter & { slug: string; readingMinutes: number })[]> {
+  const current = await getPostBySlug(slug);
+  if (!current) return [];
+  const all = (await getAllPostsMeta()).filter((p) => p.slug !== slug);
+  const currentKeywords = new Set(
+    (current.frontmatter.keywords ?? []).map((k) => k.toLowerCase())
+  );
+
+  const scored = all.map((p) => {
+    let score = 0;
+    if (p.tag && current.frontmatter.tag && p.tag === current.frontmatter.tag) score += 5;
+    for (const k of p.keywords ?? []) {
+      if (currentKeywords.has(k.toLowerCase())) score += 1;
+    }
+    return { post: p, score };
+  });
+
+  return scored
+    .filter((s) => s.score > 0)
+    .sort((a, b) => b.score - a.score || (a.post.date < b.post.date ? 1 : -1))
+    .slice(0, limit)
+    .map((s) => s.post)
+    // Fallback: if nothing shares a tag/keyword, link the newest posts anyway.
+    .concat(scored.every((s) => s.score === 0) ? all.slice(0, limit) : [])
+    .slice(0, limit);
 }

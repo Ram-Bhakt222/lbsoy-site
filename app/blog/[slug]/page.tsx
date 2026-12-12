@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
-import { getAllPostSlugs, getPostBySlug } from "@/lib/posts";
+import { buildMetadata, breadcrumbSchema, articleSchema, faqPageSchema } from "@/lib/seo";
+import { getAllPostSlugs, getPostBySlug, getRelatedPosts } from "@/lib/posts";
 import { siteConfig } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import MailingListSignup from "@/components/MailingListSignup";
@@ -29,35 +29,36 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = await getPostBySlug(slug);
   if (!post) notFound();
 
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.frontmatter.title,
-    description: post.frontmatter.description,
-    datePublished: post.frontmatter.date,
-    dateModified: post.frontmatter.date,
-    author: {
-      "@type": "Organization",
-      name: post.frontmatter.author ?? siteConfig.name,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    mainEntityOfPage: `${siteConfig.url}/blog/${slug}`,
-    image: post.frontmatter.coverImage ?? `${siteConfig.url}/og-default.png`,
-  };
+  const related = await getRelatedPosts(slug, 3);
 
-  const breadcrumbs = breadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "Blog", path: "/blog" },
-    { name: post.frontmatter.title, path: `/blog/${slug}` },
-  ]);
+  const schemas: Record<string, unknown>[] = [
+    articleSchema({
+      headline: post.frontmatter.title,
+      description: post.frontmatter.description,
+      path: `/blog/${slug}`,
+      datePublished: post.frontmatter.date,
+      dateModified: post.frontmatter.lastUpdated ?? post.frontmatter.date,
+      image: post.frontmatter.coverImage,
+      authorName: post.frontmatter.author,
+      keywords: post.frontmatter.keywords,
+      city: post.frontmatter.city,
+      articleSection: post.frontmatter.tag,
+    }),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: post.frontmatter.title, path: `/blog/${slug}` },
+    ]),
+  ];
+  if (post.frontmatter.faq?.length) {
+    schemas.push(faqPageSchema(post.frontmatter.faq));
+  }
+
+  const isYogaTherapyPost = (post.frontmatter.tag ?? "").toLowerCase().includes("yoga therapy");
 
   return (
     <>
-      <JsonLd data={[articleSchema, breadcrumbs]} />
+      <JsonLd data={schemas} />
 
       <header className="page-header">
         <span className="section-label">{post.frontmatter.tag ?? "Long Beach Wellness"}</span>
@@ -68,7 +69,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             year: "numeric",
             month: "long",
             day: "numeric",
-          })}{" "}
+          })}
+          {post.frontmatter.lastUpdated && post.frontmatter.lastUpdated !== post.frontmatter.date && (
+            <>
+              {" "}
+              · Updated{" "}
+              {new Date(post.frontmatter.lastUpdated).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </>
+          )}{" "}
           · {post.readingMinutes} min read
         </p>
       </header>
@@ -76,6 +88,86 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <section className="section">
         <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
       </section>
+
+      {post.frontmatter.faq && post.frontmatter.faq.length > 0 && (
+        <section className="section">
+          <div className="section-inner">
+            <h2>Frequently Asked Questions</h2>
+            {post.frontmatter.faq.map((f) => (
+              <details key={f.question} style={{ marginTop: 16 }}>
+                <summary style={{ fontWeight: 600, cursor: "pointer" }}>{f.question}</summary>
+                <p style={{ marginTop: 8 }}>{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Local-first conversion path: LBSOY's own funnel before the MYN corporate CTA. */}
+      <section className="cta-banner">
+        {isYogaTherapyPost ? (
+          <>
+            <h2>Wondering if yoga therapy is right for you?</h2>
+            <p>
+              Long Beach School of Yoga offers a free consultation to talk through your condition,
+              goals, and whether one-on-one yoga therapy is a fit — no commitment.
+            </p>
+            <Link href="/free-consultation" className="btn-white">
+              Book a Free Consultation
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </>
+        ) : (
+          <>
+            <h2>Looking for a wellness program in Long Beach?</h2>
+            <p>
+              Long Beach School of Yoga offers{" "}
+              <Link href="/yoga-therapy" style={{ color: "white", textDecoration: "underline" }}>
+                yoga therapy
+              </Link>{" "}
+              and partners with{" "}
+              <a href={siteConfig.mynUrl} style={{ color: "white", textDecoration: "underline" }}>
+                My Yoga Network
+              </a>{" "}
+              to bring corporate wellness and hotel guest programming to Long Beach businesses.
+            </p>
+            <a
+              href={`${siteConfig.mynUrl}/corporate-wellness-programs`}
+              className="btn-white"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Request a Proposal
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </>
+        )}
+      </section>
+
+      {related.length > 0 && (
+        <section className="section">
+          <div className="section-inner">
+            <h2 style={{ marginBottom: 24 }}>Keep Reading</h2>
+            <div className="blog-grid">
+              {related.map((p) => (
+                <article key={p.slug} className="blog-card">
+                  <div className="blog-card-body">
+                    <div className="blog-card-tag">{p.tag ?? "Wellness"}</div>
+                    <h3>
+                      <Link href={`/blog/${p.slug}`}>{p.title}</Link>
+                    </h3>
+                    <p>{p.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section section-alt">
         <div className="ml-signup-section">
@@ -86,29 +178,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             blurb="New spots, local events, and wellness tips for Long Beach — straight to your inbox every couple of weeks. No spam."
           />
         </div>
-      </section>
-
-      <section className="cta-banner">
-        <h2>Looking for a wellness program in Long Beach?</h2>
-        <p>
-          Long Beach School of Yoga partners with{" "}
-          <a href={siteConfig.mynUrl} style={{ color: "white", textDecoration: "underline" }}>
-            My Yoga Network
-          </a>{" "}
-          to bring corporate wellness, yoga therapy, and hotel guest programming to Long Beach
-          businesses.
-        </p>
-        <a
-          href={`${siteConfig.mynUrl}/corporate-wellness-programs`}
-          className="btn-white"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Request a Proposal
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </a>
       </section>
 
       <section className="section section-alt">

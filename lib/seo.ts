@@ -592,7 +592,10 @@ export function itemListSchema(input: {
 }
 
 /**
- * Article JSON-LD for blog posts and evergreen content.
+ * BlogPosting JSON-LD for blog posts and evergreen content.
+ * BlogPosting is a subtype of Article — same pickup, more precise typing.
+ * `city` adds spatialCoverage + about — the local-relevance signal that
+ * ties every post back to the Long Beach entity.
  */
 export function articleSchema(input: {
   headline: string;
@@ -604,11 +607,13 @@ export function articleSchema(input: {
   authorName?: string;
   authorUrl?: string;
   keywords?: string[];
+  city?: string;
+  articleSection?: string;
 }) {
   const url = new URL(input.path, siteConfig.url).toString();
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     headline: input.headline,
     description: input.description,
@@ -619,19 +624,35 @@ export function articleSchema(input: {
       : `${siteConfig.url}/og-default.png`,
     datePublished: input.datePublished,
     dateModified: input.dateModified ?? input.datePublished,
-    author: {
-      "@type": "Person",
-      name: input.authorName ?? "Ram Bhakt",
-      url: input.authorUrl ?? `${siteConfig.url}/about`,
-    },
+    inLanguage: "en-US",
+    author:
+      input.authorName && input.authorName !== siteConfig.name
+        ? {
+            "@type": "Person",
+            name: input.authorName,
+            url: input.authorUrl ?? `${siteConfig.url}/about`,
+          }
+        : {
+            "@type": "Organization",
+            name: siteConfig.name,
+            url: siteConfig.url,
+          },
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,
+      url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
         url: `${siteConfig.url}/og-default.png`,
       },
     },
+    ...(input.city
+      ? {
+          spatialCoverage: { "@type": "City", name: input.city },
+          about: { "@type": "City", name: input.city },
+        }
+      : {}),
+    ...(input.articleSection ? { articleSection: input.articleSection } : {}),
     ...(input.keywords?.length ? { keywords: input.keywords.join(", ") } : {}),
   };
 }
