@@ -54,6 +54,7 @@ export const teacherRegistry: Record<string, Teacher> = {
   ram: {
     slug: "ram",
     name: "Ram Bhakt",
+    image: "/images/ram-bhakt-portrait.jpg",
     jobTitle: "Founder & Lead Instructor",
     tagline:
       "Founder of LBSOY (2012). Yoga therapist, E-RYT 500, and the lead trainer for our RYT-200 program.",

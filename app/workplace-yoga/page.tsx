@@ -179,7 +179,7 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
         </div>
       </div>
       <div class="hero-image">
-        <div class="hero-image-placeholder">Corporate yoga session in progress</div>
+        <div class="hero-image-placeholder has-photo"><img src="/images/ram-bhakt-teaching-pranayama.jpg" alt="Ram Bhakt teaching breathing techniques (pranayama) at a workshop" width="960" height="1200" loading="eager" fetchpriority="high" decoding="async"></div>
         <div class="hero-float-card">
           <div class="hero-float-number">28%</div>
           <div class="hero-float-label"><strong>Less</strong>Absenteeism</div>
@@ -264,7 +264,7 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
             <li>Enhanced company culture and retention</li>
           </ul>
         </div>
-        <div class="benefits-image">Photo: Workplace yoga session</div>
+        <div class="benefits-image has-photo"><img src="/images/yoga-workshop-group.jpg" alt="Workshop participants with instructor Ram Bhakt" width="473" height="473" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>

@@ -176,7 +176,7 @@ const PAGE_HTML = String.raw`<section class="hero">
         </div>
       </div>
       <div class="hero-image">
-        <div class="hero-image-placeholder">Photo: Corporate yoga session</div>
+        <div class="hero-image-placeholder has-photo"><img src="/images/group-yoga-workshop-instruction.jpg" alt="Ram Bhakt leading a group yoga and breathwork workshop" width="960" height="1200" loading="eager" fetchpriority="high" decoding="async"></div>
       </div>
     </div>
   </section>

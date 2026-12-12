@@ -256,7 +256,7 @@ export function CoursePage({ data }: { data: CoursePageData }) {
               <h2>Ram Bhakt, E-RYT 500</h2>
             </div>
             <div className="course-instructor">
-              <div className="course-instructor-avatar">Photo: Ram Bhakt</div>
+              <div className="course-instructor-avatar has-photo"><img src="/images/ram-bhakt-portrait-small.jpg" alt="Ram Bhakt, E-RYT 500 yoga teacher and yoga therapist" width={480} height={480} loading="lazy" decoding="async" /></div>
               <div className="course-instructor-body">
                 <p>{authors.ram.longBio}</p>
                 <div className="course-instructor-credentials">

@@ -239,7 +239,7 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
         <h2>Where Our Graduates Work</h2>
       </div>
       <div class="network-content">
-        <div class="network-image">Photo: Graduates networking at LBSOY annual meetup</div>
+        <div class="network-image has-photo"><img src="/images/lbsoy-community-group.jpg" alt="Long Beach School of Yoga graduates and community members together outdoors" width="1000" height="1000" loading="lazy" decoding="async"></div>
         <div class="network-text">
           <p>Our graduates aren't isolated practitioners — they're part of a thriving network spanning hospitals, schools, hotels, and corporate offices across the country. Many started as yoga enthusiasts in Long Beach and now lead wellness movements in their own communities.</p>
           <ul class="network-features">

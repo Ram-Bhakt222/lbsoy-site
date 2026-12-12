@@ -33,6 +33,19 @@ function ensureDir() {
   if (!fs.existsSync(POSTS_DIR)) fs.mkdirSync(POSTS_DIR, { recursive: true });
 }
 
+/**
+ * Returns a cover image path only if it will actually load: remote URLs pass
+ * through, site-relative paths must exist under /public. Many generated posts
+ * point at hero images that were never committed, so this keeps broken
+ * <img> tags and 404 share images off the page.
+ */
+export function existingImage(src?: string): string | undefined {
+  if (!src) return undefined;
+  if (/^https?:\/\//.test(src)) return src;
+  const file = path.join(process.cwd(), "public", decodeURIComponent(src.split("?")[0]));
+  return fs.existsSync(file) ? src : undefined;
+}
+
 export function getAllPostSlugs(): string[] {
   ensureDir();
   return fs

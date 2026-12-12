@@ -95,8 +95,19 @@ export default async function EventDetailPage({ params }: Props) {
           </nav>
 
           <div className="about-grid" style={{ alignItems: "start", gap: 48 }}>
-            <div className="about-image-placeholder">
-              {event.image ? null : `Image: ${event.title}`}
+            <div className={`about-image-placeholder${event.image ? " has-photo" : ""}`}>
+              {event.image ? (
+                <img
+                  src={event.image}
+                  alt={event.title}
+                  width={1000}
+                  height={1000}
+                  loading="eager"
+                  decoding="async"
+                />
+              ) : (
+                `Image: ${event.title}`
+              )}
             </div>
             <div className="about-content">
               <span className="section-label">

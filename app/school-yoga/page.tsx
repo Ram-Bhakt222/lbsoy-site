@@ -163,7 +163,7 @@ const PAGE_HTML = String.raw`<section class="hero">
         </div>
       </div>
       <div>
-        <div class="hero-image-placeholder">Students practicing mindfulness in classroom</div>
+        <div class="hero-image-placeholder has-photo"><img src="/images/classroom-yoga-session.jpg" alt="Ram Bhakt guiding a student into triangle pose during a classroom yoga session" width="579" height="724" loading="eager" fetchpriority="high" decoding="async"></div>
         <div class="hero-float-card">
           <div class="hero-float-number">40%</div>
           <div class="hero-float-label"><strong>Reduced</strong>Anxiety</div>
@@ -245,7 +245,7 @@ const PAGE_HTML = String.raw`<section class="hero">
             <li>Positive school climate and culture</li>
           </ul>
         </div>
-        <div class="benefits-image">Photo: School yoga session with students</div>
+        <div class="benefits-image has-photo"><img src="/images/family-yoga-class-kids.jpg" alt="Parents and young children at a family yoga class" width="1000" height="1000" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>

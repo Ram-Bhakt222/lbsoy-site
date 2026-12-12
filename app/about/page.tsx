@@ -1,3 +1,4 @@
+import SocialLinks from "@/components/SocialLinks";
 import SchoolReviews from "@/components/SchoolReviews";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
@@ -43,6 +44,20 @@ export default function AboutPage() {
             <p>Our community includes <Link href="/senior-wellness">senior yoga</Link>, local workshops and online learning. Through <a href="https://myyoganetwork.com">My Yoga Network</a>, we also connect teachers with schools, workplaces and hotels.</p></article>
           <article><h3>Were you part of a training group?</h3>
             <p>We would love to hear where you teach now. <Link href="/teachers#graduates">Tell us about your work</Link>, share a class or suggest a graduate gathering.</p></article>
+        </div>
+      </section>
+      <section className="section section-alt" aria-labelledby="archive-photos">
+        <div className="section-inner">
+          <div className="section-header">
+            <span className="section-label">From the training archive</span>
+            <h2 id="archive-photos">Teacher training in Long Beach</h2>
+          </div>
+          <div className="photo-strip">
+            <img src="/images/lbsoy-teacher-training-graduates.jpg" alt="Long Beach School of Yoga RYT-200 graduates holding their certificates with founder Ram Bhakt" width={960} height={1200} loading="lazy" decoding="async" />
+            <img src="/images/classroom-yoga-session.jpg" alt="Ram Bhakt guiding a trainee into triangle pose during a teacher training session" width={579} height={724} loading="lazy" decoding="async" />
+            <img src="/images/lbsoy-teacher-training-outdoor-practice.jpg" alt="Teacher trainees practicing outdoors with Ram Bhakt" width={960} height={1200} loading="lazy" decoding="async" />
+          </div>
+          <SocialLinks label="Graduate stories and community" />
         </div>
       </section>
       <SchoolReviews />

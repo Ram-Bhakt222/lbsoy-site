@@ -162,7 +162,7 @@ const PAGE_HTML = String.raw`<section class="hero">
         </div>
       </div>
       <div>
-        <div class="hero-image-placeholder">Poolside yoga session at luxury hotel</div>
+        <div class="hero-image-placeholder has-photo"><img src="/images/sunrise-beach-meditation.jpg" alt="Sunrise meditation on the beach" width="960" height="1200" loading="eager" fetchpriority="high" decoding="async"></div>
         <div class="hero-float-card">
           <div class="hero-float-number">4.8</div>
           <div class="hero-float-label"><strong>Star</strong>Guest Ratings</div>
@@ -244,7 +244,7 @@ const PAGE_HTML = String.raw`<section class="hero">
             <li>Repeat bookings and enhanced guest loyalty</li>
           </ul>
         </div>
-        <div class="benefits-image">Photo: Luxury hotel wellness amenities</div>
+        <div class="benefits-image has-photo"><img src="/images/beach-yoga-warrior-pose.jpg" alt="Warrior III balance pose on the beach at sunset" width="1000" height="1000" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>

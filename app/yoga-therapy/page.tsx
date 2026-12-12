@@ -181,7 +181,7 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
         </div>
       </div>
       <div class="hero-image">
-        <div class="hero-image-placeholder">Photo: Yoga Therapy Session</div>
+        <div class="hero-image-placeholder has-photo"><img src="/images/yoga-therapy-hands-on-session.jpg" alt="Ram Bhakt working hands-on with a student during a yoga therapy session" width="960" height="1200" loading="eager" fetchpriority="high" decoding="async"></div>
       </div>
     </div>
   </section>
@@ -305,7 +305,7 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
         <h2>Ram Bhakt</h2>
       </div>
       <div class="therapist-grid">
-        <div class="therapist-image-placeholder">Photo: Ram Bhakt, Certified Yoga Therapist</div>
+        <div class="therapist-image-placeholder has-photo"><img src="/images/ram-bhakt-yoga-therapy-adjustment.jpg" alt="Ram Bhakt, registered yoga therapist, guiding a student into a seated twist" width="900" height="1200" loading="lazy" decoding="async"></div>
         <div class="therapist-content">
           <p>Ram Bhakt is an E-RYT 500 certified yoga instructor, registered yoga therapist, and founder of Long Beach School of Yoga. With over a decade of experience in both traditional yoga and clinical yoga therapy, Ram brings a unique blend of ancient yogic wisdom and modern scientific understanding to every session.</p>
           <p>Ram's clinical expertise includes working with clients managing chronic pain, anxiety, PTSD, and post-injury recovery. His approach is grounded in biomechanics, anatomy, and evidence-based therapeutic protocols, ensuring that each session is both healing and safe.</p>

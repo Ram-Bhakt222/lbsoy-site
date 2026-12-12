@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { buildMetadata, breadcrumbSchema, articleSchema, faqPageSchema } from "@/lib/seo";
-import { getAllPostSlugs, getPostBySlug, getRelatedPosts } from "@/lib/posts";
+import { existingImage, getAllPostSlugs, getPostBySlug, getRelatedPosts } from "@/lib/posts";
 import { siteConfig } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import MailingListSignup from "@/components/MailingListSignup";
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: post.frontmatter.description,
     path: `/blog/${slug}`,
     keywords: post.frontmatter.keywords,
-    image: post.frontmatter.coverImage,
+    image: existingImage(post.frontmatter.coverImage),
   });
 }
 
@@ -30,6 +30,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   if (!post) notFound();
 
   const related = await getRelatedPosts(slug, 3);
+  const cover = existingImage(post.frontmatter.coverImage);
 
   const schemas: Record<string, unknown>[] = [
     articleSchema({
@@ -38,7 +39,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       path: `/blog/${slug}`,
       datePublished: post.frontmatter.date,
       dateModified: post.frontmatter.lastUpdated ?? post.frontmatter.date,
-      image: post.frontmatter.coverImage,
+      image: cover,
       authorName: post.frontmatter.author,
       keywords: post.frontmatter.keywords,
       city: post.frontmatter.city,
@@ -84,6 +85,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           · {post.readingMinutes} min read
         </p>
       </header>
+
+      {cover && (
+        <figure className="post-cover">
+          <img src={cover} alt={post.frontmatter.title} loading="eager" decoding="async" />
+        </figure>
+      )}
 
       <section className="section">
         <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />

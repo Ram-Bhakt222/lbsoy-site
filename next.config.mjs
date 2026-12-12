@@ -13,9 +13,11 @@ const nextConfig = {
   async redirects() {
     return [
       // Legacy WordPress paths -> new routes
-      { source: "/yoga-teacher-training", destination: "/", permanent: true },
-      { source: "/ytt", destination: "/", permanent: true },
-      { source: "/200-hour-yoga-teacher-training", destination: "/", permanent: true },
+      { source: "/yoga-teacher-training", destination: "/about", permanent: true },
+      { source: "/ytt", destination: "/about", permanent: true },
+      // Old-site URL still linked from the YouTube channel description.
+      { source: "/teacher-training", destination: "/about", permanent: true },
+      { source: "/200-hour-yoga-teacher-training", destination: "/about", permanent: true },
 
       // Plural/singular normalization
       { source: "/blogs", destination: "/blog", permanent: true },

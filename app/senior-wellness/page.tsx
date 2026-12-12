@@ -162,7 +162,7 @@ const PAGE_HTML = String.raw`<section class="hero">
         </div>
       </div>
       <div>
-        <div class="hero-image-placeholder">Seniors practicing gentle yoga together</div>
+        <div class="hero-image-placeholder has-photo"><img src="/images/senior-qigong-class.jpg" alt="Older adults practicing gentle qigong together with Ram Bhakt" width="960" height="1200" loading="eager" fetchpriority="high" decoding="async"></div>
         <div class="hero-float-card">
           <div class="hero-float-number">40%</div>
           <div class="hero-float-label"><strong>Fall</strong>Reduction</div>
@@ -244,7 +244,7 @@ const PAGE_HTML = String.raw`<section class="hero">
             <li>Support for maintaining active lifestyle</li>
           </ul>
         </div>
-        <div class="benefits-image">Photo: Senior yoga group session</div>
+        <div class="benefits-image has-photo"><img src="/images/senior-yoga-class.jpg" alt="Older adults smiling on their mats during a gentle yoga class" width="540" height="540" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>

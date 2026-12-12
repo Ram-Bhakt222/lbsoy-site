@@ -50,12 +50,18 @@ export const siteConfig = {
   },
 
   social: {
-    instagram: "https://www.instagram.com/longbeachschoolofyoga",
+    instagram: "https://www.instagram.com/lbsoy/",
     facebook: "https://www.facebook.com/longbeachschoolofyoga",
-    // Private community group — owned by LBSOY. Audience-proof signal for sameAs.
+    // "Yoga in Long Beach" — public Facebook group run by LBSOY. Audience-proof signal for sameAs.
     facebookGroup: "https://www.facebook.com/groups/139813469923850",
-    youtube: "https://www.youtube.com/c/Longbeachschoolofyoga",
+    youtube: "https://www.youtube.com/@longbeachschoolofyoga",
     linkedin: "https://www.linkedin.com/in/longbeachschoolofyoga/",
+  },
+
+  // Google Business Profile, by place ID so links survive a name change.
+  google: {
+    reviewsUrl: "https://search.google.com/local/reviews?placeid=ChIJHUOjSEYx3YARwZL5uAEM8Q4",
+    mapsUrl: "https://www.google.com/maps/place/?q=place_id:ChIJHUOjSEYx3YARwZL5uAEM8Q4",
   },
 
   // Founder + history — used in About page, Person JSON-LD, and llms.txt.

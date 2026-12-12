@@ -23,14 +23,19 @@ export function buildMetadata({
   keywords,
 }: BuildMetadataInput): Metadata {
   const url = new URL(path, siteConfig.url).toString();
+  // Brand suffix once, and only when it still fits in a Google results
+  // title (~65 chars). Titles that already name the school are left alone.
+  const withSuffix = `${title} | ${siteConfig.name}`;
   const fullTitle =
-    title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
+    title.includes(siteConfig.name) || (withSuffix.length > 65 && path !== "/")
+      ? title
+      : withSuffix;
 
-  const ogImage = image
-    ? (image.startsWith("http") ? image : new URL(image, siteConfig.url).toString())
-    : undefined;
+  const ogImage = new URL(image ?? "/og-default.jpg", siteConfig.url).toString();
 
   return {
+    // `absolute` stops the root layout's "%s | Long Beach School of Yoga"
+    // template from appending the brand a second time.
     title: { absolute: fullTitle },
     description,
     keywords,
@@ -44,13 +49,13 @@ export function buildMetadata({
       siteName: siteConfig.name,
       title: fullTitle,
       description,
-      images: ogImage ? [{ url: ogImage }] : undefined,
+      images: [{ url: ogImage }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ogImage ? [ogImage] : undefined,
+      images: [ogImage],
     },
   };
 }
@@ -69,7 +74,7 @@ export function localBusinessSchema() {
     alternateName: siteConfig.shortName,
     description: siteConfig.description,
     url: siteConfig.url,
-    image: `${siteConfig.url}/og-default.png`,
+    image: `${siteConfig.url}/og-default.jpg`,
     foundingDate: String(siteConfig.founder.foundedYear),
     founder: {
       "@type": "Person",
@@ -98,6 +103,7 @@ export function localBusinessSchema() {
       siteConfig.social.facebookGroup,
       siteConfig.social.youtube,
       siteConfig.social.linkedin,
+      siteConfig.google.mapsUrl,
     ].filter(Boolean),
   };
 }
@@ -136,6 +142,7 @@ export function educationalOrganizationSchema() {
       siteConfig.social.facebookGroup,
       siteConfig.social.youtube,
       siteConfig.social.linkedin,
+      siteConfig.google.mapsUrl,
     ].filter(Boolean),
     hasCredential: [
       {
@@ -197,7 +204,7 @@ export function courseSchema(input: {
       ? (input.image.startsWith("http")
           ? input.image
           : new URL(input.image, siteConfig.url).toString())
-      : `${siteConfig.url}/og-default.png`,
+      : `${siteConfig.url}/og-default.jpg`,
     provider: {
       "@type": "EducationalOrganization",
       name: input.provider ?? siteConfig.name,
@@ -621,7 +628,7 @@ export function articleSchema(input: {
       ? (input.image.startsWith("http")
           ? input.image
           : new URL(input.image, siteConfig.url).toString())
-      : `${siteConfig.url}/og-default.png`,
+      : `${siteConfig.url}/og-default.jpg`,
     datePublished: input.datePublished,
     dateModified: input.dateModified ?? input.datePublished,
     inLanguage: "en-US",
@@ -643,7 +650,7 @@ export function articleSchema(input: {
       url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
-        url: `${siteConfig.url}/og-default.png`,
+        url: `${siteConfig.url}/og-default.jpg`,
       },
     },
     ...(input.city
