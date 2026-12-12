@@ -11,6 +11,9 @@ export default function Footer() {
         </div>
         <div className="footer-grid">
           <div>
+            <Link href="/" className="footer-logo" aria-label="Long Beach School of Yoga home">
+              <img src="/images/lbsoy-logo-160.png" alt="" width={64} height={64} />
+            </Link>
             <div className="footer-brand">
               Long Beach <span>School of Yoga</span>
             </div>

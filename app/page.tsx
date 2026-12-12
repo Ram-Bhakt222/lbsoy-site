@@ -1,4 +1,5 @@
 import SocialLinks from "@/components/SocialLinks";
+import { PartnerStrip } from "@/components/PartnerLogos";
 import SchoolReviews from "@/components/SchoolReviews";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
@@ -81,6 +82,7 @@ export default function HomePage() {
         <Link className="btn-white" href="/about">Read our story</Link>
       </section>
       <SchoolReviews />
+      <PartnerStrip />
       <section className="section" aria-label="Find Long Beach School of Yoga online">
         <div className="section-inner">
           <SocialLinks label="Follow the school" />

@@ -17,6 +17,9 @@ export const siteConfig = {
   // No public booking calendar — contact is email-first.
   ghlCalendarUrl: process.env.NEXT_PUBLIC_GHL_CALENDAR_URL ?? "",
 
+  // Brand logo (transparent PNG, 512px). Colors are in docs/PARTNERS.md.
+  logo: "/images/lbsoy-logo.png",
+
   description:
     "Founded in 2012 by Ram Bhakt, Long Beach School of Yoga connects people in Long Beach, California with local yoga teachers, community classes, workshops and senior yoga programs.",
 
@@ -94,6 +97,7 @@ export const siteConfig = {
     company: [
       { label: "Blog", href: "/blog" },
       { label: "FAQs", href: "/faqs" },
+      { label: "Partners", href: "/partners" },
       { label: "Contact", href: "/contact" },
       { label: "My Yoga Network", href: "https://myyoganetwork.com" },
     ],

@@ -75,6 +75,12 @@ export function localBusinessSchema() {
     description: siteConfig.description,
     url: siteConfig.url,
     image: `${siteConfig.url}/og-default.jpg`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteConfig.url}${siteConfig.logo}`,
+      width: 512,
+      height: 512,
+    },
     foundingDate: String(siteConfig.founder.foundedYear),
     founder: {
       "@type": "Person",
@@ -122,6 +128,7 @@ export function educationalOrganizationSchema() {
     alternateName: siteConfig.shortName,
     description: siteConfig.description,
     url: siteConfig.url,
+    logo: `${siteConfig.url}${siteConfig.logo}`,
     foundingDate: String(siteConfig.founder.foundedYear),
     founder: {
       "@type": "Person",
@@ -650,7 +657,9 @@ export function articleSchema(input: {
       url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
-        url: `${siteConfig.url}/og-default.jpg`,
+        url: `${siteConfig.url}${siteConfig.logo}`,
+        width: 512,
+        height: 512,
       },
     },
     ...(input.city

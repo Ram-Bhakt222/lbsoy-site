@@ -18,13 +18,12 @@ export const metadata: Metadata = {
   verification: process.env.GOOGLE_SITE_VERIFICATION
     ? { google: process.env.GOOGLE_SITE_VERIFICATION }
     : undefined,
-  icons: { icon: "/favicon.ico" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#7A8B6F",
+  themeColor: "#0094DA",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -16,7 +16,10 @@ export default function NavBar() {
     }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
       <div className="nav-inner">
         <Link href="/" className="nav-logo" onClick={() => setOpen(false)}>
-          Long Beach <span>School of Yoga</span>
+          <img src="/images/lbsoy-logo-160.png" alt="" width={44} height={44} />
+          <span className="nav-logo-text">
+            Long Beach <span>School of Yoga</span>
+          </span>
         </Link>
         <button ref={toggle} className="mobile-menu" type="button"
           aria-controls="main-links" aria-expanded={open} onClick={() => setOpen(!open)}>
