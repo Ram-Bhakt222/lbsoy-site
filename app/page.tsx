@@ -1,3 +1,4 @@
+import SchoolReviews from "@/components/SchoolReviews";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -60,10 +61,11 @@ export default function HomePage() {
         </div>
       </section>
       <section className="cta-banner">
-        <h2>Meet Long Beach School of Yoga</h2>
-        <p>Ram Bhakt founded the school in 2012. Today our community brings together local students, graduates and teachers.</p>
+        <h2>Teaching yoga in Long Beach since 2012</h2>
+        <p>Ram Bhakt started Long Beach School of Yoga to train teachers. Early groups practiced together at Cal State Long Beach. Today you can meet our graduates, find a local class or reconnect with the people you trained with.</p>
         <Link className="btn-white" href="/about">Read our story</Link>
       </section>
+      <SchoolReviews />
     </>
   );
 }

@@ -374,3 +374,19 @@ img { max-width: 100%; height: auto; display: block; }
   .hero-inner { grid-template-columns:minmax(0,1fr); gap:32px; }
   .hero-actions a { width:100%; justify-content:center; }
 }
+
+.school-reviews { background: var(--warm-cream); scroll-margin-top: 74px; }
+.school-reviews .section-label { color: #465b42; }
+.school-reviews .review-columns { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px,6vw,84px); align-items: center; }
+.review-columns figure { border-left: 3px solid #9aad8e; margin: 0 0 28px; padding-left: 22px; }
+.review-columns blockquote { font: 500 clamp(24px,2.2vw,31px)/1.25 var(--font-heading); color: #23473e; }
+.review-columns figcaption, .review-note { color: #445744; font-size: 15px; line-height: 1.6; }
+.review-columns figcaption { margin-top: 10px; }
+.review-note { margin-bottom: 14px; }
+.review-note a { color: inherit; text-decoration: underline; }
+.review-columns iframe { display:block; width:100%; border:0; border-radius:16px; }
+.review-columns > div { min-width:0; }
+@media(max-width: 800px) {
+  .school-reviews .review-columns { grid-template-columns: minmax(0,1fr); }
+  .school-reviews .section-header { margin-bottom:32px; }
+}
