@@ -24,6 +24,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, message: "Invalid request." }, { status: 400 });
   }
 
+  // Honeypot: the form's hidden field. Bots fill it; people never see it.
+  // Answer "ok" so the bot moves on, and forward nothing.
+  if (body.hp) return NextResponse.json({ ok: true });
+
   const name = (body.name || "").trim().slice(0, 120);
   const email = (body.email || "").trim().toLowerCase();
   const phone = (body.phone || "").trim().slice(0, 40);

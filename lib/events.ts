@@ -12,6 +12,16 @@ import { siteConfig } from "./site";
  * - When an event is over, set `isPast: true` — the directory filters it out
  *   of the "Upcoming" list but the page itself stays indexed for reference.
  *
+ * Purpose (2026-12-12): this is LBSOY's local events hub. It lists
+ *   1. events LBSOY hosts,
+ *   2. events led by LBSOY graduates and partner teachers, and
+ *   3. community listings: wellness events run by other Long Beach
+ *      organizers (runs, mindful movement, markets, recovery, etc.).
+ * Every entry gets a page with Event JSON-LD, so the hub builds local
+ * authority for the school, gives graduates a place to be found, and feeds
+ * search and AI answer engines. `location.city` is on every entry, so the
+ * same registry can serve other cities later (see docs/EVENTS.md).
+ *
  * To add a recurring event (e.g. weekly community class), create one entry
  * per occurrence — Schema.org's `Event` type expects discrete dated instances.
  * For a true recurring series, swap to `EventSeries` later if needed.
@@ -22,7 +32,27 @@ export type EventCategory =
   | "workshop"
   | "retreat"
   | "training"
-  | "online";
+  | "online"
+  | "wellness-event";
+
+/** Who runs the event. Drives the grouping on /events and the label on each page. */
+export type EventHostType = "lbsoy" | "graduate" | "partner" | "community";
+
+export const CATEGORY_LABELS: Record<EventCategory, string> = {
+  "community-class": "Community class",
+  workshop: "Workshop",
+  retreat: "Retreat",
+  training: "Training",
+  online: "Online",
+  "wellness-event": "Wellness event",
+};
+
+export const HOST_LABELS: Record<EventHostType, string> = {
+  lbsoy: "Hosted by Long Beach School of Yoga",
+  graduate: "Led by an LBSOY graduate",
+  partner: "Partner teacher",
+  community: "Community listing",
+};
 
 export interface LbsoyEvent {
   slug: string;
@@ -38,6 +68,17 @@ export interface LbsoyEvent {
   /** Slug of the teacher in lib/teachers.ts (or null if external) */
   teacherSlug?: string;
   teacherName?: string;
+  /** Who runs it. Defaults to "graduate" when teacherSlug is set, else "lbsoy". */
+  hostType?: EventHostType;
+  /** For partner/community events: the organization or person running it. */
+  organizerName?: string;
+  organizerUrl?: string;
+  /** Long Beach neighborhood, e.g. "Belmont Shore", for local search and AI answers. */
+  neighborhood?: string;
+  /** Human-readable repeat pattern, e.g. "Every Saturday, 10 a.m." (one entry per dated occurrence still required). */
+  recurrence?: string;
+  /** Community listings link out to the organizer's own page instead of an LBSOY RSVP. */
+  externalUrl?: string;
   /** Venue */
   location: {
     name: string;
@@ -85,7 +126,7 @@ export const eventRegistry: Record<string, LbsoyEvent> = {
     priceLabel: "Free · Donations welcome",
     registrationUrl: "/contact",
     capacity: 30,
-    isPast: false,
+    isPast: true,
     updatedAt: "2026-04-29",
     keywords: [
       "community yoga long beach",
@@ -155,4 +196,34 @@ export function formatEventDateShort(iso: string): string {
     day: "numeric",
     timeZone: "America/Los_Angeles",
   });
+}
+
+/** Resolve who hosts an event. */
+export function hostTypeOf(e: LbsoyEvent): EventHostType {
+  return e.hostType ?? (e.teacherSlug ? "graduate" : "lbsoy");
+}
+
+/** Upcoming events run by LBSOY, its graduates, or partner teachers. */
+export const upcomingSchoolEvents = (): LbsoyEvent[] =>
+  upcomingEvents().filter((e) => hostTypeOf(e) !== "community");
+
+/** Upcoming wellness events run by other Long Beach organizers. */
+export const upcomingCommunityEvents = (): LbsoyEvent[] =>
+  upcomingEvents().filter((e) => hostTypeOf(e) === "community");
+
+/** Upcoming events in a given city (for future city pages). */
+export const upcomingEventsInCity = (city: string): LbsoyEvent[] =>
+  upcomingEvents().filter(
+    (e) => e.location.city.toLowerCase() === city.toLowerCase()
+  );
+
+export function eventsAreFree(e: LbsoyEvent): boolean {
+  return e.price === 0;
+}
+
+/** Venue line used on cards and pages. */
+export function eventPlace(e: LbsoyEvent): string {
+  if (e.location.isOnline) return "Online";
+  const area = e.neighborhood ? `${e.neighborhood}, ` : "";
+  return `${e.location.name} · ${area}${e.location.city}, ${e.location.region}`;
 }

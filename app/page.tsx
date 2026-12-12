@@ -38,6 +38,7 @@ export default function HomePage() {
               <p>No upcoming public dates are listed right now. Tell us your neighborhood, the days that work for you and whether you prefer a group or a private session.</p>
               <a href={`mailto:${siteConfig.contact.email}?subject=My%20first%20Long%20Beach%20class`}>Email us about the next class →</a>
             </>}
+            <Link href="/events">See the Long Beach events calendar →</Link>
             <Link href="/senior-wellness">Explore senior yoga →</Link>
             <Link href="/teachers#graduates">Reconnect with fellow graduates →</Link>
           </aside>
@@ -59,6 +60,19 @@ export default function HomePage() {
             <p>Explore <Link href="/online-courses">online courses</Link> or read the <Link href="/blog">school journal</Link>. For future teacher training dates, <Link href="/contact">contact the school</Link>.</p></article>
           <article><h3>Can our organization host a class?</h3>
             <p>See options for <Link href="/school-yoga">schools</Link>, <Link href="/hotel-wellness">hotels</Link> and <Link href="/corporate-wellness">workplaces</Link>. Share your location, preferred dates and group size so we can discuss a program with My Yoga Network.</p></article>
+        </div>
+      </section>
+      <section className="section section-alt">
+        <div className="section-inner">
+          <div className="section-header">
+            <span className="section-label">Events</span>
+            <h2>Yoga and wellness events in Long Beach</h2>
+            <p>See classes with our graduates, community workshops and drop-in classes at city parks. Teachers and local organizers can list their own events too.</p>
+          </div>
+          <div className="hero-actions" style={{ justifyContent: "center" }}>
+            <Link href="/events" className="btn-primary">See the events calendar</Link>
+            <Link href="/events#submit-event" className="btn-secondary">List your event</Link>
+          </div>
         </div>
       </section>
       <section className="cta-banner">
