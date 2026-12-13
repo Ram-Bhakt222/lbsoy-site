@@ -20,30 +20,48 @@ export default function HomePage() {
       <section className="hero">
         <div className="hero-inner">
           <div className="hero-content">
-            <div className="hero-badge">Long Beach, CA · Since 2012</div>
             <h1>Find your yoga community in <em>Long Beach</em></h1>
-            <p className="hero-sub">Meet local teachers, try a beginner class or find a workshop. Long Beach School of Yoga connects students and graduates across the city.</p>
+            <p className="hero-sub">Meet local teachers, try a beginner class or find a workshop. Long Beach School of Yoga has taught here since 2012 and connects students and graduates across the city.</p>
             <div className="hero-actions">
               <Link className="btn-primary" href="/teachers">Find a teacher</Link>
               <Link className="btn-secondary" href="/events">Classes &amp; events</Link>
             </div>
           </div>
-          <aside className="local-guide">
+          <figure className="hero-photo">
+            <img
+              src="/images/beach-yoga-class-long-beach.jpg"
+              alt="Group yoga class on the sand in Long Beach, with the port in the distance"
+              width={960}
+              height={1200}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section className="home-guide" aria-label="Next steps">
+        <aside className="local-guide local-guide--wide">
+          <div>
             <small>{next ? "Next event" : "New to yoga?"}</small>
             {next ? <>
               <h2>{next.title}</h2>
               <p>{formatEventDate(next.startDate)}</p>
-              <Link href={`/events/${next.slug}`}>View location and event details →</Link>
             </> : <>
               <h2>Let’s find your first class</h2>
               <p>No upcoming public dates are listed right now. Tell us your neighborhood, the days that work for you and whether you prefer a group or a private session.</p>
-              <a href={`mailto:${siteConfig.contact.email}?subject=My%20first%20Long%20Beach%20class`}>Email us about the next class →</a>
             </>}
+          </div>
+          <div className="local-guide-links">
+            {next
+              ? <Link href={`/events/${next.slug}`}>View location and event details →</Link>
+              : <a href={`mailto:${siteConfig.contact.email}?subject=My%20first%20Long%20Beach%20class`}>Email us about the next class →</a>}
             <Link href="/events">See the Long Beach events calendar →</Link>
             <Link href="/senior-wellness">Explore senior yoga →</Link>
             <Link href="/teachers#graduates">Reconnect with fellow graduates →</Link>
-          </aside>
-        </div>
+          </div>
+        </aside>
       </section>
       <section className="section">
         <div className="section-header">

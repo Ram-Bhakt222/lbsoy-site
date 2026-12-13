@@ -84,7 +84,6 @@ const PAGE_HTML_TOP = String.raw`<!-- Navigation -->
   <!-- Hero -->
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">We're Here to Help</div>
       <h1>Get in Touch</h1>
       <p class="hero-sub">Have questions about our yoga services? Want to book a session or discuss a corporate wellness program? We'd love to hear from you. Reach out using any method below.</p>
     </div>

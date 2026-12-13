@@ -501,3 +501,18 @@ img { max-width: 100%; height: auto; display: block; }
 .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 20px 0; }
 .prose th, .prose td { padding: 8px 12px; border-bottom: 1px solid rgba(0,0,0,0.08); text-align: left; vertical-align: top; font-size: 15px; }
 .prose pre { max-width: 100%; overflow-x: auto; }
+
+/* === HOME HERO PHOTO + NEXT-STEPS BAND === */
+.hero-photo { margin: 0; position: relative; }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 85%; border-radius: 24px; box-shadow: 0 24px 60px rgba(11,79,120,0.22); background: var(--warm-cream-dark); }
+.home-guide { position: relative; z-index: 2; max-width: 1200px; margin: -40px auto 0; padding: 0 24px 24px; }
+.local-guide--wide { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+.local-guide--wide h2 { margin-bottom: 12px; }
+.local-guide--wide p { margin-bottom: 0; }
+.local-guide--wide .local-guide-links a:first-child { border-top: 0; padding-top: 0; }
+@media (max-width: 968px) {
+  .hero-photo img { aspect-ratio: 4 / 3; object-position: 50% 80%; }
+  .home-guide { margin-top: -24px; padding: 0 16px 8px; }
+  .local-guide--wide { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .local-guide--wide .local-guide-links a:first-child { border-top: 1px solid #ffffff40; padding-top: 14px; }
+}
