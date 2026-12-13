@@ -36,8 +36,8 @@ const nextConfig = {
       { source: "/instructors", destination: "/teachers", permanent: true },
       { source: "/find-a-teacher", destination: "/teachers", permanent: true },
 
-      // Events: catch the live-site /upcoming-event/ pattern.
-      { source: "/upcoming-event/:slug*", destination: "/events/:slug*", permanent: true },
+      // Events: the old site's two event pages are past events with no new page, so they go to the calendar.
+      { source: "/upcoming-event/:path*", destination: "/events", permanent: true },
       { source: "/calendar", destination: "/events", permanent: true },
 
       // LA28 / Olympics
@@ -58,7 +58,15 @@ const nextConfig = {
       // Live PHP site uploads (post covers were copied to /legacy/posts).
       { source: "/uploads/posts/:file", destination: "/legacy/posts/:file", permanent: true },
 
-      // PHP framework ghost URLs from the old build.
+      // The old site was also indexed under /public/... duplicates: send each to its real page first.
+      { source: "/public/post/:slug", destination: "/blog/:slug", permanent: true },
+      { source: "/public/insights", destination: "/blog", permanent: true },
+      { source: "/public/about", destination: "/about", permanent: true },
+      { source: "/public/contact", destination: "/contact", permanent: true },
+      { source: "/public/services", destination: "/services", permanent: true },
+      { source: "/public/teacher-training", destination: "/about", permanent: true },
+      { source: "/public/upcoming-event/:path*", destination: "/events", permanent: true },
+      // Anything else under /public goes home.
       { source: "/public/:path*", destination: "/", permanent: true },
     ];
   },
