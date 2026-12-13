@@ -492,3 +492,12 @@ img { max-width: 100%; height: auto; display: block; }
   .nav-logo { font-size: 18px; gap: 8px; }
   .nav-logo img { width: 36px; height: 36px; }
 }
+
+/* === LONG-CONTENT SAFETY: nothing in a post may push the page wider than the screen === */
+.prose { min-width: 0; overflow-wrap: anywhere; }
+.prose img, .prose video { max-width: 100%; height: auto; }
+.prose iframe { max-width: 100%; }
+.prose iframe[src*="youtube"], .prose iframe[src*="youtu.be"], .prose iframe[src*="vimeo"] { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 20px 0; }
+.prose th, .prose td { padding: 8px 12px; border-bottom: 1px solid rgba(0,0,0,0.08); text-align: left; vertical-align: top; font-size: 15px; }
+.prose pre { max-width: 100%; overflow-x: auto; }

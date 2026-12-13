@@ -60,6 +60,36 @@ function slugifyHeading(text: string): string {
     .slice(0, 80);
 }
 
+/**
+ * A few older posts were pasted in as a whole old-site page (header, byline, related posts, CTA)
+ * with indented HTML, which markdown shows as code. Keep only the article body, and strip the
+ * indentation so it renders as HTML. The page template supplies the header, bio and CTA.
+ */
+function unwrapLegacyHtml(content: string): string {
+  const open = content.match(/<section class="blog-content">/);
+  if (!open || open.index === undefined) return content;
+  const start = open.index + open[0].length;
+  let depth = 1;
+  const tag = /<(\/?)section\b[^>]*>/g;
+  tag.lastIndex = start;
+  let m: RegExpExecArray | null;
+  let end = -1;
+  while ((m = tag.exec(content))) {
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) {
+      end = m.index;
+      break;
+    }
+  }
+  if (end < 0) return content;
+  return content
+    .slice(start, end)
+    .split("\n")
+    .map((l) => l.trim())
+    .join("\n")
+    .trim();
+}
+
 /** Adds an id to every h2/h3 so they can be linked, and returns the list for a table of contents. */
 function addHeadingIds(html: string): { html: string; toc: TocItem[] } {
   const toc: TocItem[] = [];
@@ -105,13 +135,15 @@ export function getAllPostSlugs(): string[] {
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
   ensureDir();
+  if (slug.startsWith("_")) return null; // internal files are never published
   const mdPath = path.join(POSTS_DIR, `${slug}.md`);
   const mdxPath = path.join(POSTS_DIR, `${slug}.mdx`);
   const filePath = fs.existsSync(mdPath) ? mdPath : fs.existsSync(mdxPath) ? mdxPath : null;
   if (!filePath) return null;
 
   const raw = fs.readFileSync(filePath, "utf8");
-  const { data, content } = matter(raw);
+  const { data, content: rawContent } = matter(raw);
+  const content = unwrapLegacyHtml(rawContent);
 
   const processed = await remark().use(remarkGfm).use(remarkHtml, { sanitize: false }).process(content);
   const { html, toc } = addHeadingIds(processed.toString());

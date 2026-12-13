@@ -6,7 +6,11 @@ import { useEffect, useState } from "react";
 export default function TocFab() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 900);
+    // Show after the reader scrolls down, but not over the footer at the very bottom.
+    const onScroll = () => {
+      const nearBottom = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 900;
+      setShow(window.scrollY > 900 && !nearBottom);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
