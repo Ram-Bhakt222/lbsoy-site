@@ -23,15 +23,20 @@ export function buildMetadata({
   keywords,
 }: BuildMetadataInput): Metadata {
   const url = new URL(path, siteConfig.url).toString();
+  // Brand suffix once, and only when it still fits in a Google results
+  // title (~65 chars). Titles that already name the school are left alone.
+  const withSuffix = `${title} | ${siteConfig.name}`;
   const fullTitle =
-    title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
+    title.includes(siteConfig.name) || (withSuffix.length > 65 && path !== "/")
+      ? title
+      : withSuffix;
 
-  const ogImage = image
-    ? (image.startsWith("http") ? image : new URL(image, siteConfig.url).toString())
-    : undefined;
+  const ogImage = new URL(image ?? "/og-default.jpg", siteConfig.url).toString();
 
   return {
-    title: fullTitle,
+    // `absolute` stops the root layout's "%s | Long Beach School of Yoga"
+    // template from appending the brand a second time.
+    title: { absolute: fullTitle },
     description,
     keywords,
     alternates: { canonical: url },
@@ -44,13 +49,13 @@ export function buildMetadata({
       siteName: siteConfig.name,
       title: fullTitle,
       description,
-      images: ogImage ? [{ url: ogImage }] : undefined,
+      images: [{ url: ogImage }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ogImage ? [ogImage] : undefined,
+      images: [ogImage],
     },
   };
 }
@@ -69,7 +74,13 @@ export function localBusinessSchema() {
     alternateName: siteConfig.shortName,
     description: siteConfig.description,
     url: siteConfig.url,
-    image: `${siteConfig.url}/og-default.png`,
+    image: `${siteConfig.url}/og-default.jpg`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteConfig.url}${siteConfig.logo}`,
+      width: 512,
+      height: 512,
+    },
     foundingDate: String(siteConfig.founder.foundedYear),
     founder: {
       "@type": "Person",
@@ -88,6 +99,7 @@ export function localBusinessSchema() {
       addressCountry: siteConfig.contact.address.addressCountry,
     },
     email: siteConfig.contact.email,
+    ...(siteConfig.contact.phoneE164 ? { telephone: siteConfig.contact.phoneE164 } : {}),
     areaServed: siteConfig.locality.serviceArea.map((city) => ({
       "@type": "City",
       name: city,
@@ -98,6 +110,7 @@ export function localBusinessSchema() {
       siteConfig.social.facebookGroup,
       siteConfig.social.youtube,
       siteConfig.social.linkedin,
+      siteConfig.google.mapsUrl,
     ].filter(Boolean),
   };
 }
@@ -116,6 +129,7 @@ export function educationalOrganizationSchema() {
     alternateName: siteConfig.shortName,
     description: siteConfig.description,
     url: siteConfig.url,
+    logo: `${siteConfig.url}${siteConfig.logo}`,
     foundingDate: String(siteConfig.founder.foundedYear),
     founder: {
       "@type": "Person",
@@ -136,6 +150,7 @@ export function educationalOrganizationSchema() {
       siteConfig.social.facebookGroup,
       siteConfig.social.youtube,
       siteConfig.social.linkedin,
+      siteConfig.google.mapsUrl,
     ].filter(Boolean),
     hasCredential: [
       {
@@ -197,7 +212,7 @@ export function courseSchema(input: {
       ? (input.image.startsWith("http")
           ? input.image
           : new URL(input.image, siteConfig.url).toString())
-      : `${siteConfig.url}/og-default.png`,
+      : `${siteConfig.url}/og-default.jpg`,
     provider: {
       "@type": "EducationalOrganization",
       name: input.provider ?? siteConfig.name,
@@ -592,7 +607,10 @@ export function itemListSchema(input: {
 }
 
 /**
- * Article JSON-LD for blog posts and evergreen content.
+ * BlogPosting JSON-LD for blog posts and evergreen content.
+ * BlogPosting is a subtype of Article — same pickup, more precise typing.
+ * `city` adds spatialCoverage + about — the local-relevance signal that
+ * ties every post back to the Long Beach entity.
  */
 export function articleSchema(input: {
   headline: string;
@@ -604,11 +622,13 @@ export function articleSchema(input: {
   authorName?: string;
   authorUrl?: string;
   keywords?: string[];
+  city?: string;
+  articleSection?: string;
 }) {
   const url = new URL(input.path, siteConfig.url).toString();
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     headline: input.headline,
     description: input.description,
@@ -616,22 +636,40 @@ export function articleSchema(input: {
       ? (input.image.startsWith("http")
           ? input.image
           : new URL(input.image, siteConfig.url).toString())
-      : `${siteConfig.url}/og-default.png`,
+      : `${siteConfig.url}/og-default.jpg`,
     datePublished: input.datePublished,
     dateModified: input.dateModified ?? input.datePublished,
-    author: {
-      "@type": "Person",
-      name: input.authorName ?? "Ram Bhakt",
-      url: input.authorUrl ?? `${siteConfig.url}/about`,
-    },
+    inLanguage: "en-US",
+    author:
+      input.authorName && input.authorName !== siteConfig.name
+        ? {
+            "@type": "Person",
+            name: input.authorName,
+            url: input.authorUrl ?? `${siteConfig.url}/about`,
+          }
+        : {
+            "@type": "Organization",
+            name: siteConfig.name,
+            url: siteConfig.url,
+          },
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,
+      url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
-        url: `${siteConfig.url}/og-default.png`,
+        url: `${siteConfig.url}${siteConfig.logo}`,
+        width: 512,
+        height: 512,
       },
     },
+    ...(input.city
+      ? {
+          spatialCoverage: { "@type": "City", name: input.city },
+          about: { "@type": "City", name: input.city },
+        }
+      : {}),
+    ...(input.articleSection ? { articleSection: input.articleSection } : {}),
     ...(input.keywords?.length ? { keywords: input.keywords.join(", ") } : {}),
   };
 }

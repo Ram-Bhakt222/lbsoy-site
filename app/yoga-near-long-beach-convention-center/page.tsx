@@ -14,7 +14,7 @@ export const metadata: Metadata = buildMetadata({
   title:
     "Yoga Near Long Beach Convention Center | LA28 Olympics Visitor Yoga & Wellness",
   description:
-    "Yoga, yoga therapy, and short wellness sessions near the Long Beach Convention Center — for residents, conference attendees, and LA28 Olympics visitors. Walk-ins welcome where capacity allows.",
+    "Yoga, yoga therapy, and short wellness sessions near the Long Beach Convention Center — for residents, conference attendees, and LA28 Olympics visitors. We come to your hotel or venue.",
   path: "/yoga-near-long-beach-convention-center",
   keywords: [
     "yoga near long beach convention center",
@@ -113,8 +113,15 @@ export default function ConventionCenterPage() {
             </div>
           </div>
           <div className="hero-image">
-            <div className="hero-image-placeholder">
-              Photo: Long Beach skyline / Convention Center
+            <div className="hero-image-placeholder has-photo">
+              <img
+                src="/images/beach-yoga-class-long-beach.jpg"
+                alt="Group yoga class on the sand in Long Beach, with the port in the distance"
+                width={960}
+                height={1200}
+                loading="eager"
+                decoding="async"
+              />
             </div>
             <div className="hero-float-card">
               <div className="hero-float-number">2028</div>

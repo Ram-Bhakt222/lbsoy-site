@@ -9,55 +9,25 @@ import JsonLd from "@/components/JsonLd";
    rewrite copy for Long Beach local SEO + MYN CTA routing.
    ===================================================================== */
 
-const PAGE_CSS = String.raw`:root {
-      --sage: #7A8B6F;
-      --sage-light: #9AAD8E;
-      --sage-dark: #5C6B52;
-      --warm-cream: #FAF6F0;
-      --warm-cream-dark: #F0E8DC;
-      --charcoal: #2D2D2D;
-      --charcoal-light: #4A4A4A;
-      --terracotta: #C17B5E;
-      --terracotta-light: #D4977E;
-      --gold: #C4A76C;
-      --white: #FFFFFF;
-      --text-primary: #2D2D2D;
-      --text-secondary: #5A5A5A;
-      --text-light: #8A8A8A;
-      --font-heading: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { font-family: var(--font-body); color: var(--text-primary); background: var(--white); line-height: 1.7; font-size: 16px; }
 
-    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255,255,255,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.06); }
-    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
-    .nav-logo { font-family: var(--font-heading); font-size: 22px; font-weight: 600; color: var(--charcoal); text-decoration: none; }
-    .nav-logo span { color: var(--sage); }
-    .nav-links { display: flex; gap: 32px; align-items: center; }
-    .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--sage); }
-    .nav-cta { background: var(--sage); color: var(--white) !important; padding: 10px 24px; border-radius: 6px; font-weight: 600; }
-    .nav-cta:hover { background: var(--sage-dark); }
-    .mobile-menu { display: none; }
-    .mobile-menu svg { width: 24px; height: 24px; stroke: var(--charcoal); }
 
-    .hero { padding: 160px 24px 100px; background: linear-gradient(165deg, var(--warm-cream) 0%, var(--white) 60%, rgba(122,139,111,0.06) 100%); position: relative; overflow: hidden; }
-    .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(122,139,111,0.08) 0%, transparent 70%); }
+    .hero { padding: 160px 24px 100px; background: linear-gradient(165deg, var(--warm-cream) 0%, var(--white) 60%, rgba(0,111,168,0.06) 100%); position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,111,168,0.08) 0%, transparent 70%); }
     .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; align-items: center; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(122,139,111,0.1); color: var(--sage-dark); padding: 8px 16px; border-radius: 100px; font-size: 13px; font-weight: 600; margin-bottom: 24px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,111,168,0.1); color: var(--sage-dark); padding: 8px 16px; border-radius: 100px; font-size: 13px; font-weight: 600; margin-bottom: 24px; }
     .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--sage); border-radius: 50%; }
     .hero h1 { font-family: var(--font-heading); font-size: 56px; line-height: 1.1; font-weight: 600; color: var(--charcoal); margin-bottom: 24px; }
     .hero h1 em { font-style: italic; color: var(--sage); }
     .hero-sub { font-size: 18px; line-height: 1.7; color: var(--text-secondary); margin-bottom: 40px; max-width: 520px; }
     .hero-actions { display: flex; gap: 16px; }
     .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--sage); color: var(--white); padding: 16px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all 0.2s; border: none; cursor: pointer; }
-    .btn-primary:hover { background: var(--sage-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(122,139,111,0.25); }
+    .btn-primary:hover { background: var(--sage-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,111,168,0.25); }
     .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--charcoal); padding: 16px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; border: 1.5px solid rgba(0,0,0,0.15); transition: all 0.2s; }
     .btn-secondary:hover { border-color: var(--sage); color: var(--sage); }
-    .hero-image-placeholder { width: 100%; aspect-ratio: 4/5; border-radius: 16px; background: linear-gradient(135deg, var(--warm-cream-dark) 0%, rgba(122,139,111,0.15) 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 24px; color: var(--sage); font-style: italic; text-align: center; padding: 40px; }
+    .hero-image-placeholder { width: 100%; aspect-ratio: 4/5; border-radius: 16px; background: linear-gradient(135deg, var(--warm-cream-dark) 0%, rgba(0,111,168,0.15) 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 24px; color: var(--sage); font-style: italic; text-align: center; padding: 40px; }
     .hero-float-card { position: absolute; bottom: -20px; left: -30px; background: var(--white); border-radius: 12px; padding: 20px 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 16px; }
     .hero-float-number { font-family: var(--font-heading); font-size: 42px; font-weight: 700; color: var(--sage); }
     .hero-float-label { font-size: 13px; color: var(--text-secondary); }
@@ -78,10 +48,10 @@ const PAGE_CSS = String.raw`:root {
 
     .solution-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
     .solution-card { background: var(--white); border-radius: 16px; padding: 40px 32px; border: 1px solid rgba(0,0,0,0.06); transition: all 0.3s; position: relative; overflow: hidden; }
-    .solution-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); border-color: rgba(122,139,111,0.2); }
+    .solution-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); border-color: rgba(0,111,168,0.2); }
     .solution-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--sage); transform: scaleX(0); transition: transform 0.3s; }
     .solution-card:hover::before { transform: scaleX(1); }
-    .solution-icon { width: 56px; height: 56px; border-radius: 12px; background: rgba(122,139,111,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+    .solution-icon { width: 56px; height: 56px; border-radius: 12px; background: rgba(0,111,168,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
     .solution-icon svg { width: 28px; height: 28px; stroke: var(--sage); fill: none; stroke-width: 1.5; }
     .solution-card h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--charcoal); margin-bottom: 12px; }
     .solution-card p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
@@ -89,8 +59,8 @@ const PAGE_CSS = String.raw`:root {
     .benefits-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
     .benefits-list { list-style: none; }
     .benefits-list li { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; font-size: 16px; color: var(--text-secondary); }
-    .benefits-list li::before { content: '✓'; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(122,139,111,0.15); color: var(--sage-dark); font-weight: 700; flex-shrink: 0; }
-    .benefits-image { width: 100%; aspect-ratio: 1; border-radius: 16px; background: linear-gradient(135deg, var(--warm-cream-dark) 0%, rgba(122,139,111,0.15) 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 20px; color: var(--sage); font-style: italic; text-align: center; padding: 40px; }
+    .benefits-list li::before { content: '✓'; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(0,111,168,0.15); color: var(--sage-dark); font-weight: 700; flex-shrink: 0; }
+    .benefits-image { width: 100%; aspect-ratio: 1; border-radius: 16px; background: linear-gradient(135deg, var(--warm-cream-dark) 0%, rgba(0,111,168,0.15) 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 20px; color: var(--sage); font-style: italic; text-align: center; padding: 40px; }
 
     .how-it-works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
     .how-card { text-align: center; }
@@ -118,29 +88,12 @@ const PAGE_CSS = String.raw`:root {
     .btn-white { background: var(--white); color: var(--sage-dark); padding: 16px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
     .btn-white:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
 
-    .footer { background: var(--charcoal); color: rgba(255,255,255,0.7); padding: 80px 24px 40px; }
-    .footer-inner { max-width: 1200px; margin: 0 auto; }
-    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
-    .footer-brand { font-family: var(--font-heading); font-size: 22px; font-weight: 600; color: var(--white); margin-bottom: 16px; }
-    .footer-brand span { color: var(--sage-light); }
-    .footer-desc { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
-    .footer-social { display: flex; gap: 12px; }
-    .footer-social a { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: all 0.2s; }
-    .footer-social a:hover { background: var(--sage); color: var(--white); }
-    .footer-col h4 { font-family: var(--font-heading); font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 20px; }
-    .footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.6); text-decoration: none; padding: 6px 0; transition: color 0.2s; }
-    .footer-col a:hover { color: var(--sage-light); }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
-    .footer-address { font-size: 14px; line-height: 1.6; }
 
     @media (max-width: 968px) {
       .hero-inner { grid-template-columns: 1fr; gap: 48px; }
       .hero h1 { font-size: 40px; }
       .problem-grid, .solution-grid, .how-it-works, .stats-grid { grid-template-columns: 1fr; }
       .benefits-two-col { grid-template-columns: 1fr; gap: 48px; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; }
-      .mobile-menu { display: block; }
       .hero-float-card { position: static; margin-top: 24px; }
     }
     @media (min-width: 600px) and (max-width: 968px) {
@@ -162,7 +115,7 @@ const PAGE_HTML = String.raw`<section class="hero">
         </div>
       </div>
       <div>
-        <div class="hero-image-placeholder">Seniors practicing gentle yoga together</div>
+        <div class="hero-image-placeholder has-photo"><img src="/images/senior-qigong-class.jpg" alt="Older adults practicing gentle qigong together with Ram Bhakt" width="960" height="1200" loading="eager" fetchpriority="high" decoding="async"></div>
         <div class="hero-float-card">
           <div class="hero-float-number">40%</div>
           <div class="hero-float-label"><strong>Fall</strong>Reduction</div>
@@ -244,7 +197,7 @@ const PAGE_HTML = String.raw`<section class="hero">
             <li>Support for maintaining active lifestyle</li>
           </ul>
         </div>
-        <div class="benefits-image">Photo: Senior yoga group session</div>
+        <div class="benefits-image has-photo"><img src="/images/senior-yoga-class.jpg" alt="Older adults smiling on their mats during a gentle yoga class" width="540" height="540" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>

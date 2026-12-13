@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, itemListSchema, breadcrumbSchema } from "@/lib/seo";
 import { getAllPostsMeta } from "@/lib/posts";
+import JsonLd from "@/components/JsonLd";
+
+const HUB_SLUG = "things-to-do-healthy-long-beach";
 
 export const metadata: Metadata = buildMetadata({
   title: "Long Beach Wellness Blog — Events, Yoga Therapy, Corporate Wellness",
@@ -19,9 +22,30 @@ export const metadata: Metadata = buildMetadata({
 
 export default async function BlogIndex() {
   const posts = await getAllPostsMeta();
+  const hub = posts.find((p) => p.slug === HUB_SLUG);
+  const rest = posts.filter((p) => p.slug !== HUB_SLUG);
+
+  const collection = itemListSchema({
+    name: "Long Beach Wellness Blog",
+    description:
+      "Long Beach wellness events, yoga therapy insights, neighborhood guides, and healthy-living directories.",
+    path: "/blog",
+    itemType: "Article",
+    items: posts.map((p) => ({
+      url: `/blog/${p.slug}`,
+      name: p.title,
+      description: p.description,
+    })),
+  });
+  const breadcrumbs = breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+  ]);
 
   return (
     <>
+      <JsonLd data={[collection, breadcrumbs]} />
+
       <header className="page-header">
         <span className="section-label">Long Beach Wellness Blog</span>
         <h1>Wellness Insights from Long Beach</h1>
@@ -31,15 +55,31 @@ export default async function BlogIndex() {
         </p>
       </header>
 
+      {hub && (
+        <section className="section">
+          <div className="section-inner">
+            <article className="blog-card" style={{ borderLeft: "4px solid var(--accent, #1AA3DC)" }}>
+              <div className="blog-card-body">
+                <div className="blog-card-tag">Living Guide · Updated every few days</div>
+                <h2 style={{ marginTop: 8 }}>
+                  <Link href={`/blog/${hub.slug}`}>{hub.title}</Link>
+                </h2>
+                <p>{hub.description}</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      )}
+
       <section className="section">
         <div className="section-inner">
-          {posts.length === 0 ? (
+          {rest.length === 0 ? (
             <p style={{ textAlign: "center", color: "var(--text-secondary)" }}>
               No posts yet — first weekly post drops soon.
             </p>
           ) : (
             <div className="blog-grid">
-              {posts.map((p) => (
+              {rest.map((p) => (
                 <article key={p.slug} className="blog-card">
                   <div className="blog-card-image">
                     <span>{p.tag ?? "Long Beach Wellness"}</span>

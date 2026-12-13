@@ -54,12 +54,13 @@ export const teacherRegistry: Record<string, Teacher> = {
   ram: {
     slug: "ram",
     name: "Ram Bhakt",
+    image: "/images/ram-bhakt-portrait.jpg",
     jobTitle: "Founder & Lead Instructor",
     tagline:
       "Founder of LBSOY (2012). Yoga therapist, E-RYT 500, and the lead trainer for our RYT-200 program.",
     bio: [
       "Ram founded Long Beach School of Yoga in 2012 and has trained over 100 RYT-200 yoga teachers across more than a decade of programs in Long Beach. His teaching draws on the Integral Yoga lineage and a working clinical practice in yoga therapy — chronic pain, post-injury recovery, postpartum, and senior wellness.",
-      "He runs the LBSOY teacher trainings, leads weekly group classes, and works with private yoga therapy clients across Long Beach and adjacent cities. Outside the studio he coordinates corporate wellness programs for Long Beach employers and holds the editorial review for clinical content on this site.",
+      "He runs the LBSOY teacher trainings, leads weekly group classes, and works with private yoga therapy clients across Long Beach and adjacent cities. Outside the classroom he coordinates corporate wellness programs for Long Beach employers and holds the editorial review for clinical content on this site.",
     ],
     credentials: ["E-RYT 500", "Registered Yoga Therapist", "Yoga Alliance Certified"],
     specialties: [

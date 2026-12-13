@@ -8,6 +8,10 @@ import {
   getEventSlugs,
   formatEventDate,
   upcomingEvents,
+  hostTypeOf,
+  eventPlace,
+  CATEGORY_LABELS,
+  HOST_LABELS,
 } from "@/lib/events";
 import { getTeacher } from "@/lib/teachers";
 
@@ -45,6 +49,8 @@ export default async function EventDetailPage({ params }: Props) {
   if (!event) notFound();
 
   const teacher = event.teacherSlug ? getTeacher(event.teacherSlug) : undefined;
+  const hostType = hostTypeOf(event);
+  const isCommunity = hostType === "community" || hostType === "partner";
 
   const breadcrumb = breadcrumbSchema([
     { name: "Home", path: "/" },
@@ -61,6 +67,8 @@ export default async function EventDetailPage({ params }: Props) {
     image: event.image,
     performerName: event.teacherName,
     performerPath: event.teacherSlug ? `/teachers/${event.teacherSlug}` : undefined,
+    organizerName: isCommunity ? event.organizerName : undefined,
+    organizerPath: isCommunity ? event.organizerUrl : undefined,
     locationName: event.location.name,
     locationStreet: event.location.street,
     locationCity: event.location.city,
@@ -69,7 +77,7 @@ export default async function EventDetailPage({ params }: Props) {
     locationCountry: event.location.country ?? "US",
     isOnline: event.location.isOnline,
     price: event.price,
-    registrationUrl: event.registrationUrl,
+    registrationUrl: event.externalUrl ?? event.registrationUrl,
     capacity: event.capacity,
     attendanceMode: event.location.isOnline ? "online" : "offline",
     keywords: event.keywords,
@@ -94,14 +102,30 @@ export default async function EventDetailPage({ params }: Props) {
             <span aria-current="page">{event.title}</span>
           </nav>
 
-          <div className="about-grid" style={{ alignItems: "start", gap: 48 }}>
-            <div className="about-image-placeholder">
-              {event.image ? null : `Image: ${event.title}`}
-            </div>
+          <div
+            className={event.image ? "about-grid" : undefined}
+            style={event.image ? { alignItems: "start", gap: 48 } : { maxWidth: 760 }}
+          >
+            {event.image ? (
+              <div className="about-image-placeholder has-photo">
+                <img
+                  src={event.image}
+                  alt={event.title}
+                  width={1000}
+                  height={1000}
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            ) : null}
             <div className="about-content">
               <span className="section-label">
-                {event.category.replace("-", " ")}
+                {CATEGORY_LABELS[event.category]}
               </span>
+              <p style={{ marginTop: 6, fontSize: "0.85rem", opacity: 0.75 }}>
+                {HOST_LABELS[hostType]}
+                {event.organizerName ? `: ${event.organizerName}` : ""}
+              </p>
               <h1 style={{ marginTop: 8 }}>{event.title}</h1>
 
               {isPast ? (
@@ -131,9 +155,7 @@ export default async function EventDetailPage({ params }: Props) {
               </p>
 
               <p style={{ marginTop: 4, opacity: 0.85 }}>
-                {event.location.isOnline
-                  ? "Online (Zoom link sent at RSVP)"
-                  : `${event.location.name} · ${event.location.city}, ${event.location.region}`}
+                {event.location.isOnline ? "Online (Zoom link sent at RSVP)" : eventPlace(event)}
               </p>
 
               <div style={{ marginTop: 24 }}>
@@ -157,20 +179,28 @@ export default async function EventDetailPage({ params }: Props) {
                 ) : null}
               </div>
 
+              {isCommunity && !isPast ? (
+                <p style={{ marginTop: 20, fontSize: "0.9rem", opacity: 0.8 }}>
+                  This event is run by {event.organizerName ?? "its organizer"},
+                  not by Long Beach School of Yoga. We list it as a community
+                  service, so confirm the details with them before you go.
+                </p>
+              ) : null}
+
               {!isPast ? (
                 <div className="hero-actions" style={{ marginTop: 32 }}>
-                  {event.registrationUrl ? (
+                  {event.externalUrl ?? event.registrationUrl ? (
                     <a
-                      href={event.registrationUrl}
+                      href={(event.externalUrl ?? event.registrationUrl)!}
                       className="btn-primary"
                       target={
-                        event.registrationUrl.startsWith("http")
+                        (event.externalUrl ?? event.registrationUrl)!.startsWith("http")
                           ? "_blank"
                           : undefined
                       }
                       rel="noopener noreferrer"
                     >
-                      RSVP / Register
+                      {event.externalUrl ? "Event details" : "RSVP / Register"}
                     </a>
                   ) : (
                     <Link href="/contact" className="btn-primary">
