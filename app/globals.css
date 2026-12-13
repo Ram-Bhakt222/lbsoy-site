@@ -466,3 +466,29 @@ img { max-width: 100%; height: auto; display: block; }
 .footer-grid > * { min-width: 0; }
 .footer-address, .footer-col a { overflow-wrap: anywhere; }
 @media (max-width: 600px) { .footer-grid > div:first-child { grid-column: 1 / -1; } }
+
+/* === POST TABLE OF CONTENTS + FIGURES === */
+.post-toc { max-width: 760px; margin: 0 auto 36px; padding: 20px 24px 12px; background: var(--warm-cream); border: 1px solid rgba(0,111,168,0.18); border-radius: 14px; scroll-margin-top: 96px; }
+.post-toc-title { font-family: var(--font-heading); font-size: 22px; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
+.post-toc ol { list-style: none; margin: 0; padding: 0; columns: 2 280px; column-gap: 32px; }
+.post-toc li { break-inside: avoid; margin: 0 0 6px; font-size: 15px; line-height: 1.45; }
+.post-toc a { color: var(--sage-dark); text-decoration: none; display: inline-block; padding: 4px 0; }
+.post-toc a:hover { text-decoration: underline; }
+.post-toc details { margin: 2px 0 6px 12px; }
+.post-toc summary { font-size: 13px; color: var(--text-secondary); cursor: pointer; padding: 4px 0; }
+.post-toc details ul { list-style: none; margin: 4px 0 6px; padding: 0 0 0 4px; border-left: 2px solid rgba(0,111,168,0.2); }
+.post-toc details li { font-size: 14px; margin: 0; padding-left: 10px; }
+.toc-fab { position: fixed; right: 16px; bottom: 16px; z-index: 900; background: var(--sage); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,0.2); }
+.prose h2, .prose h3 { scroll-margin-top: 96px; }
+.post-figure { margin: 24px auto 28px; max-width: 360px; }
+.post-figure img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.post-figure figcaption { font-size: 13px; color: var(--text-secondary); margin-top: 8px; line-height: 1.5; text-align: center; }
+
+/* === HEADER AND FOOTER SAFETY (small phones) === */
+.nav-logo { line-height: 1.15; }
+.footer-social a { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 480px) {
+  .nav-inner { padding: 0 16px; }
+  .nav-logo { font-size: 18px; gap: 8px; }
+  .nav-logo img { width: 36px; height: 36px; }
+}

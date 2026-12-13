@@ -4,7 +4,8 @@
  * Editorial direction (2026-04-27):
  * - Long Beach as a whole; no neighborhood anchor.
  * - No street address published; serve-by-area only.
- * - No phone number on the public site.
+ * - Phone (562) 277-1269 is public (added 2026-12-12 at Ram's request).
+ * - No physical location: sessions meet at parks, partner sites and client venues.
  * - Contact = email to longbeachschoolofyoga@gmail.com.
  * - Cal State Long Beach is past lineage, not present location.
  */
@@ -43,7 +44,8 @@ export const siteConfig = {
   contact: {
     // Single canonical email — every form on the site submits here.
     email: "longbeachschoolofyoga@gmail.com",
-    phone: "",
+    phone: "(562) 277-1269",
+    phoneE164: "+15622771269",
     // Service-area business pattern — no published street address.
     address: {
       addressLocality: "Long Beach",

@@ -25,6 +25,12 @@ export default function Footer() {
               <br />
               {siteConfig.contact.email && <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>}
               <br />
+              {siteConfig.contact.phone && (
+                <>
+                  <a href={`tel:${siteConfig.contact.phoneE164}`}>{siteConfig.contact.phone}</a>
+                  <br />
+                </>
+              )}
               <a href={siteConfig.google.reviewsUrl} target="_blank" rel="noopener noreferrer">
                 Read our Google reviews
               </a>

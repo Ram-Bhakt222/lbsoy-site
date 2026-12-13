@@ -22,11 +22,58 @@ export interface PostFrontmatter {
   faq?: { question: string; answer: string }[];
 }
 
+export interface TocItem {
+  id: string;
+  text: string;
+  level: 2 | 3;
+}
+
 export interface Post {
   slug: string;
   frontmatter: PostFrontmatter;
   html: string;
   readingMinutes: number;
+  /** h2/h3 headings in order, for the table of contents. */
+  toc: TocItem[];
+}
+
+function decodeEntities(s: string): string {
+  return s
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ");
+}
+
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}
+
+/** Adds an id to every h2/h3 so they can be linked, and returns the list for a table of contents. */
+function addHeadingIds(html: string): { html: string; toc: TocItem[] } {
+  const toc: TocItem[] = [];
+  const seen = new Map<string, number>();
+  const out = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_m, lvl: string, inner: string) => {
+    const text = decodeEntities(inner.replace(/<[^>]+>/g, "")).trim();
+    let id = slugifyHeading(text) || "section";
+    const n = seen.get(id) ?? 0;
+    seen.set(id, n + 1);
+    if (n > 0) id = `${id}-${n + 1}`;
+    toc.push({ id, text, level: Number(lvl) as 2 | 3 });
+    return `<h${lvl} id="${id}">${inner}</h${lvl}>`;
+  });
+  return { html: out, toc };
 }
 
 function ensureDir() {
@@ -67,7 +114,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   const { data, content } = matter(raw);
 
   const processed = await remark().use(remarkGfm).use(remarkHtml, { sanitize: false }).process(content);
-  const html = processed.toString();
+  const { html, toc } = addHeadingIds(processed.toString());
   const words = content.split(/\s+/).length;
   const readingMinutes = Math.max(1, Math.round(words / 220));
 
@@ -76,6 +123,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
     frontmatter: data as PostFrontmatter,
     html,
     readingMinutes,
+    toc,
   };
 }
 

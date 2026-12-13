@@ -99,6 +99,7 @@ export function localBusinessSchema() {
       addressCountry: siteConfig.contact.address.addressCountry,
     },
     email: siteConfig.contact.email,
+    ...(siteConfig.contact.phoneE164 ? { telephone: siteConfig.contact.phoneE164 } : {}),
     areaServed: siteConfig.locality.serviceArea.map((city) => ({
       "@type": "City",
       name: city,

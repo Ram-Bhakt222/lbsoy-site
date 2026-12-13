@@ -31,7 +31,7 @@ keywords:
   - "healthy restaurants long beach"
   - "family friendly things to do long beach"
 city: "Long Beach"
-coverImage: "/uploads/blog-images/things-to-do-healthy-long-beach-hero.png"
+coverImage: "/images/beach-yoga-class-long-beach.jpg"
 ---
 
 This is our living guide to healthy, active things to do in Long Beach — updated every few days. The top of the page covers what's happening this week; below it, an expanding directory of the best places and habits for a healthier life across Long Beach's neighborhoods. Bookmark it and check back.
@@ -75,6 +75,9 @@ Pair it with a lap of the park's lakes and the El Dorado Nature Center trails fo
 A community altar in front of the Visitor Center. Full guide: [Free Wellness in Long Beach, Part 2](/blog/2026-10-11-long-beach-free-pickleball-ranchos-library-parks-pass-guide).
 
 ### Mindful Movement Classes: Tai Chi, Qigong & Gentle Yoga - Weekly Through October
+
+<figure class="post-figure"><img src="/images/senior-qigong-class.jpg" alt="Older adults practicing gentle qigong together with Ram Bhakt" width="960" height="1200" loading="lazy" decoding="async"><figcaption>Gentle qigong in the school's own senior class.</figcaption></figure>
+
 **When:** Tai Chi & Qigong, Saturdays through Oct 24 (next block Nov 7-28); Mindfulness Tai Chi & Qigong, Wednesdays through Oct 28; Gentle Yoga, Mondays through Oct 26. Times are not stated in the listings.
 **Where:** Bixby Park Social Hall #1, 130 Cherry Ave (**Alamitos Beach**); El Dorado Park West, 2800 N. Studebaker Rd (**East Long Beach**); Recreation Park Social Hall, 4900 E. 7th St
 **Cost:** Not stated in the listings; the October blocks show registration closed, so check the next block
@@ -149,6 +152,8 @@ Long Beach has one of the deepest park systems in Southern California — more t
 
 ## Best Family-Friendly Healthy Things to Do in Long Beach
 
+<figure class="post-figure"><img src="/images/family-yoga-class-kids.jpg" alt="Parents and young children at a family yoga class" width="960" height="1200" loading="lazy" decoding="async"><figcaption>A family yoga class with parents and little ones.</figcaption></figure>
+
 Long Beach is an easy place to raise active kids. **Aquarium of the Pacific** (100 Aquarium Way) anchors the Downtown waterfront with 11,000+ animals across 50 exhibits, open daily 9 a.m.–6 p.m. In **Naples**, **Mother's Beach / Marine Park** (5839 Appian Way) has calm, lifeguarded bay water plus a climb-crawl-swing playground steps from the sand — the easiest supervised beach day in the city. In **East Long Beach**, **Colorado Lagoon** (5119 E Colorado St) pairs a shallow, wave-free swimming lagoon with a renovated inclusive playground built for ages 2–12. **Rancho Los Alamitos** (6400 E Bixby Hill Rd) is a free, walkable historic ranch where kids meet horses, goats, chickens, and rabbits in the barnyard, Wed–Sun 1–5 p.m. Down at **Shoreline Village**, **Wheel Fun Rentals** rents four-person surreys and kid trailers for a flat, car-free ride along the Shoreline Pedestrian Bikepath. A September update added the city's best playgrounds and one weekends-only mini theme park: **El Dorado Frontier** (7550 E Spring St, **East Long Beach**, Sat/Sun 11 a.m.–5 p.m.) has a mine-shaft train ride, carousel, gold-panning, and a 110-foot slide; **Admiral Kidd Park** (2125 Santa Fe Ave) is a nautical-themed, ADA-accessible playground with a rocking boat and zipline; **Recreation Park**'s renovated playground (4900 E 7th St) has a full dinosaur-dig theme for ages 5–12; **Cherry/Junipero Beach** playground sits steps from the sand below Bluff Park; and **Lincoln Park** (101 Pacific Ave, Downtown) and **Whaley Park** (5620 E Atherton St, near CSULB) round out the list. Full guides: [Best Family-Friendly Healthy Things to Do in Long Beach](/blog/2026-07-13-family-friendly-healthy-things-to-do-long-beach) and [Long Beach's Best Playgrounds & Family Active Spots, Part 2](/blog/2026-09-14-long-beach-playgrounds-family-active-spots).
 
 ## Best Bike Paths & Active Transportation in Long Beach
@@ -183,11 +188,15 @@ One honest update: **Deep Blue Scuba & Swim Center**, the longtime Belmont Shore
 
 ## Best Free & Outdoor Wellness in Long Beach
 
+<figure class="post-figure"><img src="/images/laughter-yoga-community-class-beach.jpg" alt="Participants in a community laughter yoga class on the beach" width="960" height="1200" loading="lazy" decoding="async"><figcaption>A community laughter yoga class on the beach.</figcaption></figure>
+
 You don't need a membership to live well here. The daily free Yoga on the Bluff, the bluff-top paths above Alamitos Beach, and the open lawns of Bluff Park are a no-cost gym — and the city's nine free outdoor **Fitness Zones** add actual weight-bearing equipment to that, from the pull-up and dip stations on the 4.8-mile Downtown Fitness Loop to the ADA-accessible sets at Lincoln Park and Orizaba Park. Free group running belongs on this list too: the **Bixby Knolls Dawn Joggers** (weekday mornings, Atlantic & Carson), **Shoreline Frontrunners** (three times a week off the Alamitos Beach bluff), and Signal Hill's Home Depot-lot meetups cost nothing and welcome walkers as readily as runners. Add the free 988 crisis line and donation-based meditation sits, and Long Beach's baseline for a healthy week costs close to nothing. The city's calm-street bike boulevards belong on this list too — Daisy/Myrtle, Vista Street, and the free Signal Hill climb cost nothing beyond owning or renting a bike, and Bike Long Beach's group rides are open to anyone who shows up. With Labor Day and Shoreline Village's summer concert series behind us, the free calendar now runs on standing weekly programming — the Saturday Tour the Shore and Wednesday WOW walking groups in Belmont Shore, Surfrider's first-Saturday cleanup at Belmont Pier, and Yoga on the Bluff twice daily through October — plus the free monthly Los Cerritos Wetlands restoration mornings with the Aquarium of the Pacific (check its calendar for the November date). None of them cost anything.
 
 A second free-wellness update added the overlooked options: the city's free first-come public pickleball courts (Marina Vista Park, Junipero Beach, Bayshore Park, DeForest Park and others), free admission and parking at Rancho Los Cerritos in **Bixby Knolls**, a library-card California State Parks Pass with a three-week loan, and a monthly outdoor sound bath at Carroll Park South (next Nov. 14). Full guide: [Free Wellness in Long Beach, Part 2](/blog/2026-10-11-long-beach-free-pickleball-ranchos-library-parks-pass-guide) (original: [Free & Low-Cost Wellness](/blog/2026-08-24-free-low-cost-wellness-long-beach)).
 
 ## Best Hikes, Bluff & Beach Walking Paths in Long Beach
+
+<figure class="post-figure"><img src="/images/sunrise-beach-meditation.jpg" alt="Person sitting in meditation on the beach at sunrise" width="960" height="1200" loading="lazy" decoding="async"><figcaption>Sunrise meditation on the beach.</figcaption></figure>
 
 Long Beach looks flat, but the city hides more dirt, elevation, and wetland than most locals ever walk. For real trail, the **El Dorado Nature Center** in **East Long Beach** is a 105-acre wildlife sanctuary with 2+ miles of trails — a ¼-mile paved loop plus two one-mile dirt routes — open Tue–Sun 8 a.m.–5 p.m. (no entry after 4:30); admission is free and only cars pay ($6–9, cashless). For elevation, the **Signal Hill Trail** at **Hilltop Park** climbs about 1.6 miles and 206 feet to 360-degree views of the port, the THUMS islands, downtown LA, and Catalina on a clear day (free, 5 a.m.–10 p.m.), with the quieter **Panorama Promenade** adding a third of a mile of north-facing views and the Unity Monument. For flat mileage, the **Shoreline Pedestrian Bikepath** runs 4.3–4.5 car-free miles from Shoreline Village to **Belmont Shore**, and the **Naples Canals Loop** in **Naples Island** is a gentle ~2.5-mile waterfront circuit (the full island loop runs ~4.5 miles). The **Bluff Park** loop above **Alamitos Beach** is the city's sunset standard — a mile-plus along the bluff with stairways down to the beach path. And two restored wetlands hide in plain sight: **Willow Springs Park** (48.2 acres, bio-swale loop, panoramic Longview Point) and **DeForest Park** in **North Long Beach** (riparian nature trail along the LA River levee). Full guide: [Best Hikes, Bluff & Beach Walking Paths in Long Beach](/blog/2026-08-04-best-hikes-bluff-beach-walking-paths-long-beach).
 

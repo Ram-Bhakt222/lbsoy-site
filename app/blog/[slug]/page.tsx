@@ -6,6 +6,8 @@ import { existingImage, getAllPostSlugs, getPostBySlug, getRelatedPosts } from "
 import { siteConfig } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import MailingListSignup from "@/components/MailingListSignup";
+import PostToc from "@/components/PostToc";
+import TocFab from "@/components/TocFab";
 
 export async function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
@@ -55,6 +57,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     schemas.push(faqPageSchema(post.frontmatter.faq));
   }
 
+  // Long guides get a contents list and a floating "back to contents" button.
+  const showToc = post.toc.filter((t) => t.level === 2).length >= 4;
+
   const isYogaTherapyPost = (post.frontmatter.tag ?? "").toLowerCase().includes("yoga therapy");
 
   return (
@@ -93,8 +98,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       )}
 
       <section className="section">
+        {showToc && <PostToc items={post.toc} />}
         <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
       </section>
+      {showToc && <TocFab />}
 
       {post.frontmatter.faq && post.frontmatter.faq.length > 0 && (
         <section className="section">

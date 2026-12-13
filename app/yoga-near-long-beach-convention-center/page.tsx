@@ -14,7 +14,7 @@ export const metadata: Metadata = buildMetadata({
   title:
     "Yoga Near Long Beach Convention Center | LA28 Olympics Visitor Yoga & Wellness",
   description:
-    "Yoga, yoga therapy, and short wellness sessions near the Long Beach Convention Center — for residents, conference attendees, and LA28 Olympics visitors. Walk-ins welcome where capacity allows.",
+    "Yoga, yoga therapy, and short wellness sessions near the Long Beach Convention Center — for residents, conference attendees, and LA28 Olympics visitors. We come to your hotel or venue.",
   path: "/yoga-near-long-beach-convention-center",
   keywords: [
     "yoga near long beach convention center",
