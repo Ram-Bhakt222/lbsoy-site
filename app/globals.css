@@ -383,11 +383,12 @@ img { max-width: 100%; height: auto; display: block; }
 .school-reviews .review-columns { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px,6vw,84px); align-items: center; }
 .review-columns figure { border-left: 3px solid #0094DA; margin: 0 0 28px; padding-left: 22px; }
 .review-columns blockquote { font: 500 clamp(24px,2.2vw,31px)/1.25 var(--font-heading); color: #0B4F78; }
-.review-columns figcaption, .review-note { color: #37556b; font-size: 15px; line-height: 1.6; }
+.review-columns figcaption { color: #37556b; font-size: 15px; line-height: 1.6; }
 .review-columns figcaption { margin-top: 10px; }
-.review-note { margin-bottom: 14px; }
-.review-note a { color: inherit; text-decoration: underline; }
-.review-columns iframe { display:block; width:100%; border:0; border-radius:16px; }
+/* Without the live Google embed the excerpts take the full width. */
+.school-reviews .review-columns:not(:has(.google-reviews)) { grid-template-columns: minmax(0,1fr); max-width: 860px; margin: 0 auto; }
+.google-reviews { max-height: 640px; overflow-y: auto; border-radius: 16px; }
+.google-reviews gmp-place-details { width: 100%; color-scheme: light; }
 .review-columns > div { min-width:0; }
 @media(max-width: 800px) {
   .school-reviews .review-columns { grid-template-columns: minmax(0,1fr); }

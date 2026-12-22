@@ -65,6 +65,7 @@ export const siteConfig = {
 
   // Google Business Profile, by place ID so links survive a name change.
   google: {
+    placeId: "ChIJHUOjSEYx3YARwZL5uAEM8Q4",
     reviewsUrl: "https://search.google.com/local/reviews?placeid=ChIJHUOjSEYx3YARwZL5uAEM8Q4",
     mapsUrl: "https://www.google.com/maps/place/?q=place_id:ChIJHUOjSEYx3YARwZL5uAEM8Q4",
   },
