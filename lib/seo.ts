@@ -557,14 +557,20 @@ export function eventSchema(input: {
         ? new URL(input.organizerPath, siteConfig.url).toString()
         : siteConfig.url,
     },
-    offers: {
-      "@type": "Offer",
-      url: input.registrationUrl ?? url,
-      price: input.price ?? 0,
-      priceCurrency: input.priceCurrency ?? "USD",
-      availability: "https://schema.org/InStock",
-      validFrom: input.startDate,
-    },
+    // Without a stated price, leave the offer out rather than claim it's free.
+    ...(input.price !== undefined
+      ? {
+          offers: {
+            "@type": "Offer",
+            url: input.registrationUrl
+              ? new URL(input.registrationUrl, siteConfig.url).toString()
+              : url,
+            price: input.price,
+            priceCurrency: input.priceCurrency ?? "USD",
+            availability: "https://schema.org/InStock",
+          },
+        }
+      : {}),
     ...(input.capacity ? { maximumAttendeeCapacity: input.capacity } : {}),
     ...(input.keywords?.length ? { keywords: input.keywords.join(", ") } : {}),
   };

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
+import PageLeadForms from "@/components/PageLeadForms";
 import JsonLd from "@/components/JsonLd";
 
 /* =====================================================================
@@ -256,7 +257,7 @@ const PAGE_HTML = String.raw`<section class="hero">
     <div class="section-inner">
       <div class="form-section" id="cta-form">
         <h2>Request Your School Program Proposal</h2>
-        <form onsubmit="return handleFormSubmit(event)">
+        <form data-lead="school-yoga">
           <div class="form-group">
             <label for="name">Your Name</label>
             <input type="text" id="name" name="name" placeholder="Dr. Jane Smith" required>
@@ -290,16 +291,7 @@ const PAGE_HTML = String.raw`<section class="hero">
       Request Proposal
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
-  </section>
-
-  <script>
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      alert('Thank you! We will contact you soon with a customized school program proposal.');
-      e.target.reset();
-      return false;
-    }
-  </script>`;
+  </section>`;
 
 const PAGE_SCHEMA = {
     "@context": "https://schema.org",
@@ -327,6 +319,7 @@ export default function Page() {
     <>
       <style dangerouslySetInnerHTML={{ __html: PAGE_CSS }} />
       <div dangerouslySetInnerHTML={{ __html: PAGE_HTML }} />
+      <PageLeadForms />
       <JsonLd data={PAGE_SCHEMA} />
     </>
   );

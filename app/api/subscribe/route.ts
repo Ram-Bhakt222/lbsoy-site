@@ -1,36 +1,24 @@
 import { NextResponse } from "next/server";
-
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+import { dbCall } from "@/lib/db";
+import { spamReason } from "@/lib/spam";
 
 /**
  * POST /api/subscribe
- * Captures a mailing-list signup and forwards it to GoHighLevel.
- *
- * Configure ONE of these (server-side env, NOT NEXT_PUBLIC):
- *   GHL_NEWSLETTER_WEBHOOK_URL  — a GHL Inbound Webhook URL (recommended; simplest).
- *                                 We POST { email, source, tags, submitted_at } as JSON.
- *
- * Optional:
- *   GHL_NEWSLETTER_TAGS         — comma-separated tags to attach (default: "lbsoy-newsletter").
- *
- * To use the GHL v2 contacts API instead of an inbound webhook, set the webhook URL
- * to your endpoint and adjust the payload below to match its schema.
+ * Saves a mailing-list signup. Signups are listed in the private inbox (/inbox).
  */
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
-  let body: { email?: string; source?: string };
+  let body: Record<string, unknown>;
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ ok: false, message: "Invalid request." }, { status: 400 });
   }
 
-  const email = (body.email || "").trim().toLowerCase();
-  const source = (body.source || "website").toString().slice(0, 60);
-
+  const email = String(body.email ?? "").trim().toLowerCase().slice(0, 320);
+  const source = String(body.source ?? "website").slice(0, 60);
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json(
       { ok: false, message: "Please enter a valid email address." },
@@ -38,53 +26,19 @@ export async function POST(req: Request) {
     );
   }
 
-  const webhook = process.env.GHL_NEWSLETTER_WEBHOOK_URL;
-  const tags = (process.env.GHL_NEWSLETTER_TAGS || "lbsoy-newsletter")
-    .split(",")
-    .map((t) => t.trim())
-    .filter(Boolean);
-
-  if (!webhook) {
-    // Fail loudly in logs so the operator knows to set the env var, but don't
-    // leak config details to the visitor.
-    console.error(
-      "[subscribe] GHL_NEWSLETTER_WEBHOOK_URL is not set — signup not delivered:",
-      email
-    );
-    return NextResponse.json(
-      { ok: false, message: "Signups aren't enabled yet. Please try again later." },
-      { status: 503 }
-    );
-  }
-
+  const reason = spamReason({ email, text: "", elapsedMs: body.elapsedMs });
   try {
-    const upstream = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email,
-        source: `lbsoy:${source}`,
-        tags,
-        submitted_at: new Date().toISOString(),
-      }),
-      // Don't let a slow CRM hang the request.
-      signal: AbortSignal.timeout(8000),
-    });
-
-    if (!upstream.ok) {
-      console.error("[subscribe] upstream webhook failed:", upstream.status, email);
-      return NextResponse.json(
-        { ok: false, message: "We couldn't sign you up just now. Please try again." },
-        { status: 502 }
-      );
-    }
-
-    return NextResponse.json({ ok: true, message: "You're on the list. Welcome!" });
+    await dbCall("lbsoy_add_lead", { p: {
+      kind: "newsletter", email, source,
+      flagged: Boolean(reason),
+      flag_reason: reason,
+    } });
   } catch (err) {
-    console.error("[subscribe] error forwarding to GHL:", err);
+    console.error("[subscribe] couldn't save the signup:", err);
     return NextResponse.json(
       { ok: false, message: "We couldn't sign you up just now. Please try again." },
       { status: 502 }
     );
   }
+  return NextResponse.json({ ok: true, message: "You're on the list. Welcome!" });
 }

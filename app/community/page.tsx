@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageLeadForms from "@/components/PageLeadForms";
 import { buildMetadata } from "@/lib/seo";
 
 
@@ -256,12 +257,12 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
     <div class="cta-inner">
       <h2>Join Our Community</h2>
       <p>Get updates on community events, job opportunities through our network, exclusive member content, and invitations to workshops and retreats. Sign up to stay connected.</p>
-      <form class="signup-form">
+      <form class="signup-form" data-lead="community">
         <div class="form-row">
-          <input type="text" class="form-input" placeholder="First Name" required>
-          <input type="text" class="form-input" placeholder="Last Name" required>
+          <input type="text" class="form-input" name="first_name" autocomplete="given-name" aria-label="First name" placeholder="First Name" required>
+          <input type="text" class="form-input" name="last_name" autocomplete="family-name" aria-label="Last name" placeholder="Last Name" required>
         </div>
-        <input type="email" class="form-input" placeholder="Email Address" required>
+        <input type="email" class="form-input" name="email" autocomplete="email" aria-label="Email address" placeholder="Email Address" required>
         <div>
           <p style="font-size: 14px; margin-bottom: 12px; color: rgba(255,255,255,0.8);">I'm interested in:</p>
           <div class="checkboxes">
@@ -304,6 +305,7 @@ export default function Page() {
     <>
       <style dangerouslySetInnerHTML={{ __html: PAGE_CSS }} />
       <div dangerouslySetInnerHTML={{ __html: PAGE_HTML }} />
+      <PageLeadForms />
       
     </>
   );

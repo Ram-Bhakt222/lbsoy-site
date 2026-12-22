@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import EventCard from "@/components/EventCard";
 import JsonLd from "@/components/JsonLd";
 import SocialLinks from "@/components/SocialLinks";
 import EventSubmitForm from "@/components/EventSubmitForm";
@@ -10,16 +11,12 @@ import {
   faqPageSchema,
 } from "@/lib/seo";
 import {
-  upcomingEvents,
-  upcomingSchoolEvents,
-  upcomingCommunityEvents,
-  pastEvents,
+  EVENT_AREAS,
+  eventsInArea,
   formatEventDate,
-  eventPlace,
   hostTypeOf,
-  CATEGORY_LABELS,
-  HOST_LABELS,
-  type LbsoyEvent,
+  pastEvents,
+  upcomingEvents,
 } from "@/lib/events";
 import { activeOngoingClasses, eventFaqs } from "@/lib/event-guide";
 import { getAllPostsMeta } from "@/lib/posts";
@@ -43,45 +40,13 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-function EventCard({ e }: { e: LbsoyEvent }) {
-  const price = e.priceLabel ?? (e.price === 0 ? "Free" : `$${e.price}`);
-  return (
-    <Link
-      href={`/events/${e.slug}`}
-      className="service-card"
-      style={{ textDecoration: "none", display: "block" }}
-    >
-      <span className="ev-badge">{CATEGORY_LABELS[e.category]}</span>
-      <h3 style={{ marginTop: 10 }}>{e.title}</h3>
-      <p style={{ fontSize: "0.875rem", fontWeight: 500, margin: "8px 0 4px" }}>
-        {formatEventDate(e.startDate)}
-      </p>
-      <p style={{ fontSize: "0.85rem", opacity: 0.75, margin: "0 0 12px" }}>
-        {eventPlace(e)}
-      </p>
-      <p style={{ fontSize: "0.95rem" }}>{e.summary}</p>
-      <div className="ev-meta">
-        <span className="credential" style={{ fontSize: "0.75rem" }}>
-          {price}
-        </span>
-        <span>
-          {e.teacherName
-            ? `with ${e.teacherName}`
-            : e.organizerName
-              ? `by ${e.organizerName}`
-              : HOST_LABELS[hostTypeOf(e)]}
-        </span>
-      </div>
-    </Link>
-  );
-}
-
 export default async function EventsDirectoryPage() {
-  const upcoming = upcomingEvents();
-  const schoolEvents = upcomingSchoolEvents();
-  const communityEvents = upcomingCommunityEvents();
+  const upcoming = await upcomingEvents();
+  const schoolEvents = upcoming.filter((e) => hostTypeOf(e) !== "community");
+  const communityEvents = upcoming.filter((e) => hostTypeOf(e) === "community");
+  const areas = EVENT_AREAS.filter((a) => eventsInArea(upcoming, a.name).length > 0);
   const ongoing = activeOngoingClasses();
-  const past = pastEvents().slice(0, 6);
+  const past = (await pastEvents()).slice(0, 6);
 
   const roundups = (await getAllPostsMeta())
     .filter((p) => p.tag === "Long Beach Events")
@@ -164,6 +129,14 @@ export default async function EventsDirectoryPage() {
             <strong>Long Beach School of Yoga keeps a free calendar of yoga classes, workshops and wellness events in Long Beach, California.</strong>{" "}
             It lists events the school hosts, events led by its graduates and
             partner teachers, and events from other local organizers. Updated {asOf}.
+          </p>
+          <p className="ev-links">
+            <Link href="/events/this-weekend">This weekend</Link>
+            <Link href="/events/free">Free and donation-based</Link>
+            {areas.map((a) => (
+              <Link key={a.slug} href={`/events/in/${a.slug}`}>{a.name}</Link>
+            ))}
+            <a href="#submit-event">List your event</a>
           </p>
         </div>
       </section>
