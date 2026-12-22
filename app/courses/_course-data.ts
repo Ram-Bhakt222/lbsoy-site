@@ -482,7 +482,7 @@ export const courseRegistry: Record<string, CoursePageData> = {
         slug: "private-yoga",
         title: "Private Yoga",
         blurb:
-          "One-on-one sessions in-studio, in-home, or virtual — great for third trimester.",
+          "One-on-one sessions in-home, in a shared space, or virtual — great for third trimester.",
       },
       {
         slug: "restorative-yoga",
@@ -627,7 +627,7 @@ export const courseRegistry: Record<string, CoursePageData> = {
       {
         question: "Do I need my own props?",
         answer:
-          "No — we provide everything at our Long Beach studio. If you're practicing at home, you can use firm pillows, folded blankets, and a sturdy cushion for most poses. Real props help but aren't strictly required.",
+          "Tell us what you have and we'll confirm what to bring. If you're practicing at home, you can use firm pillows, folded blankets, and a sturdy cushion for most poses. Real props help but aren't strictly required.",
       },
       {
         question: "I have claustrophobia or trauma around being still. Is this safe?",
@@ -682,10 +682,10 @@ export const courseRegistry: Record<string, CoursePageData> = {
       titleEm: "Private Yoga",
       titlePost: "in Long Beach",
       subtitle:
-        "One-on-one yoga sessions designed around your body, schedule, and goals. In-studio, in your Long Beach home, or virtual — whichever makes the practice actually happen.",
+        "One-on-one yoga sessions designed around your body, schedule, and goals. In your Long Beach home, in a shared space by arrangement, or virtual — whichever makes the practice actually happen.",
     },
     tldr:
-      "Private Yoga at Long Beach School of Yoga is one-on-one instruction with Ram Bhakt, E-RYT 500. Sessions are built around your specific body, history, and goals — group classes can't do that. Useful for students with injuries, specific conditions, busy schedules, or anyone who wants to progress faster than a group class allows. Available in-studio in Long Beach, in-home across Long Beach neighborhoods, or virtually.",
+      "Private Yoga at Long Beach School of Yoga is one-on-one instruction with Ram Bhakt, E-RYT 500. Sessions are built around your specific body, history, and goals — group classes can't do that. Useful for students with injuries, specific conditions, busy schedules, or anyone who wants to progress faster than a group class allows. Available in-home across Long Beach neighborhoods, in shared spaces by arrangement, or virtually.",
     sections: {
       whatItIs: {
         heading: "Private yoga, explained",
@@ -706,7 +706,7 @@ export const courseRegistry: Record<string, CoursePageData> = {
           },
           {
             title: "Faster progress",
-            body: "Students typically advance 3–4x faster in private yoga than in a weekly group class — because the work is targeted every session.",
+            body: "Every minute of the session goes to what you need, so you can work on a goal more directly than in a group class.",
           },
           {
             title: "Injury-safe",
@@ -717,7 +717,7 @@ export const courseRegistry: Record<string, CoursePageData> = {
             body: "Private sessions happen when you're available — 6 am, 9 pm, lunch break, Sunday afternoon. Not when the group class is scheduled.",
           },
           {
-            title: "Home or studio",
+            title: "At home",
             body: "In-home privates cost the same and save the commute — useful for parents with young kids, students recovering from illness, or seniors who prefer not to travel.",
           },
           {
@@ -776,7 +776,7 @@ export const courseRegistry: Record<string, CoursePageData> = {
         body: [
           "We travel to private clients across the entire city of Long Beach — <strong>Bixby Knolls, Belmont Shore, California Heights, Downtown, East Village, Naples, Rose Park, Signal Hill, Wrigley, and the bluffs</strong> — and to nearby cities including Lakewood, Seal Beach, Los Alamitos, and Rossmoor for sessions of 60 minutes or longer.",
           "For hotel guests in Long Beach: note that <strong>hotel guest yoga is a different offering</strong>. We don't teach private yoga therapy to hotel guests — hospitality guest programming runs through <a href=\"/hotel-wellness\">our hotel wellness program</a>, which uses dedicated Hospitality Certified yoga teachers.",
-          "For virtual sessions: we work with Long Beach professionals who travel frequently, expats who moved away but want to continue the relationship, and clients in adjacent cities who prefer not to drive. Virtual privates are the same price as in-studio.",
+          "For virtual sessions: we work with Long Beach professionals who travel frequently, expats who moved away but want to continue the relationship, and clients in adjacent cities who prefer not to drive. Virtual privates are the same price as in-person.",
           "<a href=\"/free-consultation\">Book a free 20-minute consultation</a> to see whether a private, a group class, or yoga therapy is the right fit — we'll tell you honestly.",
         ],
       },
@@ -785,7 +785,7 @@ export const courseRegistry: Record<string, CoursePageData> = {
       {
         question: "How much does a private session cost?",
         answer:
-          "Current rates: $150 for a 90-minute initial assessment, $100 for follow-up 60-minute sessions. Packages of 4 and 8 sessions are discounted ~12–18%. Rates are the same for in-studio, in-home within Long Beach, and virtual.",
+          "Current rates: $150 for a 90-minute initial assessment, $100 for follow-up 60-minute sessions. Packages of 4 and 8 sessions are discounted ~12–18%. Rates are the same in person within Long Beach and virtually.",
       },
       {
         question: "Do you travel outside Long Beach?",
@@ -1049,7 +1049,7 @@ export const courseList: Array<{
     title: "Private Yoga",
     shortTitle: "Private Yoga",
     blurb:
-      "One-on-one yoga with Ram Bhakt, E-RYT 500. In-studio, in-home, or virtual. Built around your body, schedule, and goals.",
+      "One-on-one yoga with Ram Bhakt, E-RYT 500. In-home, in a shared space, or virtual. Built around your body, schedule, and goals.",
   },
   {
     slug: "meditation",

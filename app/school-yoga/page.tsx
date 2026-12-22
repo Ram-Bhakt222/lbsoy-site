@@ -28,10 +28,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--charcoal); padding: 16px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; border: 1.5px solid rgba(0,0,0,0.15); transition: all 0.2s; }
     .btn-secondary:hover { border-color: var(--sage); color: var(--sage); }
     .hero-image-placeholder { width: 100%; aspect-ratio: 4/5; border-radius: 16px; background: linear-gradient(135deg, var(--warm-cream-dark) 0%, rgba(0,111,168,0.15) 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 24px; color: var(--sage); font-style: italic; text-align: center; padding: 40px; }
-    .hero-float-card { position: absolute; bottom: -20px; left: -30px; background: var(--white); border-radius: 12px; padding: 20px 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 16px; }
-    .hero-float-number { font-family: var(--font-heading); font-size: 42px; font-weight: 700; color: var(--sage); }
-    .hero-float-label { font-size: 13px; color: var(--text-secondary); }
-    .hero-float-label strong { display: block; color: var(--charcoal); font-size: 14px; }
 
     .section { padding: 100px 24px; }
     .section-alt { background: var(--warm-cream); }
@@ -68,10 +64,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     .how-card h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--charcoal); margin-bottom: 12px; }
     .how-card p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
-    .stat-card { text-align: center; padding: 40px 24px; }
-    .stat-number { font-family: var(--font-heading); font-size: 52px; font-weight: 700; color: var(--sage); margin-bottom: 8px; }
-    .stat-label { font-size: 15px; color: var(--text-secondary); font-weight: 500; }
 
     .form-section { background: var(--warm-cream); border-radius: 16px; padding: 60px; max-width: 600px; margin: 0 auto; }
     .form-section h2 { font-family: var(--font-heading); font-size: 32px; font-weight: 600; color: var(--charcoal); margin-bottom: 24px; text-align: center; }
@@ -94,11 +86,9 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
       .hero h1 { font-size: 40px; }
       .problem-grid, .solution-grid, .how-it-works, .stats-grid { grid-template-columns: 1fr; }
       .benefits-two-col { grid-template-columns: 1fr; gap: 48px; }
-      .hero-float-card { position: static; margin-top: 24px; }
     }
     @media (min-width: 600px) and (max-width: 968px) {
       .problem-grid, .solution-grid, .how-it-works { grid-template-columns: repeat(2, 1fr); }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
     }`;
 
 const PAGE_HTML = String.raw`<section class="hero">
@@ -117,10 +107,6 @@ const PAGE_HTML = String.raw`<section class="hero">
       </div>
       <div>
         <div class="hero-image-placeholder has-photo"><img src="/images/classroom-yoga-session.jpg" alt="Ram Bhakt guiding a student into triangle pose during a classroom yoga session" width="579" height="724" loading="eager" fetchpriority="high" decoding="async"></div>
-        <div class="hero-float-card">
-          <div class="hero-float-number">40%</div>
-          <div class="hero-float-label"><strong>Reduced</strong>Anxiety</div>
-        </div>
       </div>
     </div>
   </section>
@@ -130,12 +116,12 @@ const PAGE_HTML = String.raw`<section class="hero">
       <div class="section-header">
         <span class="section-label">The Challenge</span>
         <h2>Student Stress and Behavioral Challenges</h2>
-        <p>Today's students face unprecedented levels of anxiety and distraction.</p>
+        <p>Stress and distraction can make the school day harder for students and teachers.</p>
       </div>
       <div class="problem-grid">
         <div class="problem-card">
           <h3>Student Anxiety</h3>
-          <p>42% of school-age children report anxiety disorders. Students struggle to focus and manage emotions in class.</p>
+          <p>Many students live with stress and worry, which can make it harder to focus and manage emotions in class.</p>
         </div>
         <div class="problem-card">
           <h3>Behavioral Issues</h3>
@@ -186,16 +172,14 @@ const PAGE_HTML = String.raw`<section class="hero">
     <div class="section-inner">
       <div class="benefits-two-col">
         <div id="benefits">
-          <h2 style="font-family: var(--font-heading); font-size: 40px; font-weight: 600; color: var(--charcoal); line-height: 1.15; margin-bottom: 40px;">Why Schools Choose LBSOY</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 40px; font-weight: 600; color: var(--charcoal); line-height: 1.15; margin-bottom: 40px;">What Our School Programs Work On</h2>
           <ul class="benefits-list">
-            <li>40% reduction in student anxiety and stress</li>
-            <li>Improved academic focus and concentration</li>
-            <li>Fewer behavioral incidents and disciplinary actions</li>
-            <li>Better test performance and attendance</li>
-            <li>Enhanced emotional regulation skills</li>
-            <li>Stronger peer relationships and classroom community</li>
-            <li>Teacher retention and reduced burnout</li>
-            <li>Positive school climate and culture</li>
+            <li>Breathing and calming skills students can use in class</li>
+            <li>Focus and attention</li>
+            <li>Naming and managing emotions</li>
+            <li>Movement breaks during the school day</li>
+            <li>Cooperation and classroom community</li>
+            <li>Self-care for teachers and staff</li>
           </ul>
         </div>
         <div class="benefits-image has-photo"><img src="/images/family-yoga-class-kids.jpg" alt="Parents and young children at a family yoga class" width="1000" height="1000" loading="lazy" decoding="async"></div>
@@ -204,29 +188,6 @@ const PAGE_HTML = String.raw`<section class="hero">
   </section>
 
   <section class="section">
-    <div class="section-inner">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-number">40%</div>
-          <div class="stat-label">Anxiety Reduction</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">35%</div>
-          <div class="stat-label">Better Focus</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">28%</div>
-          <div class="stat-label">Fewer Incidents</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">K-12</div>
-          <div class="stat-label">Grade Coverage</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
     <div class="section-inner">
       <div class="section-header">
         <span class="section-label">Getting Started</span>
@@ -252,7 +213,7 @@ const PAGE_HTML = String.raw`<section class="hero">
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-alt">
     <div class="section-inner">
       <div class="form-section" id="cta-form">
         <h2>Request Your School Program Proposal</h2>

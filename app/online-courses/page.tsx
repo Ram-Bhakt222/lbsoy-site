@@ -65,10 +65,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     .benefit-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
 
     /* === STATS === */
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
-    .stat-card { text-align: center; padding: 40px 24px; }
-    .stat-number { font-family: var(--font-heading); font-size: 52px; font-weight: 700; color: var(--sage); line-height: 1; margin-bottom: 8px; }
-    .stat-label { font-size: 15px; color: var(--text-secondary); font-weight: 500; }
 
     /* === CTA BANNER === */
     .cta-banner { background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%); padding: 80px 24px; text-align: center; }
@@ -83,7 +79,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     @media (max-width: 968px) {
       .hero h1 { font-size: 40px; }
       .courses-grid, .benefits-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .section-header h2 { font-size: 32px; }
     }
     @media (min-width: 600px) and (max-width: 968px) {
@@ -259,30 +254,6 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
           </div>
           <h3>Community Access</h3>
           <p>Join a supportive community of students and graduates. Share questions, connect with practitioners, and grow together in our LBSOY network.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Community Stats -->
-  <section class="section section-alt">
-    <div class="section-inner">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-number">99+</div>
-          <div class="stat-label">Certified Graduates</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">1000+</div>
-          <div class="stat-label">Students Worldwide</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">10+</div>
-          <div class="stat-label">States Represented</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">15</div>
-          <div class="stat-label">Years Combined Teaching</div>
         </div>
       </div>
     </div>

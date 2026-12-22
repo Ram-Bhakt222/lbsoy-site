@@ -193,7 +193,7 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
         </div>
         <div class="decision-card">
           <h4>I Want to Support My Workplace</h4>
-          <p>You're responsible for employee wellness and want to bring stress-relieving, productivity-boosting yoga programs to your team. Corporate wellness programs drive real ROI.</p>
+          <p>You're responsible for employee wellness and want to bring stress-relieving, productivity-boosting yoga programs to your team. We plan each program around your team and schedule.</p>
           <a href="/corporate-wellness">Get a Wellness Proposal &#8594;</a>
         </div>
         <div class="decision-card">

@@ -38,42 +38,14 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     .section-header h2 { font-family: var(--font-heading); font-size: 44px; font-weight: 600; color: var(--charcoal); line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 16px; }
     .section-header p { font-size: 17px; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
 
-    /* === STATS GRID === */
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
-    .stat-card { text-align: center; padding: 40px 24px; }
-    .stat-number { font-family: var(--font-heading); font-size: 52px; font-weight: 700; color: var(--sage); line-height: 1; margin-bottom: 8px; }
-    .stat-label { font-size: 15px; color: var(--text-secondary); font-weight: 500; }
 
-    /* === GRADUATE CARDS === */
-    .graduates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .graduate-card { background: var(--white); border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,0,0,0.06); transition: all 0.3s; }
-    .graduate-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); border-color: rgba(0,111,168,0.2); }
-    .graduate-image { width: 100%; aspect-ratio: 1; background: linear-gradient(135deg, var(--warm-cream-dark) 0%, rgba(0,111,168,0.15) 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 16px; color: var(--sage); font-style: italic; text-align: center; padding: 40px; }
-    .graduate-body { padding: 28px; }
-    .graduate-name { font-family: var(--font-heading); font-size: 22px; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
-    .graduate-specialty { font-size: 14px; font-weight: 600; color: var(--sage); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 12px; }
-    .graduate-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; }
-    .graduate-link { font-size: 14px; font-weight: 600; color: var(--sage); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-    .graduate-link:hover { gap: 10px; }
 
     /* === NETWORK SECTION === */
     .network-content { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
     .network-image { width: 100%; aspect-ratio: 1; border-radius: 16px; background: linear-gradient(135deg, rgba(0,111,168,0.12) 0%, var(--warm-cream-dark) 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 20px; color: var(--sage); font-style: italic; text-align: center; padding: 40px; }
     .network-text h2 { font-family: var(--font-heading); font-size: 40px; font-weight: 600; color: var(--charcoal); line-height: 1.15; margin-bottom: 20px; }
     .network-text p { font-size: 16px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.7; }
-    .network-features { list-style: none; margin: 32px 0; }
-    .network-features li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; font-size: 15px; color: var(--text-secondary); }
-    .network-features li svg { width: 20px; height: 20px; stroke: var(--sage-light); flex-shrink: 0; margin-top: 2px; }
 
-    /* === EVENTS GRID === */
-    .events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .event-card { background: var(--white); border-radius: 16px; padding: 36px; border: 1px solid rgba(0,0,0,0.06); transition: all 0.3s; }
-    .event-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
-    .event-date { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--sage); margin-bottom: 12px; }
-    .event-card h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--charcoal); margin-bottom: 12px; }
-    .event-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px; }
-    .event-link { font-size: 14px; font-weight: 600; color: var(--sage); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-    .event-link:hover { gap: 10px; }
 
     /* === CTA SECTION === */
     .cta-section { background: var(--charcoal); color: var(--white); padding: 80px 24px; }
@@ -99,14 +71,9 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     /* === RESPONSIVE === */
     @media (max-width: 968px) {
       .hero h1 { font-size: 40px; }
-      .graduates-grid, .events-grid { grid-template-columns: 1fr; }
       .network-content { grid-template-columns: 1fr; gap: 48px; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .form-row { grid-template-columns: 1fr; }
       .checkboxes { grid-template-columns: 1fr; }
-    }
-    @media (min-width: 600px) and (max-width: 968px) {
-      .graduates-grid, .events-grid { grid-template-columns: repeat(2, 1fr); }
     }`;
 
 const PAGE_HTML = String.raw`<!-- Navigation -->
@@ -116,71 +83,7 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
       <div>
         <span class="hero-badge">Our Community</span>
         <h1><em>Our</em> Growing Wellness Community</h1>
-        <p class="hero-sub">Join 99+ certified graduates and wellness practitioners who are transforming lives and building a healthier Long Beach together through yoga therapy, corporate wellness, and holistic healing.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Community Stats -->
-  <section class="section">
-    <div class="section-inner">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-number">99+</div>
-          <div class="stat-label">Certified Graduates</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">50+</div>
-          <div class="stat-label">Active Practitioners</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">10+</div>
-          <div class="stat-label">States Represented</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">1</div>
-          <div class="stat-label">Shared Mission</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Graduates Section -->
-  <section class="section section-alt">
-    <div class="section-inner">
-      <div class="section-header">
-        <span class="section-label">Meet Our Graduates</span>
-        <h2>Our Graduates in Action</h2>
-        <p>From yoga therapists to corporate wellness directors, our graduates are making real impact in their communities and practices across the country.</p>
-      </div>
-      <div class="graduates-grid">
-        <div class="graduate-card">
-          <div class="graduate-image">Photo: Melissa Thompson</div>
-          <div class="graduate-body">
-            <div class="graduate-name">Melissa Thompson</div>
-            <div class="graduate-specialty">Yoga Therapist</div>
-            <p class="graduate-desc">Specializes in chronic pain management and prenatal yoga. Runs a thriving private practice in Santa Monica and teaches at Cedar Hospital's wellness center.</p>
-            <a href="#" class="graduate-link">View Profile</a>
-          </div>
-        </div>
-        <div class="graduate-card">
-          <div class="graduate-image">Photo: James Rodriguez</div>
-          <div class="graduate-body">
-            <div class="graduate-name">James Rodriguez</div>
-            <div class="graduate-specialty">Corporate Wellness Director</div>
-            <p class="graduate-desc">Leads wellness programs for tech companies in Silicon Valley. Created on-site yoga programs now benefiting 500+ employees across multiple offices.</p>
-            <a href="#" class="graduate-link">View Profile</a>
-          </div>
-        </div>
-        <div class="graduate-card">
-          <div class="graduate-image">Photo: Sarah Kim</div>
-          <div class="graduate-body">
-            <div class="graduate-name">Sarah Kim</div>
-            <div class="graduate-specialty">School Yoga Specialist</div>
-            <p class="graduate-desc">Develops and teaches trauma-informed yoga programs in Los Angeles public schools. Certified in working with adolescents and at-risk populations.</p>
-            <a href="#" class="graduate-link">View Profile</a>
-          </div>
-        </div>
+        <p class="hero-sub">More than 100 people have completed teacher training with Long Beach School of Yoga. Stay in touch, find a class or share where you teach now.</p>
       </div>
     </div>
   </section>
@@ -195,25 +98,8 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
       <div class="network-content">
         <div class="network-image has-photo"><img src="/images/lbsoy-community-group.jpg" alt="Long Beach School of Yoga graduates and community members together outdoors" width="1000" height="1000" loading="lazy" decoding="async"></div>
         <div class="network-text">
-          <p>Our graduates aren't isolated practitioners — they're part of a thriving network spanning hospitals, schools, hotels, and corporate offices across the country. Many started as yoga enthusiasts in Long Beach and now lead wellness movements in their own communities.</p>
-          <ul class="network-features">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <strong>Hospitals & Healthcare:</strong> Yoga therapists providing clinical interventions for pain, anxiety, and stress management
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <strong>Schools & Youth Programs:</strong> Teachers and therapists working with students, using yoga for focus, emotional regulation, and trauma support
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <strong>Hotels & Wellness Resorts:</strong> Wellness directors and instructors designing and leading signature yoga and meditation experiences
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <strong>Corporate Wellness:</strong> Directors and instructors running on-site and virtual programs for employee wellness and stress reduction
-            </li>
-          </ul>
+          <p>Some of our graduates have their own studios. Others teach in YMCAs, gyms, public schools, hospitals, retreats and online. If you trained with us, we would love to hear where you teach now.</p>
+          <p><a href="/teachers">Browse the teacher directory</a> or <a href="/teachers#graduates">tell us about your work</a>.</p>
           <p><strong>My Yoga Network Partnership:</strong> Through our partnership with My Yoga Network, our graduates have access to job listings, peer mentoring, and placement support to help advance their careers and reach new markets.</p>
         </div>
       </div>
@@ -225,29 +111,10 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
     <div class="section-inner">
       <div class="section-header">
         <span class="section-label">Community Connection</span>
-        <h2>Upcoming Community Events</h2>
-        <p>Connect with fellow graduates, students, and wellness practitioners. Learn, grow, and build community together.</p>
+        <h2>Community Classes and Events</h2>
+        <p>Dates for community classes, workshops and gatherings are posted on our events calendar once they are confirmed.</p>
       </div>
-      <div class="events-grid">
-        <div class="event-card">
-          <div class="event-date">First Friday | Monthly</div>
-          <h3>Monthly Community Practice</h3>
-          <p>Join us for a free, hour-long guided yoga practice followed by tea and community discussion. Open to all levels. A chance to reconnect with your LBSOY family.</p>
-          <a href="#" class="event-link">Learn More</a>
-        </div>
-        <div class="event-card">
-          <div class="event-date">Seasonal | March, June, Sept, Dec</div>
-          <h3>Quarterly Workshops</h3>
-          <p>Deep-dive workshops on specialized topics: advanced anatomy, teaching techniques, Ayurveda for seasonal living, and more. Members get early access and discounts.</p>
-          <a href="#" class="event-link">Learn More</a>
-        </div>
-        <div class="event-card">
-          <div class="event-date">Annual | Spring Weekend Retreat</div>
-          <h3>Annual Retreat</h3>
-          <p>3-day immersion for graduates and experienced practitioners. Combine asana, pranayama, meditation, and meals in a beautiful retreat setting. Network and recharge.</p>
-          <a href="#" class="event-link">Learn More</a>
-        </div>
-      </div>
+      <p style="text-align: center;"><a href="/events" class="btn-primary">See classes and events</a></p>
     </div>
   </section>
 
@@ -294,7 +161,7 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
 
 export const metadata: Metadata = buildMetadata({
   title: 'Long Beach Yoga Community | Graduates & Practitioners',
-  description: "Join Long Beach School of Yoga's growing community of 99+ certified graduates and wellness practitioners building a healthier Long Beach together.",
+  description: "Join Long Beach School of Yoga's community of more than 100 teacher training graduates. Find a class, share where you teach or reconnect.",
   path: "/community",
   keywords: ["yoga community", "yoga graduates", "long beach wellness", "yoga network", "certified yoga teachers"],
 });

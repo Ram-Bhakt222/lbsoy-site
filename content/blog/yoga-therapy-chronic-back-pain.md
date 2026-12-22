@@ -227,11 +227,11 @@ city: "Long Beach"
 
     <!-- Conclusion -->
     <h2>Begin Your Healing Journey Today</h2>
-    <p>Chronic back pain doesn't have to be a life sentence. Thousands of Long Beach residents have found freedom from pain through yoga therapy—not by suppressing symptoms, but by addressing root causes and teaching their bodies to heal themselves.</p>
+    <p>Chronic back pain doesn't have to be a life sentence. Yoga therapy offers a way to work on movement, breathing and stress alongside the care your doctor recommends.</p>
 
     <p>Whether you choose self-practice with the techniques in this guide or seek professional guidance, the most important step is beginning. Consistent practice—even just 15 minutes daily—can yield remarkable results within weeks. Your nervous system is capable of rewiring. Your muscles can regain strength and stability. Your pain can diminish. And your life can return to what matters most.</p>
 
-    <p>The question isn't whether yoga therapy can help your back pain. Research and thousands of success stories say yes. The real question is: are you ready to take an active role in your own healing?</p>
+    <p>If you're ready to take an active role in your own care, start with one practice and build from there.</p>
 
   </section>
 
@@ -253,7 +253,7 @@ city: "Long Beach"
     <div class="author-info">
       <div class="author-avatar">R</div>
       <div class="author-bio">
-        <p><strong>Ram Bhakt</strong> is an E-RYT 500 (Experienced Registered Yoga Teacher) certified yoga therapist with 15 years of practice experience. He specializes in therapeutic yoga for chronic pain, injury recovery, and nervous system regulation. Ram completed his 500-hour training at the International Association of Yoga Therapists (IAYT)-accredited program and has helped hundreds of clients in Long Beach find relief from chronic pain through personalized yoga therapy.</p>
+        <p><strong>Ram Bhakt</strong> is an E-RYT 500 (Experienced Registered Yoga Teacher) certified yoga therapist with 15 years of practice experience. He specializes in therapeutic yoga for chronic pain, injury recovery, and nervous system regulation. Ram completed his 500-hour training at the International Association of Yoga Therapists (IAYT)-accredited program and works with clients in Long Beach on chronic pain through personalized yoga therapy.</p>
         <p>Beyond the studio, Ram is passionate about making yoga therapy accessible to all, regardless of physical ability or previous experience. He believes everyone deserves to feel at home in their body.</p>
       </div>
     </div>
@@ -268,20 +268,6 @@ city: "Long Beach"
         <div class="related-card-body">
           <div class="related-card-tag">Wellness</div>
           <h4><a href="/blog/what-is-yoga-therapy">What Is Yoga Therapy? A Clinical Approach to Healing</a></h4>
-        </div>
-      </div>
-      <div class="related-card">
-        <div class="related-card-image"><span>Featured Image</span></div>
-        <div class="related-card-body">
-          <div class="related-card-tag">Education</div>
-          <h4><a href="/blog/yoga-for-anxiety">Yoga for Anxiety: Evidence-Based Practices for Stress Relief</a></h4>
-        </div>
-      </div>
-      <div class="related-card">
-        <div class="related-card-image"><span>Featured Image</span></div>
-        <div class="related-card-body">
-          <div class="related-card-tag">Corporate Wellness</div>
-          <h4><a href="/blog/workplace-stress-wellness">How Corporate Yoga Programs Reduce Workplace Stress</a></h4>
         </div>
       </div>
     </div>

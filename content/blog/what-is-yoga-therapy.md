@@ -218,7 +218,7 @@ city: "Long Beach"
 
       <div class="blog-callout">
         <h3>At Long Beach School of Yoga</h3>
-        <p>We offer yoga therapy with credentialed therapists trained in trauma-informed, evidence-based protocols. Every client receives a thorough assessment, a customized treatment plan, and ongoing progress monitoring. We work with your healthcare providers and often help clients reduce medication dependence or avoid surgery through targeted yoga therapy.</p>
+        <p>We offer yoga therapy with credentialed therapists trained in trauma-informed, evidence-based protocols. Every client receives a thorough assessment, a customized treatment plan, and ongoing progress monitoring. We work with your healthcare providers.</p>
         <p>Our therapists specialize in chronic pain, anxiety, PTSD, post-surgical recovery, and prenatal/postnatal care. We're available for in-person sessions in Long Beach and virtual sessions for remote clients.</p>
       </div>
 
@@ -243,7 +243,7 @@ city: "Long Beach"
           <p>Yoga Therapist & Educator</p>
         </div>
       </div>
-      <p class="author-bio-text">Ram Bhakt is a certified yoga therapist with an E-RYT 500 credential from the Yoga Alliance and over 15 years of clinical experience. He specializes in trauma-informed yoga therapy, chronic pain management, and helping people recover from injury and illness. Ram founded Long Beach School of Yoga to make evidence-based yoga therapy accessible to everyone. He has trained 99+ yoga professionals and worked with hundreds of clients managing conditions from chronic back pain and anxiety to PTSD and post-surgical recovery.</p>
+      <p class="author-bio-text">Ram Bhakt is a certified yoga therapist with an E-RYT 500 credential from the Yoga Alliance and over 15 years of clinical experience. He specializes in trauma-informed yoga therapy, chronic pain management, and helping people recover from injury and illness. Ram founded Long Beach School of Yoga to make evidence-based yoga therapy accessible to everyone. He has trained more than 100 yoga teachers and works with clients managing conditions from chronic back pain and anxiety to PTSD and post-surgical recovery.</p>
     </section>
 
     <!-- Related Posts -->
