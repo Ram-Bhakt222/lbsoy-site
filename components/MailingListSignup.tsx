@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
 /**
  * MailingListSignup
- * Site-wide email capture. Posts to /api/subscribe, which forwards the address
- * to the configured GoHighLevel webhook (see app/api/subscribe/route.ts).
+ * Site-wide email capture. Posts to /api/subscribe, which saves the
+ * address (see app/api/subscribe/route.ts).
  * Styled with the global sage palette in app/globals.css (.ml-signup*).
  *
  * Props let the same component be reused inline on pages later with different copy.
@@ -26,6 +26,10 @@ export default function MailingListSignup({
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -46,7 +50,7 @@ export default function MailingListSignup({
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: trimmed, source }),
+        body: JSON.stringify({ email: trimmed, source, elapsedMs: Date.now() - shownAt.current }),
       });
       const data = await res.json().catch(() => ({}));
 

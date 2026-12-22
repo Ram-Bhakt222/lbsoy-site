@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
+import PageLeadForms from "@/components/PageLeadForms";
 import JsonLd from "@/components/JsonLd";
 
 /* =====================================================================
@@ -281,10 +282,10 @@ const PAGE_HTML = String.raw`<section class="hero">
       <div class="form-section" id="proposal-form">
         <h2>Request Your Custom Proposal</h2>
         <p>Tell us about your organization, and we'll design a wellness program tailored to your team's needs.</p>
-        <form>
+        <form data-lead="corporate-wellness">
           <div class="form-row">
             <div class="form-group"><label for="company-name">Company Name</label><input type="text" id="company-name" name="company_name" required></div>
-            <div class="form-group"><label for="contact-name">Your Name</label><input type="text" id="contact-name" name="contact_name" required></div>
+            <div class="form-group"><label for="contact-name">Your Name</label><input type="text" id="contact-name" name="name" required></div>
           </div>
           <div class="form-row">
             <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
@@ -343,6 +344,7 @@ export default function Page() {
     <>
       <style dangerouslySetInnerHTML={{ __html: PAGE_CSS }} />
       <div dangerouslySetInnerHTML={{ __html: PAGE_HTML }} />
+      <PageLeadForms />
       <JsonLd data={PAGE_SCHEMA} />
     </>
   );

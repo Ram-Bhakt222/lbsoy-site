@@ -58,8 +58,8 @@ const faqs = [
   },
 ];
 
-export default function ConventionCenterPage() {
-  const upcoming = upcomingEvents().slice(0, 3);
+export default async function ConventionCenterPage() {
+  const upcoming = (await upcomingEvents()).slice(0, 3);
   const featuredTeachers = teacherList.slice(0, 3);
 
   const breadcrumb = breadcrumbSchema([

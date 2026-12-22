@@ -1,23 +1,19 @@
-import { NextResponse } from "next/server";
-
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+import { NextResponse, after } from "next/server";
+import { dbCall } from "@/lib/db";
+import { notifySchool } from "@/lib/notify";
+import { siteConfig } from "@/lib/site";
+import { spamReason } from "@/lib/spam";
 
 /**
  * POST /api/lead
- * Captures a contact / consultation lead and forwards it to GoHighLevel.
- *
- * Configure (server-side env, NOT NEXT_PUBLIC):
- *   GHL_LEAD_WEBHOOK_URL  — a GHL Inbound Webhook URL for contact/consult leads.
- *                           Falls back to GHL_NEWSLETTER_WEBHOOK_URL if unset.
- * Optional:
- *   GHL_LEAD_TAGS         — comma-separated tags (default: "lbsoy-website-lead").
+ * Saves a contact or consultation message to the private inbox (/inbox) and
+ * emails the school if email is set up (lib/notify.ts).
  */
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
-  let body: Record<string, string>;
+  let body: Record<string, unknown>;
   try {
     body = await req.json();
   } catch {
@@ -25,15 +21,15 @@ export async function POST(req: Request) {
   }
 
   // Honeypot: the form's hidden field. Bots fill it; people never see it.
-  // Answer "ok" so the bot moves on, and forward nothing.
   if (body.hp) return NextResponse.json({ ok: true });
 
-  const name = (body.name || "").trim().slice(0, 120);
-  const email = (body.email || "").trim().toLowerCase();
-  const phone = (body.phone || "").trim().slice(0, 40);
-  const interest = (body.interest || "").trim().slice(0, 60);
-  const message = (body.message || "").trim().slice(0, 4000);
-  const source = (body.source || "contact").toString().slice(0, 60);
+  const text = (key: string, max: number) => String(body[key] ?? "").trim().slice(0, max);
+  const name = text("name", 120);
+  const email = text("email", 320).toLowerCase();
+  const phone = text("phone", 40);
+  const interest = text("interest", 60);
+  const message = text("message", 4000);
+  const source = text("source", 60) || "contact";
 
   if (!name) {
     return NextResponse.json({ ok: false, message: "Please enter your name." }, { status: 422 });
@@ -45,51 +41,32 @@ export async function POST(req: Request) {
     );
   }
 
-  const webhook = process.env.GHL_LEAD_WEBHOOK_URL || process.env.GHL_NEWSLETTER_WEBHOOK_URL;
-  const tags = (process.env.GHL_LEAD_TAGS || "lbsoy-website-lead")
-    .split(",")
-    .map((t) => t.trim())
-    .filter(Boolean);
-
-  if (!webhook) {
-    console.error("[lead] GHL_LEAD_WEBHOOK_URL is not set — lead not delivered:", email);
-    return NextResponse.json(
-      { ok: false, message: "Our form isn't connected yet. Please email longbeachschoolofyoga@gmail.com." },
-      { status: 503 }
-    );
-  }
-
+  const reason = spamReason({ email, text: `${name} ${message}`, elapsedMs: body.elapsedMs });
   try {
-    const upstream = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name,
-        email,
-        phone,
-        interest,
-        message,
-        source: `lbsoy:${source}`,
-        tags,
-        submitted_at: new Date().toISOString(),
-      }),
-      signal: AbortSignal.timeout(8000),
-    });
-
-    if (!upstream.ok) {
-      console.error("[lead] upstream webhook failed:", upstream.status, email);
-      return NextResponse.json(
-        { ok: false, message: "We couldn't send your message just now. Please try again." },
-        { status: 502 }
-      );
-    }
-
-    return NextResponse.json({ ok: true });
+    await dbCall("lbsoy_add_lead", { p: {
+      kind: "lead", name, email, phone, interest, message, source,
+      flagged: Boolean(reason),
+      flag_reason: reason,
+    } });
   } catch (err) {
-    console.error("[lead] error forwarding to GHL:", err);
+    console.error("[lead] couldn't save the message:", err);
     return NextResponse.json(
-      { ok: false, message: "We couldn't send your message just now. Please try again." },
+      {
+        ok: false,
+        message: `We couldn't send your message just now. Please email ${siteConfig.contact.email}.`,
+      },
       { status: 502 }
     );
   }
+
+  if (!reason) {
+    after(() =>
+      notifySchool(
+        `Website message from ${name}`,
+        [`Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "-"}`, `About: ${interest || "-"}`, "", message],
+        email
+      )
+    );
+  }
+  return NextResponse.json({ ok: true });
 }

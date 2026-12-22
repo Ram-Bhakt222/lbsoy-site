@@ -55,6 +55,7 @@ See `.env.example`. Key variables:
 | `NEXT_PUBLIC_MYN_URL` | My Yoga Network destination. All institutional CTAs route here. |
 | `NEXT_PUBLIC_GHL_CALENDAR_URL` | GoHighLevel consultation calendar (optional). |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 ID (optional). |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Form submissions, event listings and `/inbox` (see `docs/EVENTS.md`). |
 | `GOOGLE_SITE_VERIFICATION` | Search Console verification meta tag (optional). |
 
 ---

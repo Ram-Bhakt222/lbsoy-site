@@ -3,7 +3,9 @@ import { siteConfig } from "@/lib/site";
 import { getAllPostSlugs } from "@/lib/posts";
 import { courseList } from "./courses/_course-data";
 import { teacherList } from "@/lib/teachers";
-import { eventList } from "@/lib/events";
+import { EVENT_AREAS, eventsAreFree, eventsInArea, eventsOnDates, loadEvents, upcomingEvents, weekendDates } from "@/lib/events";
+
+export const revalidate = 3600;
 
 /**
  * Dynamic sitemap. Regenerates on every build (or on revalidation window).
@@ -55,12 +57,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly" as const,
   }));
 
-  const events = eventList.map((e) => ({
+  const events = (await loadEvents()).map((e) => ({
     url: `${base}/events/${e.slug}`,
     lastModified: new Date(e.updatedAt ?? now),
     priority: e.isPast ? 0.4 : 0.85,
     changeFrequency: e.isPast ? "yearly" as const : "weekly" as const,
   }));
 
-  return [...staticRoutes, ...courses, ...posts, ...teachers, ...events];
+  // Filtered pages are noindex while they're empty, so list them only when they aren't.
+  const upcoming = await upcomingEvents();
+  const eventPages = [
+    ...(eventsOnDates(upcoming, weekendDates()).length ? ["this-weekend"] : []),
+    ...(upcoming.some(eventsAreFree) ? ["free"] : []),
+    ...EVENT_AREAS.filter((a) => eventsInArea(upcoming, a.name).length).map((a) => `in/${a.slug}`),
+  ].map((path) => ({
+    url: `${base}/events/${path}`,
+    lastModified: now,
+    priority: 0.85,
+    changeFrequency: "daily" as const,
+  }));
+
+  return [...staticRoutes, ...courses, ...posts, ...teachers, ...events, ...eventPages];
 }
