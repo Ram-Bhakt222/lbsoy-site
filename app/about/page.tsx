@@ -57,6 +57,22 @@ export default function AboutPage() {
             <img src="/images/classroom-yoga-session.jpg" alt="Ram Bhakt guiding a trainee into triangle pose during a teacher training session" width={579} height={724} loading="lazy" decoding="async" />
             <img src="/images/lbsoy-teacher-training-outdoor-practice.jpg" alt="Teacher trainees practicing outdoors with Ram Bhakt" width={960} height={1200} loading="lazy" decoding="async" />
           </div>
+        </div>
+      </section>
+      <section className="section" aria-labelledby="retreat-photos">
+        <div className="section-inner">
+          <div className="section-header">
+            <span className="section-label">Shared by our students</span>
+            <h2 id="retreat-photos">The Fall 2016 training retreat</h2>
+            <p>These photos come from the album the Fall 2016 students shared in November that year.</p>
+          </div>
+          <div className="photo-strip photo-strip-lead">
+            <img src="/images/lbsoy-retreat-2016-group-overlook.jpg" alt="Ram Bhakt and six teacher trainees sitting on a stone overlook during the Fall 2016 retreat" width={1000} height={752} loading="lazy" decoding="async" />
+            <img src="/images/lbsoy-retreat-2016-evening-circle.jpg" alt="Trainees wrapped in blankets sitting in a circle with Ram Bhakt and a harmonium at the evening session" width={607} height={759} loading="lazy" decoding="async" />
+            <img src="/images/lbsoy-retreat-2016-tree-pose.jpg" alt="Four trainees holding tree pose together at night in front of a giant tree trunk" width={607} height={758} loading="lazy" decoding="async" />
+            <img src="/images/lbsoy-retreat-2016-journaling.jpg" alt="A trainee with a sketchbook and pastels on a stone bench while another rests in the shade" width={607} height={758} loading="lazy" decoding="async" />
+            <img src="/images/lbsoy-retreat-2016-students-outdoors.jpg" alt="Two trainees smiling between sessions on the retreat grounds" width={607} height={759} loading="lazy" decoding="async" />
+          </div>
           <SocialLinks label="Graduate stories and community" />
         </div>
       </section>
