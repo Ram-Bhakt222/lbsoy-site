@@ -30,9 +30,11 @@ export interface InboxEvent extends ListingRow {
 
 export const inboxSession = async () => (await cookies()).get(INBOX_COOKIE)?.value;
 
-/** Everything in the inbox, or null when nobody is signed in. */
-export async function loadInbox(): Promise<{ events: InboxEvent[]; leads: InboxLead[] } | null> {
+/** One page of each inbox section, newest first, or null when nobody is signed in. */
+export async function loadInbox(
+  page: number,
+): Promise<{ events: InboxEvent[]; leads: InboxLead[]; more: boolean } | null> {
   const session = await inboxSession();
   if (!session) return null;
-  return dbCall("lbsoy_inbox_list", { p_session: session });
+  return dbCall("lbsoy_inbox_list", { p_session: session, p_page: page });
 }

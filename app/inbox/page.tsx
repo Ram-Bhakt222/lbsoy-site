@@ -75,6 +75,7 @@ function Lead({ l }: { l: InboxLead }) {
         <a href={`mailto:${l.email}`}>{l.email}</a>
         {l.phone ? ` · ${l.phone}` : ""} · {when(l.created_at)} · from {l.source}
       </p>
+      {l.interest ? <p>About: {l.interest}</p> : null}
       {l.message ? <p className="inbox-text">{l.message}</p> : null}
       {l.flagged ? <p className="inbox-flag">Possible spam: {l.flag_reason}</p> : null}
     </article>
@@ -93,11 +94,12 @@ function Group({ title, count, children }: { title: string; count: number; child
 export default async function InboxPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; ready?: string }>;
+  searchParams: Promise<{ error?: string; ready?: string; page?: string }>;
 }) {
-  const inbox = await loadInbox();
+  const { error, ready, page: pageParam } = await searchParams;
+  const page = /^\d{1,5}$/.test(pageParam ?? "") ? Number(pageParam) : 0;
+  const inbox = await loadInbox(page);
   if (!inbox) {
-    const { error, ready } = await searchParams;
     return (
       <section className="section">
         <div className="section-inner">
@@ -127,6 +129,7 @@ export default async function InboxPage({
     <section className="section">
       <div className="section-inner">
         <h1>Inbox</h1>
+        {page > 0 ? <p>Showing older items, page {page + 1}.</p> : null}
         <Group title="Listings to review" count={pending.length}>
           {pending.map((e) => <Listing key={e.id} e={e} />)}
         </Group>
@@ -143,6 +146,12 @@ export default async function InboxPage({
           {spamEvents.map((e) => <Listing key={`e${e.id}`} e={e} />)}
           {spamLeads.map((l) => <Lead key={`l${l.id}`} l={{ ...l, name: l.name ?? "Newsletter signup" }} />)}
         </Group>
+        {page > 0 || inbox.more ? (
+          <p className="inbox-actions">
+            {page > 0 ? <Link className="btn-secondary" href={`/inbox?page=${page - 1}`}>Newer items</Link> : null}
+            {inbox.more ? <Link className="btn-secondary" href={`/inbox?page=${page + 1}`}>Older items</Link> : null}
+          </p>
+        ) : null}
       </div>
     </section>
   );

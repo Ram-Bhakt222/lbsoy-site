@@ -125,7 +125,7 @@ insert into lbsoy.inbox_auth default values;
 create function public.lbsoy_inbox_setup(p_setup_token text, p_passcode text) returns boolean
 language plpgsql security definer set search_path = '' as $$
 begin
-  if char_length(p_passcode) < 12 or octet_length(p_passcode) > 72 then
+  if p_passcode is null or char_length(p_passcode) < 12 or octet_length(p_passcode) > 72 then
     raise exception 'passcode must be 12 to 72 characters';
   end if;
   update lbsoy.inbox_auth
@@ -147,7 +147,8 @@ begin
   -- One attempt at a time, and a pause on failure, so guessing stays slow.
   perform pg_advisory_xact_lock(7422201);
   select passcode_hash into v_hash from lbsoy.inbox_auth;
-  if v_hash is null or extensions.crypt(p_passcode, v_hash) <> v_hash then
+  -- "is distinct from" so a null passcode is refused, not skipped over.
+  if v_hash is null or extensions.crypt(p_passcode, v_hash) is distinct from v_hash then
     perform pg_sleep(1);
     return null;
   end if;
@@ -167,22 +168,38 @@ language sql stable security definer set search_path = '' as $$
        and expires_at > now());
 $$;
 
--- Null when the session isn't valid.
-create function public.lbsoy_inbox_list(p_session text) returns json
+-- Null when the session isn't valid. Each inbox section is paged on its own, 100
+-- at a time, so a run of spam can't push real messages or listings out of reach.
+create function public.lbsoy_inbox_list(p_session text, p_page int default 0) returns json
 language plpgsql stable security definer set search_path = '' as $$
+declare
+  v_from bigint := greatest(coalesce(p_page, 0), 0)::bigint * 100;
 begin
   if not lbsoy.inbox_session_ok(p_session) then return null; end if;
-  return json_build_object(
-    'events', (select coalesce(json_agg(e order by e.created_at desc), '[]'::json) from (
-        select id, created_at, status, slug, title, details, category, host_type,
-               organizer_name, event_date, start_time, end_time, repeat_until, venue, street,
-               neighborhood, city, is_online, price, price_label, link, has_photo,
-               submitter_name, submitter_email, flagged, flag_reason
-          from lbsoy.events order by created_at desc limit 200) e),
-    'leads', (select coalesce(json_agg(l order by l.created_at desc), '[]'::json) from (
-        select id, created_at, kind, name, email, phone, interest, message, source,
-               flagged, flag_reason
-          from lbsoy.leads order by created_at desc limit 300) l));
+  return (
+    with e as (
+      select id, created_at, status, slug, title, details, category, host_type,
+             organizer_name, event_date, start_time, end_time, repeat_until, venue, street,
+             neighborhood, city, is_online, price, price_label, link, has_photo,
+             submitter_name, submitter_email, flagged, flag_reason,
+             row_number() over (
+               partition by status = 'pending', status = 'pending' and flagged
+               order by created_at desc, id desc) as n
+        from lbsoy.events),
+    l as (
+      select id, created_at, kind, name, email, phone, interest, message, source,
+             flagged, flag_reason,
+             row_number() over (
+               partition by flagged, case when flagged then '' else kind end
+               order by created_at desc, id desc) as n
+        from lbsoy.leads)
+    select json_build_object(
+      'events', (select coalesce(json_agg(e order by e.n), '[]'::json) from e
+                  where e.n > v_from and e.n <= v_from + 100),
+      'leads', (select coalesce(json_agg(l order by l.n), '[]'::json) from l
+                 where l.n > v_from and l.n <= v_from + 100),
+      'more', exists (select 1 from e where e.n > v_from + 100)
+           or exists (select 1 from l where l.n > v_from + 100)));
 end;
 $$;
 
@@ -215,7 +232,7 @@ revoke all on function public.lbsoy_add_lead(jsonb),
                        public.lbsoy_inbox_setup(text, text),
                        public.lbsoy_inbox_login(text),
                        lbsoy.inbox_session_ok(text),
-                       public.lbsoy_inbox_list(text),
+                       public.lbsoy_inbox_list(text, int),
                        public.lbsoy_inbox_photo(text, bigint),
                        public.lbsoy_inbox_review(text, bigint, text)
   from public, anon, authenticated;
@@ -225,7 +242,7 @@ grant execute on function public.lbsoy_add_lead(jsonb),
                           public.lbsoy_event_photo(text),
                           public.lbsoy_inbox_setup(text, text),
                           public.lbsoy_inbox_login(text),
-                          public.lbsoy_inbox_list(text),
+                          public.lbsoy_inbox_list(text, int),
                           public.lbsoy_inbox_photo(text, bigint),
                           public.lbsoy_inbox_review(text, bigint, text)
   to anon;
