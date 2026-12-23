@@ -71,7 +71,7 @@ export default async function TeacherProfilePage({ params }: Props) {
   });
 
   // Show upcoming events led by this teacher.
-  const teacherEvents = upcomingEvents().filter(
+  const teacherEvents = (await upcomingEvents()).filter(
     (e) => e.teacherSlug === teacher.slug
   );
 

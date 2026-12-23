@@ -13,8 +13,8 @@ export const metadata = buildMetadata({
   path: "/",
 });
 
-export default function HomePage() {
-  const next = upcomingEvents()[0];
+export default async function HomePage() {
+  const next = (await upcomingEvents())[0];
   return (
     <>
       <section className="hero">

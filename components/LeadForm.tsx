@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -15,7 +15,7 @@ const INTERESTS = [
 
 /**
  * LeadForm — reusable contact / consultation lead capture.
- * Posts to /api/lead, which forwards to GoHighLevel (see app/api/lead/route.ts).
+ * Posts to /api/lead, which saves to the private inbox (see app/api/lead/route.ts).
  * Uses the existing .form-* classes from the page CSS so it matches the design.
  */
 export default function LeadForm({
@@ -33,7 +33,12 @@ export default function LeadForm({
     phone: "",
     interest: "",
     message: "",
+    hp: "", // honeypot: real people never see or fill this
   });
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
@@ -57,7 +62,7 @@ export default function LeadForm({
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, source }),
+        body: JSON.stringify({ ...form, source, elapsedMs: Date.now() - shownAt.current }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data?.ok) {
@@ -125,6 +130,12 @@ export default function LeadForm({
         <textarea id="lead-message" className="form-textarea"
           placeholder="Tell us more about what brings you here..." value={form.message}
           onChange={update("message")} required={messageRequired} />
+      </div>
+      <div className="ev-form-hp" aria-hidden="true">
+        <label>
+          Website
+          <input type="text" tabIndex={-1} autoComplete="off" value={form.hp} onChange={update("hp")} />
+        </label>
       </div>
       {status === "error" && (
         <p role="alert" style={{ color: "var(--terracotta)", marginBottom: 16, fontSize: 14 }}>{error}</p>

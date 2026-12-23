@@ -30,6 +30,17 @@ export interface OngoingClass {
 
 export const ongoingClasses: OngoingClass[] = [
   {
+    name: "Yoga in the Park",
+    organizer: "Downtown Long Beach Alliance",
+    venue: "Promenade Square Park",
+    address: "Downtown Long Beach",
+    schedule: "Sundays, 10 to 11 a.m.",
+    endsOn: "2027-01-31",
+    note: "Free, for all levels and ages. Bring your own mat. The listing doesn't show holiday dates, so confirm before you go.",
+    url: "https://downtownlongbeach.org/event/yoga-in-the-park/all/",
+    checked: "2026-12-22",
+  },
+  {
     name: "Gentle Yoga, All Levels (drop-in)",
     organizer: "Long Beach Parks, Recreation and Marine",
     venue: "Social Hall at Recreation Park",

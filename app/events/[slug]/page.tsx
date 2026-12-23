@@ -7,13 +7,17 @@ import {
   getEvent,
   getEventSlugs,
   formatEventDate,
+  formatEventDateShort,
   upcomingEvents,
   hostTypeOf,
+  priceText,
   eventPlace,
   CATEGORY_LABELS,
   HOST_LABELS,
 } from "@/lib/events";
 import { getTeacher } from "@/lib/teachers";
+
+export const revalidate = 300;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -25,7 +29,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const event = getEvent(slug);
+  const event = await getEvent(slug);
   if (!event) {
     return buildMetadata({
       title: "Event Not Found",
@@ -45,12 +49,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function EventDetailPage({ params }: Props) {
   const { slug } = await params;
-  const event = getEvent(slug);
+  const event = await getEvent(slug);
   if (!event) notFound();
 
   const teacher = event.teacherSlug ? getTeacher(event.teacherSlug) : undefined;
   const hostType = hostTypeOf(event);
   const isCommunity = hostType === "community" || hostType === "partner";
+  const runsItThemselves = hostType !== "lbsoy" && Boolean(event.organizerName);
 
   const breadcrumb = breadcrumbSchema([
     { name: "Home", path: "/" },
@@ -65,10 +70,10 @@ export default async function EventDetailPage({ params }: Props) {
     startDate: event.startDate,
     endDate: event.endDate,
     image: event.image,
-    performerName: event.teacherName,
+    performerName: event.teacherName ?? (hostType === "graduate" || hostType === "partner" ? event.organizerName : undefined),
     performerPath: event.teacherSlug ? `/teachers/${event.teacherSlug}` : undefined,
-    organizerName: isCommunity ? event.organizerName : undefined,
-    organizerPath: isCommunity ? event.organizerUrl : undefined,
+    organizerName: runsItThemselves ? event.organizerName : undefined,
+    organizerPath: runsItThemselves ? event.organizerUrl : undefined,
     locationName: event.location.name,
     locationStreet: event.location.street,
     locationCity: event.location.city,
@@ -83,7 +88,7 @@ export default async function EventDetailPage({ params }: Props) {
     keywords: event.keywords,
   });
 
-  const otherEvents = upcomingEvents()
+  const otherEvents = (await upcomingEvents())
     .filter((e) => e.slug !== event.slug)
     .slice(0, 3);
 
@@ -153,9 +158,18 @@ export default async function EventDetailPage({ params }: Props) {
                 {formatEventDate(event.startDate)}
                 {event.endDate ? ` – ${formatEventDate(event.endDate)}` : ""}
               </p>
+              {event.recurrence && !isPast ? (
+                <p style={{ marginTop: 4, opacity: 0.85 }}>
+                  {event.recurrence}
+                  {event.occurrences && event.occurrences.length > 1
+                    ? `. Next dates: ${event.occurrences.slice(0, 6).map(formatEventDateShort).join(", ")}`
+                    : ""}
+                </p>
+              ) : null}
 
               <p style={{ marginTop: 4, opacity: 0.85 }}>
-                {event.location.isOnline ? "Online (Zoom link sent at RSVP)" : eventPlace(event)}
+                {event.location.isOnline ? "Online" : eventPlace(event)}
+                {event.location.street && !event.location.isOnline ? ` · ${event.location.street}` : ""}
               </p>
 
               <div style={{ marginTop: 24 }}>
@@ -168,8 +182,7 @@ export default async function EventDetailPage({ params }: Props) {
 
               <div className="credential-list" style={{ marginTop: 24 }}>
                 <span className="credential">
-                  {event.priceLabel ??
-                    (event.price === 0 ? "Free" : `$${event.price}`)}
+                  {priceText(event)}
                 </span>
                 {event.capacity ? (
                   <span className="credential">{event.capacity} spots</span>
@@ -198,7 +211,7 @@ export default async function EventDetailPage({ params }: Props) {
                           ? "_blank"
                           : undefined
                       }
-                      rel="noopener noreferrer"
+                      rel={hostType === "lbsoy" ? "noopener noreferrer" : "noopener noreferrer nofollow ugc"}
                     >
                       {event.externalUrl ? "Event details" : "RSVP / Register"}
                     </a>
