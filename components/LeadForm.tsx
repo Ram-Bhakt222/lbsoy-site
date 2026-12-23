@@ -22,10 +22,20 @@ export default function LeadForm({
   source = "contact",
   submitLabel = "Send Message",
   messageRequired = true,
+  showInterest = true,
+  messageLabel = "Your Message",
+  messagePlaceholder = "Tell us more about what brings you here...",
+  idPrefix = "lead",
 }: {
   source?: string;
   submitLabel?: string;
   messageRequired?: boolean;
+  /** Hide the subject menu when the form has one purpose (e.g. claiming a listing). */
+  showInterest?: boolean;
+  messageLabel?: string;
+  messagePlaceholder?: string;
+  /** Prefix for field ids, so two forms can share a page. */
+  idPrefix?: string;
 }) {
   const [form, setForm] = useState({
     name: "",
@@ -100,35 +110,37 @@ export default function LeadForm({
     <form className="form-section" onSubmit={onSubmit} noValidate>
       <div className="form-row">
         <div className="form-group">
-          <label className="form-label" htmlFor="lead-name">Full Name</label>
-          <input id="lead-name" className="form-input" type="text" autoComplete="name"
+          <label className="form-label" htmlFor={`${idPrefix}-name`}>Full Name</label>
+          <input id={`${idPrefix}-name`} className="form-input" type="text" autoComplete="name"
             placeholder="Your name" value={form.name} onChange={update("name")} required />
         </div>
         <div className="form-group">
-          <label className="form-label" htmlFor="lead-email">Email Address</label>
-          <input id="lead-email" className="form-input" type="email" autoComplete="email"
+          <label className="form-label" htmlFor={`${idPrefix}-email`}>Email Address</label>
+          <input id={`${idPrefix}-email`} className="form-input" type="email" autoComplete="email"
             placeholder="your@email.com" value={form.email} onChange={update("email")} required />
         </div>
       </div>
       <div className="form-row">
         <div className="form-group">
-          <label className="form-label" htmlFor="lead-phone">Phone Number</label>
-          <input id="lead-phone" className="form-input" type="tel" autoComplete="tel"
+          <label className="form-label" htmlFor={`${idPrefix}-phone`}>Phone Number</label>
+          <input id={`${idPrefix}-phone`} className="form-input" type="tel" autoComplete="tel"
             placeholder="(555) 000-0000" value={form.phone} onChange={update("phone")} />
         </div>
+        {showInterest ? (
         <div className="form-group">
-          <label className="form-label" htmlFor="lead-interest">What Is This About?</label>
-          <select id="lead-interest" className="form-select" value={form.interest} onChange={update("interest")}>
+          <label className="form-label" htmlFor={`${idPrefix}-interest`}>What Is This About?</label>
+          <select id={`${idPrefix}-interest`} className="form-select" value={form.interest} onChange={update("interest")}>
             {INTERESTS.map((o) => (
               <option key={o.value} value={o.value}>{o.label}</option>
             ))}
           </select>
         </div>
+        ) : null}
       </div>
       <div className="form-group">
-        <label className="form-label" htmlFor="lead-message">Your Message</label>
-        <textarea id="lead-message" className="form-textarea"
-          placeholder="Tell us more about what brings you here..." value={form.message}
+        <label className="form-label" htmlFor={`${idPrefix}-message`}>{messageLabel}</label>
+        <textarea id={`${idPrefix}-message`} className="form-textarea"
+          placeholder={messagePlaceholder} value={form.message}
           onChange={update("message")} required={messageRequired} />
       </div>
       <div className="ev-form-hp" aria-hidden="true">

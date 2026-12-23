@@ -33,6 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/blog`, lastModified: now, priority: 0.9, changeFrequency: "weekly" },
     { url: `${base}/teachers`, lastModified: now, priority: 0.9, changeFrequency: "weekly" },
     { url: `${base}/events`, lastModified: now, priority: 0.95, changeFrequency: "daily" },
+    { url: `${base}/long-beach`, lastModified: now, priority: 0.9, changeFrequency: "daily" },
     { url: `${base}/yoga-near-long-beach-convention-center`, lastModified: now, priority: 0.85, changeFrequency: "monthly" },
   ];
 

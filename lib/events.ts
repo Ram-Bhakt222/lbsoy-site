@@ -242,6 +242,61 @@ export const eventRegistry: Record<string, LbsoyEvent> = {
     },
     updatedAt: "2026-12-22",
   },
+  // Rancho Los Alamitos listings below were checked against the organizer's page on 2026-12-23.
+  "rancho-forest-bathing-2027-01-23": {
+    slug: "rancho-forest-bathing-2027-01-23",
+    title: "New Year's Forest Bathing at Rancho Los Alamitos",
+    summary:
+      "A two-hour guided forest bathing session in the gardens of Rancho Los Alamitos on Saturday morning, January 23. Tickets are $30, or $25 for members.",
+    description:
+      "Rancho Los Alamitos lists a New Year's forest bathing session in its public programs: a slow, guided time outdoors in the historic gardens. It isn't a yoga class.\n\nTickets are $30, or $25 for Rancho members, and are sold by the organizer. Check the organizer's page for what to bring and where to meet.",
+    startDate: "2027-01-23T09:00:00-08:00",
+    endDate: "2027-01-23T11:00:00-08:00",
+    category: "wellness-event",
+    hostType: "community",
+    organizerName: "Rancho Los Alamitos",
+    organizerUrl: "https://www.rancholosalamitos.org",
+    externalUrl: "https://www.rancholosalamitos.org/public-programs.html",
+    neighborhood: "East Long Beach",
+    location: {
+      name: "Rancho Los Alamitos",
+      street: "6400 E. Bixby Hill Rd.",
+      city: "Long Beach",
+      region: "CA",
+      postal: "90815",
+      country: "US",
+    },
+    price: 30,
+    priceLabel: "$30, members $25",
+    updatedAt: "2026-12-23",
+  },
+  "rancho-winter-sound-bath-2027-01-30": {
+    slug: "rancho-winter-sound-bath-2027-01-30",
+    title: "Winter Renewal Sound Bath at Rancho Los Alamitos",
+    summary:
+      "A 75-minute sound bath at Rancho Los Alamitos on Saturday morning, January 30. Tickets are $35, or $30 for members.",
+    description:
+      "Rancho Los Alamitos lists a Winter Renewal Sound Bath in its public programs. It's a sound bath, not a yoga class.\n\nTickets are $35, or $30 for Rancho members, and are sold by the organizer. Check the organizer's page to confirm the room and what to bring.",
+    startDate: "2027-01-30T10:30:00-08:00",
+    endDate: "2027-01-30T11:45:00-08:00",
+    category: "wellness-event",
+    hostType: "community",
+    organizerName: "Rancho Los Alamitos",
+    organizerUrl: "https://www.rancholosalamitos.org",
+    externalUrl: "https://www.rancholosalamitos.org/public-programs.html",
+    neighborhood: "East Long Beach",
+    location: {
+      name: "Rancho Los Alamitos",
+      street: "6400 E. Bixby Hill Rd.",
+      city: "Long Beach",
+      region: "CA",
+      postal: "90815",
+      country: "US",
+    },
+    price: 35,
+    priceLabel: "$35, members $30",
+    updatedAt: "2026-12-23",
+  },
 };
 
 /** Row returned by lbsoy_public_events(). Times are wall-clock Pacific time. */

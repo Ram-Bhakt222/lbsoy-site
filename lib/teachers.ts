@@ -48,6 +48,12 @@ export interface Teacher {
   image?: string;
   /** Whether this teacher is currently accepting new students */
   acceptingStudents: boolean;
+  /**
+   * Date (YYYY-MM-DD) the teacher approved their public listing. Only teachers
+   * with this set appear on /long-beach. Set it only after the teacher has seen
+   * exactly what will show and said yes.
+   */
+  confirmedOn?: string;
 }
 
 export const teacherRegistry: Record<string, Teacher> = {

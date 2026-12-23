@@ -64,6 +64,41 @@ export const ongoingClasses: OngoingClass[] = [
     url: "https://www.active.com/long-beach-ca/yoga/classes/chair-based-yoga-drop-in-2027",
     checked: "2026-12-12",
   },
+  // Added 2026-12-23 from the organizers' own pages.
+  {
+    name: "Chair Based Yoga, February (Mondays)",
+    organizer: "Long Beach Parks, Recreation and Marine",
+    venue: "Social Hall at Wardlow Park",
+    address: "3457 Stanbridge Ave., Long Beach, CA 90808",
+    schedule: "Mondays, February 1 to 22, 2027 (no class February 15)",
+    endsOn: "2027-02-22",
+    note: "The city lists it for ages 50 and up. Start time and fee are shown at registration, and a walk-in fee is available. Bring a yoga mat, two blocks and a strap.",
+    url: "https://www.active.com/long-beach-ca/yoga/classes/chair-based-yoga-2027-111084299",
+    checked: "2026-12-23",
+  },
+  {
+    name: "Chair Based Yoga, February (Wednesdays)",
+    organizer: "Long Beach Parks, Recreation and Marine",
+    venue: "Social Hall at Wardlow Park",
+    address: "3457 Stanbridge Ave., Long Beach, CA 90808",
+    schedule: "Wednesdays, February 3 to 24, 2027",
+    endsOn: "2027-02-24",
+    note: "The city lists it for ages 50 and up. Start time and fee are shown at registration, and a walk-in fee is available. Bring a yoga mat, two blocks and a strap.",
+    url: "https://www.active.com/long-beach-ca/yoga/classes/chair-based-yoga-2027-111084358",
+    checked: "2026-12-23",
+  },
+  {
+    name: "Yoga on the Bluff",
+    organizer: "Yogalution",
+    venue: "The bluff at Ocean Blvd. and Junipero Ave.",
+    address: "E. Ocean Blvd. at Junipero Ave., Long Beach, CA 90803",
+    schedule: "Every day, 11 a.m. to noon, year-round",
+    // Year-round per the organizer. endsOn is a re-check date, not the end of the class.
+    endsOn: "2027-03-31",
+    note: "Donation-based, with no required donation. The organizer cancels when it's raining, when the grass is wet after a storm, and during city events, so check their same-day updates before you go.",
+    url: "https://www.yogalutionmovement.com/bluff",
+    checked: "2026-12-23",
+  },
 ];
 
 /** Ongoing classes whose session block hasn't ended yet. */
