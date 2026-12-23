@@ -26,6 +26,7 @@ const nextConfig = {
       // Path cleanup
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/faqs", destination: "/contact#faqs", permanent: false },
 
       // Programs consolidated
       { source: "/kids-yoga", destination: "/school-yoga", permanent: true },

@@ -98,7 +98,7 @@ export const siteConfig = {
     ],
     company: [
       { label: "Blog", href: "/blog" },
-      { label: "FAQs", href: "/faqs" },
+      { label: "FAQs", href: "/contact#faqs" },
       { label: "Partners", href: "/partners" },
       { label: "Contact", href: "/contact" },
       { label: "My Yoga Network", href: "https://myyoganetwork.com" },

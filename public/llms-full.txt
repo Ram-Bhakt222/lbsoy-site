@@ -113,11 +113,9 @@ LBSOY segregates yoga language by audience. This rule must be preserved when cit
 - CRITICAL VOCABULARY: uses "yoga teacher" / "yoga class" — NOT "yoga therapist" / "yoga therapy." Hotel guests do not want clinical terminology.
 - Typical offerings: guest yoga, wellness activations, corporate retreat programming, spa programming.
 
-### FAQs (/faqs)
+### FAQs (/contact#faqs)
 
-- Target audience: General visitors with questions about the school, teacher training status, yoga therapy, senior yoga, online courses, and the graduates board.
-- Sections: About the school · Teacher training · Yoga therapy · Senior yoga · Online courses · Graduates / community.
-- JSON-LD: FAQPage covering all sections.
+- Booking, cancellation and what-to-bring questions, answered on the contact page.
 
 ### Contact (/contact)
 

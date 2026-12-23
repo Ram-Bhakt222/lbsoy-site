@@ -29,10 +29,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--charcoal); padding: 16px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; border: 1.5px solid rgba(0,0,0,0.15); transition: all 0.2s; }
     .btn-secondary:hover { border-color: var(--sage); color: var(--sage); }
     .hero-image-placeholder { width: 100%; aspect-ratio: 4/5; border-radius: 16px; background: linear-gradient(135deg, var(--warm-cream-dark) 0%, rgba(0,111,168,0.15) 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 24px; color: var(--sage); font-style: italic; text-align: center; padding: 40px; }
-    .hero-float-card { position: absolute; bottom: -20px; left: -30px; background: var(--white); border-radius: 12px; padding: 20px 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 16px; }
-    .hero-float-number { font-family: var(--font-heading); font-size: 42px; font-weight: 700; color: var(--sage); }
-    .hero-float-label { font-size: 13px; color: var(--text-secondary); }
-    .hero-float-label strong { display: block; color: var(--charcoal); font-size: 14px; }
 
     .section { padding: 100px 24px; }
     .section-alt { background: var(--warm-cream); }
@@ -69,10 +65,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     .how-card h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--charcoal); margin-bottom: 12px; }
     .how-card p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .stat-card { text-align: center; padding: 40px 24px; }
-    .stat-number { font-family: var(--font-heading); font-size: 52px; font-weight: 700; color: var(--sage); margin-bottom: 8px; }
-    .stat-label { font-size: 15px; color: var(--text-secondary); font-weight: 500; }
 
     .form-section { background: var(--warm-cream); border-radius: 16px; padding: 60px; max-width: 600px; margin: 0 auto; }
     .form-section h2 { font-family: var(--font-heading); font-size: 32px; font-weight: 600; color: var(--charcoal); margin-bottom: 24px; text-align: center; }
@@ -95,7 +87,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
       .hero h1 { font-size: 40px; }
       .problem-grid, .solution-grid, .how-it-works, .stats-grid { grid-template-columns: 1fr; }
       .benefits-two-col { grid-template-columns: 1fr; gap: 48px; }
-      .hero-float-card { position: static; margin-top: 24px; }
     }
     @media (min-width: 600px) and (max-width: 968px) {
       .problem-grid, .solution-grid, .how-it-works { grid-template-columns: repeat(2, 1fr); }
@@ -117,10 +108,6 @@ const PAGE_HTML = String.raw`<section class="hero">
       </div>
       <div>
         <div class="hero-image-placeholder has-photo"><img src="/images/senior-qigong-class.jpg" alt="Older adults practicing gentle qigong together with Ram Bhakt" width="960" height="1200" loading="eager" fetchpriority="high" decoding="async"></div>
-        <div class="hero-float-card">
-          <div class="hero-float-number">40%</div>
-          <div class="hero-float-label"><strong>Fall</strong>Reduction</div>
-        </div>
       </div>
     </div>
   </section>
@@ -154,7 +141,7 @@ const PAGE_HTML = String.raw`<section class="hero">
       <div class="section-header">
         <span class="section-label">Our Solution</span>
         <h2>Gentle Yoga & Wellness for Seniors</h2>
-        <p>Evidence-based programs designed for aging bodies and minds.</p>
+        <p>Programs designed for older adults.</p>
       </div>
       <div class="solution-grid">
         <div class="solution-card">
@@ -176,7 +163,7 @@ const PAGE_HTML = String.raw`<section class="hero">
             <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
           </div>
           <h3>Breathing & Mindfulness</h3>
-          <p>Gentle breathing practices and meditation for calm, focus, and pain management. Proven to reduce anxiety and improve sleep.</p>
+          <p>Gentle breathing practices and meditation for calm, focus, and pain management. A quiet way to end each class.</p>
         </div>
       </div>
     </div>
@@ -186,16 +173,14 @@ const PAGE_HTML = String.raw`<section class="hero">
     <div class="section-inner">
       <div class="benefits-two-col">
         <div id="benefits">
-          <h2 style="font-family: var(--font-heading); font-size: 40px; font-weight: 600; color: var(--charcoal); line-height: 1.15; margin-bottom: 40px;">Why Seniors Love Our Program</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 40px; font-weight: 600; color: var(--charcoal); line-height: 1.15; margin-bottom: 40px;">What Our Senior Classes Work On</h2>
           <ul class="benefits-list">
-            <li>40% reduction in falls and fall risk</li>
-            <li>Improved balance, flexibility, and strength</li>
-            <li>Natural pain management without medication</li>
-            <li>Better sleep quality and restfulness</li>
-            <li>Increased confidence and independence</li>
-            <li>Social connection and community building</li>
-            <li>Enhanced mental clarity and mood</li>
-            <li>Support for maintaining active lifestyle</li>
+            <li>Balance and steadiness</li>
+            <li>Flexibility and strength</li>
+            <li>Gentle movement for stiff joints</li>
+            <li>Breathing and relaxation</li>
+            <li>Confidence in everyday movement</li>
+            <li>Social connection</li>
           </ul>
         </div>
         <div class="benefits-image has-photo"><img src="/images/senior-yoga-class.jpg" alt="Older adults smiling on their mats during a gentle yoga class" width="540" height="540" loading="lazy" decoding="async"></div>
@@ -204,25 +189,6 @@ const PAGE_HTML = String.raw`<section class="hero">
   </section>
 
   <section class="section">
-    <div class="section-inner">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-number">40%</div>
-          <div class="stat-label">Fall Reduction</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">35%</div>
-          <div class="stat-label">Pain Reduction</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">92%</div>
-          <div class="stat-label">Satisfaction Rate</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
     <div class="section-inner">
       <div class="section-header">
         <span class="section-label">Getting Started</span>
@@ -248,7 +214,7 @@ const PAGE_HTML = String.raw`<section class="hero">
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-alt">
     <div class="section-inner">
       <div class="form-section" id="cta-form">
         <h2>Start a Senior Wellness Program</h2>

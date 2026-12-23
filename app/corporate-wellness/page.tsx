@@ -41,11 +41,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     .section-header h2 { font-family: var(--font-heading); font-size: 44px; font-weight: 600; color: var(--charcoal); line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 16px; }
     .section-header p { font-size: 17px; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
 
-    /* === STATS GRID === */
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
-    .stat-card { text-align: center; padding: 40px 24px; }
-    .stat-number { font-family: var(--font-heading); font-size: 52px; font-weight: 700; color: var(--sage); line-height: 1; margin-bottom: 8px; }
-    .stat-label { font-size: 15px; color: var(--text-secondary); font-weight: 500; }
 
     /* === PROGRAMS GRID === */
     .programs-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
@@ -73,15 +68,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     .timeline-step h3 { font-family: var(--font-heading); font-size: 18px; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
     .timeline-step p { font-size: 14px; color: var(--text-secondary); }
 
-    /* === TESTIMONIALS === */
-    .testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
-    .testimonial-card { background: var(--white); border-radius: 16px; padding: 36px; border: 1px solid rgba(0,0,0,0.06); }
-    .testimonial-stars { color: var(--gold); font-size: 18px; margin-bottom: 16px; letter-spacing: 2px; }
-    .testimonial-text { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
-    .testimonial-author { display: flex; align-items: center; gap: 12px; }
-    .testimonial-avatar { width: 44px; height: 44px; border-radius: 50%; background: rgba(0,111,168,0.12); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 18px; color: var(--sage); font-weight: 600; }
-    .testimonial-name { font-size: 14px; font-weight: 600; color: var(--charcoal); }
-    .testimonial-role { font-size: 13px; color: var(--text-light); }
 
     /* === FORM STYLES === */
     .form-section { background: var(--white); border-radius: 16px; padding: 48px 40px; border: 1px solid rgba(0,0,0,0.06); max-width: 700px; margin: 0 auto; }
@@ -111,8 +97,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
       .hero h1 { font-size: 40px; }
       .programs-grid { grid-template-columns: repeat(2, 1fr); }
       .industries-grid { grid-template-columns: 1fr; }
-      .testimonials-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .timeline { grid-template-columns: repeat(2, 1fr); }
       .timeline::before { display: none; }
       .form-row { grid-template-columns: 1fr; }
@@ -135,40 +119,12 @@ const PAGE_HTML = String.raw`<section class="hero">
     </div>
   </section>
 
-  <section class="section section-alt">
-    <div class="section-inner">
-      <div class="section-header">
-        <span class="section-label">The Business Case</span>
-        <h2>Why Invest in Corporate Wellness</h2>
-        <p>The evidence is clear: workplace wellness programs deliver measurable ROI through reduced absenteeism, improved productivity, and higher employee satisfaction.</p>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-number">28%</div>
-          <div class="stat-label">Reduction in Absenteeism</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">$125-190B</div>
-          <div class="stat-label">Annual Cost of Burnout</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">20%</div>
-          <div class="stat-label">Productivity Increase</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">67%</div>
-          <div class="stat-label">Employees Want Wellness Benefits</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="programs">
     <div class="section-inner">
       <div class="section-header">
         <span class="section-label">Program Options</span>
         <h2>Flexible Wellness Solutions</h2>
-        <p>Choose from our proven programs or let us design a custom solution that fits your team's unique needs and culture.</p>
+        <p>Choose one of these formats or let us design a custom solution that fits your team's unique needs and culture.</p>
       </div>
       <div class="programs-grid">
         <div class="program-card">
@@ -251,33 +207,6 @@ const PAGE_HTML = String.raw`<section class="hero">
   </section>
 
   <section class="section section-alt">
-    <div class="section-inner">
-      <div class="section-header">
-        <span class="section-label">Client Stories</span>
-        <h2>What Businesses Are Saying</h2>
-      </div>
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="testimonial-stars">&starf;&starf;&starf;&starf;&starf;</div>
-          <p class="testimonial-text">"We brought LBSOY in for weekly office yoga sessions and the impact on our team's energy and morale was immediate. Stress levels dropped, people started taking real breaks, and our retention improved noticeably. Best wellness investment we've made."</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">M</div>
-            <div><div class="testimonial-name">Marcus Thompson</div><div class="testimonial-role">HR Director, Long Beach Tech Co.</div></div>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-stars">&starf;&starf;&starf;&starf;&starf;</div>
-          <p class="testimonial-text">"As a growing healthcare organization, our team faced serious burnout. The custom stress management workshops and weekly virtual sessions gave our staff the tools they needed to manage pressure. Absenteeism dropped by 35% in the first quarter alone."</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">A</div>
-            <div><div class="testimonial-name">Angela Rodriguez</div><div class="testimonial-role">Operations Manager, Regional Health Network</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
     <div class="section-inner">
       <div class="form-section" id="proposal-form">
         <h2>Request Your Custom Proposal</h2>

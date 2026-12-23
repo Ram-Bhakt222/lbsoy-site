@@ -124,7 +124,7 @@ const PAGE_HTML_TOP = String.raw`<!-- Navigation -->
 `;
 
 const PAGE_HTML_BOTTOM = String.raw`  <!-- FAQ -->
-  <section class="section section-alt">
+  <section id="faqs" class="section section-alt">
     <div class="section-inner">
       <div class="section-header">
         <span class="section-label">Questions?</span>

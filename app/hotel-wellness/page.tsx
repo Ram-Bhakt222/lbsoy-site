@@ -29,10 +29,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--charcoal); padding: 16px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; border: 1.5px solid rgba(0,0,0,0.15); transition: all 0.2s; }
     .btn-secondary:hover { border-color: var(--sage); color: var(--sage); }
     .hero-image-placeholder { width: 100%; aspect-ratio: 4/5; border-radius: 16px; background: linear-gradient(135deg, var(--warm-cream-dark) 0%, rgba(0,111,168,0.15) 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 24px; color: var(--sage); font-style: italic; text-align: center; padding: 40px; }
-    .hero-float-card { position: absolute; bottom: -20px; left: -30px; background: var(--white); border-radius: 12px; padding: 20px 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 16px; }
-    .hero-float-number { font-family: var(--font-heading); font-size: 42px; font-weight: 700; color: var(--sage); }
-    .hero-float-label { font-size: 13px; color: var(--text-secondary); }
-    .hero-float-label strong { display: block; color: var(--charcoal); font-size: 14px; }
 
     .section { padding: 100px 24px; }
     .section-alt { background: var(--warm-cream); }
@@ -69,10 +65,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     .how-card h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--charcoal); margin-bottom: 12px; }
     .how-card p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .stat-card { text-align: center; padding: 40px 24px; }
-    .stat-number { font-family: var(--font-heading); font-size: 52px; font-weight: 700; color: var(--sage); margin-bottom: 8px; }
-    .stat-label { font-size: 15px; color: var(--text-secondary); font-weight: 500; }
 
     .form-section { background: var(--warm-cream); border-radius: 16px; padding: 60px; max-width: 600px; margin: 0 auto; }
     .form-section h2 { font-family: var(--font-heading); font-size: 32px; font-weight: 600; color: var(--charcoal); margin-bottom: 24px; text-align: center; }
@@ -95,7 +87,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
       .hero h1 { font-size: 40px; }
       .problem-grid, .solution-grid, .how-it-works, .stats-grid { grid-template-columns: 1fr; }
       .benefits-two-col { grid-template-columns: 1fr; gap: 48px; }
-      .hero-float-card { position: static; margin-top: 24px; }
     }
     @media (min-width: 600px) and (max-width: 968px) {
       .problem-grid, .solution-grid, .how-it-works { grid-template-columns: repeat(2, 1fr); }
@@ -117,10 +108,6 @@ const PAGE_HTML = String.raw`<section class="hero">
       </div>
       <div>
         <div class="hero-image-placeholder has-photo"><img src="/images/sunrise-beach-meditation.jpg" alt="Sunrise meditation on the beach" width="960" height="1200" loading="eager" fetchpriority="high" decoding="async"></div>
-        <div class="hero-float-card">
-          <div class="hero-float-number">4.8</div>
-          <div class="hero-float-label"><strong>Star</strong>Guest Ratings</div>
-        </div>
       </div>
     </div>
   </section>
@@ -135,11 +122,11 @@ const PAGE_HTML = String.raw`<section class="hero">
       <div class="problem-grid">
         <div class="problem-card">
           <h3>Wellness Demand</h3>
-          <p>76% of travelers seek wellness experiences when choosing hotels. Without yoga and wellness offerings, you're losing competitive advantage.</p>
+          <p>Many travelers look for ways to move, stretch and rest while they are away. A yoga class gives them an easy way to do it without leaving the property.</p>
         </div>
         <div class="problem-card">
-          <h3>Premium Pricing</h3>
-          <p>Hotels offering wellness amenities command 15-25% higher room rates and attract affluent, loyal guests seeking holistic experiences.</p>
+          <h3>Guest Experience</h3>
+          <p>A sunrise class or an in-room session gives guests something to remember about their stay and gives your team an amenity to talk about.</p>
         </div>
         <div class="problem-card">
           <h3>Staffing Challenges</h3>
@@ -176,7 +163,7 @@ const PAGE_HTML = String.raw`<section class="hero">
             <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><circle cx="17" cy="9" r="4"/></svg>
           </div>
           <h3>Spa Integration & Packages</h3>
-          <p>Yoga-spa wellness packages bundled with massage and beauty services. Premium add-ons that increase room revenue significantly.</p>
+          <p>Yoga-spa wellness packages bundled with massage and beauty services. Offer them as add-ons to a stay.</p>
         </div>
       </div>
     </div>
@@ -186,16 +173,14 @@ const PAGE_HTML = String.raw`<section class="hero">
     <div class="section-inner">
       <div class="benefits-two-col">
         <div id="benefits">
-          <h2 style="font-family: var(--font-heading); font-size: 40px; font-weight: 600; color: var(--charcoal); line-height: 1.15; margin-bottom: 40px;">Why Hotels Choose LBSOY</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 40px; font-weight: 600; color: var(--charcoal); line-height: 1.15; margin-bottom: 40px;">What Your Hotel Can Offer Guests</h2>
           <ul class="benefits-list">
-            <li>Differentiate from competitors with premium wellness</li>
-            <li>Higher guest satisfaction scores and ratings</li>
-            <li>15-25% premium pricing for rooms with wellness</li>
-            <li>Increased ancillary revenue from add-on services</li>
-            <li>Positive online reviews and word-of-mouth</li>
-            <li>Attract affluent, high-value guests seeking wellness</li>
-            <li>Professional staffing through My Yoga Network</li>
-            <li>Repeat bookings and enhanced guest loyalty</li>
+            <li>Group classes outdoors or in a meeting room</li>
+            <li>Private in-room sessions</li>
+            <li>Wellness packages with your spa</li>
+            <li>Sessions for conferences and events</li>
+            <li>Gentle options for guests new to yoga</li>
+            <li>Staffing through My Yoga Network</li>
           </ul>
         </div>
         <div class="benefits-image has-photo"><img src="/images/beach-yoga-warrior-pose.jpg" alt="Warrior III balance pose on the beach at sunset" width="1000" height="1000" loading="lazy" decoding="async"></div>
@@ -204,25 +189,6 @@ const PAGE_HTML = String.raw`<section class="hero">
   </section>
 
   <section class="section">
-    <div class="section-inner">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-number">76%</div>
-          <div class="stat-label">Guests Want Wellness</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">20%</div>
-          <div class="stat-label">More Likely Return</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">25%</div>
-          <div class="stat-label">Higher Rates</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
     <div class="section-inner">
       <div class="section-header">
         <span class="section-label">Getting Started</span>
@@ -248,7 +214,7 @@ const PAGE_HTML = String.raw`<section class="hero">
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-alt">
     <div class="section-inner">
       <div class="form-section" id="cta-form">
         <h2>Explore Hotel Wellness Packages</h2>

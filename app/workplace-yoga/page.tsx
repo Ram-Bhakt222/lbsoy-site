@@ -32,10 +32,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     .btn-secondary:hover { border-color: var(--sage); color: var(--sage); }
     .hero-image { position: relative; }
     .hero-image-placeholder { width: 100%; aspect-ratio: 4/5; border-radius: 16px; background: linear-gradient(135deg, var(--warm-cream-dark) 0%, rgba(0,111,168,0.15) 100%); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 24px; color: var(--sage); font-style: italic; text-align: center; padding: 40px; }
-    .hero-float-card { position: absolute; bottom: -20px; left: -30px; background: var(--white); border-radius: 12px; padding: 20px 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 16px; }
-    .hero-float-number { font-family: var(--font-heading); font-size: 42px; font-weight: 700; color: var(--sage); line-height: 1; }
-    .hero-float-label { font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
-    .hero-float-label strong { display: block; color: var(--charcoal); font-size: 14px; }
 
     /* === SECTIONS === */
     .section { padding: 100px 24px; }
@@ -89,10 +85,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
     .form-submit:hover { background: var(--sage-dark); }
 
     /* === STATS === */
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .stat-card { text-align: center; padding: 40px 24px; }
-    .stat-number { font-family: var(--font-heading); font-size: 52px; font-weight: 700; color: var(--sage); line-height: 1; margin-bottom: 8px; }
-    .stat-label { font-size: 15px; color: var(--text-secondary); font-weight: 500; }
 
     /* === CTA BANNER === */
     .cta-banner { background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%); padding: 80px 24px; text-align: center; }
@@ -110,7 +102,6 @@ const PAGE_CSS = String.raw`* { margin: 0; padding: 0; box-sizing: border-box; }
       .hero-image { max-width: 400px; }
       .problem-grid, .solution-grid, .how-it-works, .stats-grid { grid-template-columns: 1fr; }
       .benefits-two-col { grid-template-columns: 1fr; gap: 48px; }
-      .hero-float-card { position: static; margin-top: 24px; }
     }
     @media (min-width: 600px) and (max-width: 968px) {
       .problem-grid, .solution-grid, .how-it-works { grid-template-columns: repeat(2, 1fr); }
@@ -123,7 +114,7 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
       <div class="hero-content">
         <div class="hero-badge">For HR Directors & Managers</div>
         <h1>Workplace Yoga That <em>Actually Works</em></h1>
-        <p class="hero-sub">Reduce employee burnout, lower healthcare costs, and boost productivity with tailored yoga programs. Weekly on-site and virtual classes designed for busy teams.</p>
+        <p class="hero-sub">Give your team a regular chance to move, breathe and reset with tailored yoga programs. Weekly on-site and virtual classes designed for busy teams.</p>
         <div class="hero-actions">
           <a href="#cta-form" class="btn-primary">
             Schedule a Free Demo Class
@@ -134,10 +125,6 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
       </div>
       <div class="hero-image">
         <div class="hero-image-placeholder has-photo"><img src="/images/ram-bhakt-teaching-pranayama.jpg" alt="Ram Bhakt teaching breathing techniques (pranayama) at a workshop" width="960" height="1200" loading="eager" fetchpriority="high" decoding="async"></div>
-        <div class="hero-float-card">
-          <div class="hero-float-number">28%</div>
-          <div class="hero-float-label"><strong>Less</strong>Absenteeism</div>
-        </div>
       </div>
     </div>
   </section>
@@ -147,21 +134,21 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
     <div class="section-inner">
       <div class="section-header">
         <span class="section-label">The Challenge</span>
-        <h2>Employee Burnout Costs Your Bottom Line</h2>
+        <h2>Work Stress Affects the Whole Team</h2>
         <p>Modern workplaces face unprecedented stress and retention challenges.</p>
       </div>
       <div class="problem-grid">
         <div class="problem-card">
           <h3>Rising Burnout</h3>
-          <p>67% of employees experience burnout, leading to higher turnover and recruitment costs that drain your budget.</p>
+          <p>Long hours and constant demands leave many people tired and short on focus.</p>
         </div>
         <div class="problem-card">
-          <h3>Healthcare Costs</h3>
-          <p>Stress-related conditions cost U.S. businesses $190B annually in healthcare. Your company is likely paying more than necessary.</p>
+          <h3>Too Much Sitting</h3>
+          <p>Hours at a desk can leave necks, shoulders and backs stiff. Short, regular movement breaks help people feel better during the day.</p>
         </div>
         <div class="problem-card">
-          <h3>Retention Crisis</h3>
-          <p>Employees leave jobs due to stress and lack of wellness support. Turnover costs 50-200% of an employee's annual salary.</p>
+          <h3>Little Time to Recharge</h3>
+          <p>Busy teams rarely stop to reset. A class at work makes it easier to take that time together.</p>
         </div>
       </div>
     </div>
@@ -206,16 +193,14 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
     <div class="section-inner">
       <div class="benefits-two-col">
         <div id="benefits">
-          <h2 style="font-family: var(--font-heading); font-size: 40px; font-weight: 600; color: var(--charcoal); line-height: 1.15; margin-bottom: 40px;">Why Companies Choose LBSOY</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 40px; font-weight: 600; color: var(--charcoal); line-height: 1.15; margin-bottom: 40px;">What Our Workplace Programs Work On</h2>
           <ul class="benefits-list">
-            <li>28% reduction in absenteeism</li>
-            <li>20% boost in employee productivity</li>
-            <li>3:1 return on investment</li>
-            <li>Improved team morale and cohesion</li>
-            <li>Better focus and mental clarity</li>
-            <li>Stress management and burnout prevention</li>
-            <li>Lower healthcare claims</li>
-            <li>Enhanced company culture and retention</li>
+            <li>Easing neck, shoulder and back tension</li>
+            <li>Breathing techniques for stressful moments</li>
+            <li>Focus and mental clarity</li>
+            <li>Time to connect as a team</li>
+            <li>Options for every level, including chair yoga</li>
+            <li>On-site and virtual formats</li>
           </ul>
         </div>
         <div class="benefits-image has-photo"><img src="/images/yoga-workshop-group.jpg" alt="Workshop participants with instructor Ram Bhakt" width="473" height="473" loading="lazy" decoding="async"></div>
@@ -223,28 +208,8 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
     </div>
   </section>
 
-  <!-- Stats -->
-  <section class="section">
-    <div class="section-inner">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-number">28%</div>
-          <div class="stat-label">Less Absenteeism</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">20%</div>
-          <div class="stat-label">Productivity Boost</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">3:1</div>
-          <div class="stat-label">Average ROI</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- How It Works -->
-  <section class="section section-alt">
+  <section class="section">
     <div class="section-inner">
       <div class="section-header">
         <span class="section-label">Getting Started</span>
@@ -271,7 +236,7 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
   </section>
 
   <!-- CTA Form -->
-  <section class="section">
+  <section class="section section-alt">
     <div class="section-inner">
       <div class="form-section" id="cta-form">
         <h2>Schedule Your Free Demo Class</h2>
@@ -326,7 +291,7 @@ const PAGE_SCHEMA = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Long Beach School of Yoga - Workplace Yoga Programs",
-    "description": "Corporate yoga programs for Long Beach businesses. Reduce employee stress and boost productivity.",
+    "description": "Corporate yoga programs for Long Beach businesses. On-site, virtual and chair yoga classes.",
     "url": "https://longbeachschoolofyoga.com/workplace-yoga",
     "address": {
       "@type": "PostalAddress",
@@ -337,8 +302,8 @@ const PAGE_SCHEMA = {
   };
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Workplace Yoga Programs Long Beach | Reduce Stress, Boost Productivity',
-  description: 'Workplace yoga programs for Long Beach offices. Reduce employee stress, boost productivity, and lower healthcare costs with on-site and virtual yoga classes.',
+  title: 'Workplace Yoga Programs in Long Beach',
+  description: 'Workplace yoga programs for Long Beach offices. On-site, virtual and chair yoga classes that help teams move, breathe and manage stress.',
   path: "/workplace-yoga",
   keywords: ["workplace yoga long beach", "corporate yoga", "office yoga", "employee wellness", "stress management", "workplace wellness programs"],
 });
