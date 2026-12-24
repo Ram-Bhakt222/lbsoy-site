@@ -17,6 +17,7 @@ const nextConfig = {
       { source: "/ytt", destination: "/about", permanent: true },
       // Old-site URL still linked from the YouTube channel description.
       { source: "/teacher-training", destination: "/about", permanent: true },
+      { source: "/training", destination: "/about", permanent: true },
       { source: "/200-hour-yoga-teacher-training", destination: "/about", permanent: true },
 
       // Plural/singular normalization
