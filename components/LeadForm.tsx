@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/track";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -77,6 +78,7 @@ export default function LeadForm({
       const data = await res.json().catch(() => ({}));
       if (res.ok && data?.ok) {
         setStatus("success");
+        track("generate_lead", source);
       } else {
         setStatus("error");
         setError(data?.message || "Something went wrong. Please email us directly.");

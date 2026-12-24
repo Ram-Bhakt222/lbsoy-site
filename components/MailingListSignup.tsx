@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/track";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -56,6 +57,7 @@ export default function MailingListSignup({
 
       if (res.ok && data?.ok) {
         setStatus("success");
+        track("newsletter_signup", source ?? "mailing-list");
         setMessage(data.message || "You're on the list. Welcome!");
         setEmail("");
       } else {

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CATEGORY_LABELS, EVENT_AREAS } from "@/lib/events";
 import { siteConfig } from "@/lib/site";
+import { track } from "@/lib/track";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -81,6 +82,7 @@ export default function EventSubmitForm() {
       const reply = await res.json().catch(() => ({}));
       if (res.ok && reply.ok) {
         setStatus("success");
+        track("event_listing_submit", "events");
         return;
       }
       message = reply.message || SEND_ERROR;
