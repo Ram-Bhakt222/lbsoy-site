@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { siteConfig } from "@/lib/site";
+import { track } from "@/lib/track";
 
 /**
  * Makes the forms inside the ported HTML pages send. Any <form data-lead="...">
@@ -55,6 +56,7 @@ export default function PageLeadForms() {
         });
         const reply = await res.json().catch(() => ({}));
         if (res.ok && reply.ok) {
+          track("generate_lead", "PageLeadForms", source);
           form.reset();
           status.textContent = "Thank you, we've got it. We'll reply by email.";
           return;

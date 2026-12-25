@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/track";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -76,6 +77,8 @@ export default function LeadForm({
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data?.ok) {
+        // The API also answers ok to bots that fill the hidden field.
+        if (!form.hp) track("generate_lead", "LeadForm", source);
         setStatus("success");
       } else {
         setStatus("error");
