@@ -7,7 +7,7 @@ import {
   serviceSchema,
   faqPageSchema,
 } from "@/lib/seo";
-import { upcomingEvents } from "@/lib/events";
+import { priceText, upcomingEvents } from "@/lib/events";
 import { teacherList } from "@/lib/teachers";
 
 export const metadata: Metadata = buildMetadata({
@@ -296,7 +296,7 @@ export default async function ConventionCenterPage() {
                   <h3>{e.title}</h3>
                   <p style={{ fontSize: "0.95rem" }}>{e.summary}</p>
                   <p style={{ fontSize: "0.85rem", marginTop: 12 }}>
-                    <strong>{e.priceLabel ?? `$${e.price}`}</strong>
+                    <strong>{priceText(e)}</strong>
                   </p>
                 </Link>
               ))}
