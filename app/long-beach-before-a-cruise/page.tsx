@@ -17,7 +17,6 @@ const CHECKED = "December 26, 2026";
 
 const TERMINAL = "https://www.visitlongbeach.com/plan-your-trip/cruise-terminal-information/";
 const CRUISE_GUIDE = "https://www.visitlongbeach.com/blog/going-on-a-cruise-out-of-long-beach/";
-const HOTEL_WELLNESS = "https://www.visitlongbeach.com/blog/wellness-programs-at-long-beach-hotels/";
 const BLUFF = "https://www.yogalutionmovement.com/bluff";
 
 // The Sunday class drops off by itself when its listing ends (lib/event-guide.ts).
@@ -38,13 +37,7 @@ const distances = [
   { place: "Hotels in the downtown center", walk: "Across the water, so plan on a short ride" },
 ];
 
-const classes = [
-  {
-    name: "At your hotel, if it runs one",
-    text: "Visit Long Beach lists a daily 30-minute yoga class at 7:30 a.m. at The Westin Long Beach and a daily 45-minute yoga and stretch class at the Marriott downtown. Ask the front desk when you check in whether it is on tomorrow and open to you.",
-    source: "Visit Long Beach",
-    url: HOTEL_WELLNESS,
-  },
+const classes: { name: string; text: string; source?: string; url?: string }[] = [
   {
     name: "Yoga in the Park, Sundays",
     text: "Free, 10 to 11 a.m. at Promenade Square Park downtown, for all levels. Bring a mat.",
@@ -56,6 +49,10 @@ const classes = [
     text: "By donation, 11 a.m. to noon at East Ocean Boulevard and Junipero Avenue, looking over the ocean. A towel is fine if your mat is at home. It stops for rain. This one suits the day before you sail better than the morning you sail.",
     source: "Yogalution Movement",
     url: BLUFF,
+  },
+  {
+    name: "At your hotel, if it runs one",
+    text: "Some hotels put on a morning class or have a space to stretch, and schedules change often. Ask the front desk when you check in whether anything is on tomorrow and open to you.",
   },
 ];
 
@@ -98,7 +95,7 @@ const faqs = [
 
 export default function BeforeACruisePage() {
   const listed = new Set(activeOngoingClasses().map((c) => c.url));
-  const current = classes.filter((c) => c.url === BLUFF || c.url === HOTEL_WELLNESS || listed.has(c.url));
+  const current = classes.filter((c) => !c.url || c.url === BLUFF || listed.has(c.url));
 
   return (
     <>
@@ -181,8 +178,13 @@ export default function BeforeACruisePage() {
             <article key={c.name}>
               <h3>{c.name}</h3>
               <p>
-                {c.text}{" "}
-                <a href={c.url} target="_blank" rel="noopener noreferrer">{c.source}</a>
+                {c.text}
+                {c.url && (
+                  <>
+                    {" "}
+                    <a href={c.url} target="_blank" rel="noopener noreferrer">{c.source}</a>
+                  </>
+                )}
               </p>
             </article>
           ))}
