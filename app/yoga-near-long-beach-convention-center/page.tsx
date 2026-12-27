@@ -176,6 +176,10 @@ export default async function ConventionCenterPage() {
               themselves, our visitor sessions are built around tight schedules
               and travel-tired bodies.
             </p>
+            <p>
+              Sailing the next day? See{" "}
+              <Link href="/long-beach-before-a-cruise">what to do in Long Beach before a cruise</Link>.
+            </p>
           </div>
           <div className="services-grid">
             <div className="service-card">
