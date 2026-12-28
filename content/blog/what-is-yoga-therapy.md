@@ -1,6 +1,6 @@
 ---
 title: 'What Is Yoga Therapy?'
-description: "Yoga therapy is a clinical, personalized approach to healing — not just another yoga class. Learn what makes it different and who it can help, from Long Beach's leading yoga therapists."
+description: "What yoga therapy is, how it differs from a yoga class, and who it can help. A plain guide from the Long Beach School of Yoga, with how to book a session."
 date: "2026-02-14"
 tag: 'Education'
 author: "Long Beach School of Yoga"

@@ -8,7 +8,7 @@ import {
   getTeacherSlugs,
   teacherList,
 } from "@/lib/teachers";
-import { upcomingEvents } from "@/lib/events";
+import { priceText, upcomingEvents } from "@/lib/events";
 import { siteConfig } from "@/lib/site";
 
 interface Props {
@@ -213,7 +213,7 @@ export default async function TeacherProfilePage({ params }: Props) {
                   <h3>{e.title}</h3>
                   <p style={{ fontSize: "0.95rem" }}>{e.summary}</p>
                   <p style={{ fontSize: "0.85rem", marginTop: 12 }}>
-                    <strong>{e.priceLabel ?? `$${e.price}`}</strong>
+                    <strong>{priceText(e)}</strong>
                   </p>
                 </Link>
               ))}

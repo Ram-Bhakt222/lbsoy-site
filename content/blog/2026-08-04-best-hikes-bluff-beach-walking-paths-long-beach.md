@@ -42,7 +42,7 @@ The **Bluff Park** loop is Long Beach's default evening walk: a little over a mi
 
 ## The Long Flat One: Shoreline Pedestrian Bikepath, Downtown to Belmont Shore
 
-The **Shoreline Pedestrian Bikepath** is the backbone of active Long Beach — roughly 4.3 to 4.5 paved, flat, car-free miles running from the Shoreline Marina and Shoreline Village in Downtown all the way to Belmont Shore. There's no traffic to negotiate and no elevation to manage, which makes it the right pick for anyone rebuilding capacity after an injury, walking with kids, or just wanting to zone out for an hour. Out-and-back from Shoreline Village to Belmont Shore is a solid 9-mile day.
+The **Shoreline Pedestrian Bikepath** is the backbone of active Long Beach — roughly 4.3 to 4.5 paved, flat, car-free miles running from the Shoreline Marina and Shoreline Village in Downtown all the way to Belmont Shore. There's no traffic to negotiate and no elevation to manage, which makes it the right pick for anyone rebuilding capacity after an injury, walking with kids, or just wanting to zone out for an hour. Out-and-back from Shoreline Village to Belmont Shore is a solid 9-mile day. If you are only here for a night, our guide to [Long Beach before a cruise](/long-beach-before-a-cruise) has shorter options.
 
 ## The Prettiest Loop: Naples Canals, Naples Island
 

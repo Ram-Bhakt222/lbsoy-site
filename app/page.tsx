@@ -8,7 +8,7 @@ import { upcomingEvents, formatEventDate } from "@/lib/events";
 
 export const revalidate = 300;
 export const metadata = buildMetadata({
-  title: "Yoga Classes, Teachers & Events",
+  title: "Long Beach Yoga Classes, Teachers & Events",
   description: "Find yoga classes, senior yoga and workshops in Long Beach, California. Meet local teachers, check event details or ask about a beginner class.",
   path: "/",
 });

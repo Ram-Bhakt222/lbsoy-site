@@ -214,6 +214,7 @@ const PAGE_HTML = String.raw`<!-- Navigation -->
       <div class="section-header">
         <span class="section-label">Getting Started</span>
         <h2>How Our Programs Work</h2>
+        <p>Crew on the docks, in a warehouse or on the road? See <a href="/yoga-for-dockworkers">yoga for dockworkers and physical jobs</a>.</p>
       </div>
       <div class="how-it-works">
         <div class="how-card">

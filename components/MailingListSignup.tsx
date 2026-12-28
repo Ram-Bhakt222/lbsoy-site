@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/track";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -55,6 +56,7 @@ export default function MailingListSignup({
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data?.ok) {
+        track("newsletter_signup", "MailingListSignup", source);
         setStatus("success");
         setMessage(data.message || "You're on the list. Welcome!");
         setEmail("");

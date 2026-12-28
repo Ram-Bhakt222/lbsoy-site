@@ -537,3 +537,24 @@ img { max-width: 100%; height: auto; display: block; }
   .local-guide--wide { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .local-guide--wide .local-guide-links a:first-child { border-top: 1px solid #ffffff40; padding-top: 14px; }
 }
+
+/* Plain reference table, numbered steps and small source notes inside .local-answers. */
+.plain-table { width: 100%; border-collapse: collapse; line-height: 1.6; }
+.plain-table th, .plain-table td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-top: 1px solid #cfe2ec; }
+.plain-table thead th { border-top: 0; font-size: 14px; color: #37556b; }
+.plain-table td:first-child { width: 55%; font-weight: 600; }
+.plain-note { margin-top: 20px; font-size: 15px; line-height: 1.7; color: #37556b; }
+.step-list { list-style: none; counter-reset: step; padding: 0; }
+.step-list li { counter-increment: step; position: relative; padding: 20px 0 20px 52px; border-top: 1px solid #cfe2ec; line-height: 1.75; }
+.step-list li::before { content: counter(step); position: absolute; left: 0; top: 20px; width: 32px; height: 32px; border-radius: 50%; background: #0B4F78; color: #fff; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+
+/* LeadForm on pages that don't bring their own form styles. */
+.lead-panel { max-width: 720px; margin: 0 auto; }
+.lead-panel .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.lead-panel .form-row > :only-child { grid-column: 1 / -1; }
+.lead-panel .form-group { margin-bottom: 20px; }
+.lead-panel .form-label { display: block; font-size: 15px; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
+.lead-panel .form-input, .lead-panel .form-textarea { width: 100%; padding: 12px 16px; border: 1px solid #7d93a1; border-radius: 8px; background: var(--white); font: inherit; color: var(--charcoal); }
+.lead-panel .form-textarea { min-height: 130px; resize: vertical; }
+.lead-panel .form-input:focus, .lead-panel .form-textarea:focus { outline: 3px solid rgba(0,111,168,0.35); border-color: var(--sage); }
+@media (max-width: 700px) { .lead-panel .form-row { grid-template-columns: minmax(0, 1fr); } }

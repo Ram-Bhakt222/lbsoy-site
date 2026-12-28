@@ -23,6 +23,8 @@ Long Beach is a working city. The Port of Long Beach alone supports more than 50
 
 All of those bodies share one quiet problem: low back pain. It is the single most common cause of disability worldwide, and in a port-and-logistics economy like Long Beach's, it shows up early and stays late. This post is about a treatment that most people here have never been formally offered for it — yoga therapy — and why it fits this city's workforce so well.
 
+If your job is the physical kind, we are also asking who would want a [stretching class for dockworkers and physical trades](/yoga-for-dockworkers).
+
 ## What Makes Yoga Therapy Different From a Yoga Class
 
 It is worth being precise, because the words get blurred. A yoga class is a group fitness experience — you follow along, you sweat, you leave. Yoga therapy is something else. A yoga therapist is a clinically trained practitioner who assesses your specific condition, your history, and your movement limits, then builds an individualized plan to address them. The goal is not a workout. The goal is to change how a particular body moves, breathes, and recovers.

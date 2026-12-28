@@ -192,7 +192,8 @@ export const eventRegistry: Record<string, LbsoyEvent> = {
       postal: "90802",
       country: "US",
     },
-    updatedAt: "2026-12-22",
+    priceLabel: "From $23.07 online, as of Dec 27",
+    updatedAt: "2026-12-27",
   },
   "happy-new-year-run-2027": {
     slug: "happy-new-year-run-2027",
@@ -216,7 +217,8 @@ export const eventRegistry: Record<string, LbsoyEvent> = {
       postal: "90803",
       country: "US",
     },
-    updatedAt: "2026-12-22",
+    priceLabel: "$35 to $50 on race day",
+    updatedAt: "2026-12-27",
   },
   "run-in-the-new-year-2027": {
     slug: "run-in-the-new-year-2027",
@@ -240,7 +242,8 @@ export const eventRegistry: Record<string, LbsoyEvent> = {
       postal: "90803",
       country: "US",
     },
-    updatedAt: "2026-12-22",
+    priceLabel: "$35 to $50 on race day",
+    updatedAt: "2026-12-27",
   },
   // Rancho Los Alamitos listings below were checked against the organizer's page on 2026-12-23.
   "rancho-forest-bathing-2027-01-23": {

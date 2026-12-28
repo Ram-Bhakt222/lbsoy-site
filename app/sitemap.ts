@@ -22,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/workplace-yoga`, lastModified: now, priority: 0.8, changeFrequency: "monthly" },
     { url: `${base}/school-yoga`, lastModified: now, priority: 0.8, changeFrequency: "monthly" },
     { url: `${base}/senior-wellness`, lastModified: now, priority: 0.8, changeFrequency: "monthly" },
+    { url: `${base}/long-beach-before-a-cruise`, lastModified: new Date("2026-12-26"), priority: 0.7, changeFrequency: "monthly" },
+    { url: `${base}/yoga-for-dockworkers`, lastModified: new Date("2026-12-26"), priority: 0.6, changeFrequency: "monthly" },
     { url: `${base}/services`, lastModified: now, priority: 0.7, changeFrequency: "monthly" },
     { url: `${base}/online-courses`, lastModified: now, priority: 0.7, changeFrequency: "monthly" },
     { url: `${base}/courses`, lastModified: now, priority: 0.9, changeFrequency: "monthly" },
